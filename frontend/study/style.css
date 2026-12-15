@@ -48,16 +48,12 @@
 }
 .hub-matches button { display: block; text-align: left; border-radius: 0; width: 100%; padding: 12px; }
 .hub small { display: block; color: var(--text-sec); font-size: 13px; }
-.hub-layout { display: grid; grid-template-columns: minmax(180px, 24%) minmax(0,1fr); gap: 22px; margin-bottom: 18px; }
-.hub nav button { display: block; width: 100%; border-color: transparent; background: transparent; text-align: left; color: var(--text-sec); }
-.hub nav button:hover { background: var(--gold-pale); }
 .hub article { background: var(--bg-card); padding: clamp(15px, 3vw, 32px); border: 1px solid var(--border); border-radius: 15px; }
 .hub details { border-top: 1px solid var(--border); scroll-margin-top: calc(var(--study-offset,80px) + 80px); }
 .hub summary { cursor: pointer; padding: 15px 0; font-weight: 700; }
 .hub summary::marker { color: var(--gold); }
 .hub article p { max-width: 74ch; line-height: 1.75; margin: 0 0 16px; }
 .hub .hub-prompt { font-weight: 600; margin: 18px 0 0; }
-.hub details details { border: 0; font-size: 15px; color: var(--text-sec); }
 .hub-list article { margin-top: 15px; }
 .hub-list textarea { margin: 12px 0; }
 .hub-list article > div { margin-top: 16px; }
@@ -65,8 +61,6 @@
 .hub-list label { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; }
 .hub-list label input { width: 20px; height: 20px; flex-shrink: 0; }
 @media (max-width: 980px) {
-  .hub-layout { display: block; }
-  .hub nav { display: none; }
   .hub-subjects button { flex: 1 0 40%; font-size: 13px; padding: 9px 4px; }
   #page-dashboard .nav-link { padding: 6px; }
 }
@@ -81,3 +75,72 @@ body:has(#page-dashboard.active #dash-tab-study.active) :is(.feedback-fab, #pwa-
 .hub figure label { display: grid; gap: 8px; }
 .hub figure input[type=range] { padding: 0; accent-color: var(--gold); }
 .hub figure output { display: block; font-variant-numeric: tabular-nums; font-weight: 600; }
+.hub .study-page, .study-topics summary, .study-rules > div, .study-question {
+  scroll-margin-top: calc(var(--study-offset,80px) + 80px);
+}
+.hub .study-page { margin: 0 auto 20px; }
+.hub .study-scope:not(:empty) { margin: -6px 0 15px; }
+.study-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 18px;
+}
+.study-modes button { padding: 9px 16px; }
+.hub .study-intro { color: var(--text-sec); max-width: 82ch; }
+.study-topics details[open] summary { color: var(--text); }
+.hub .study-topics details[open] {
+  background: var(--gold-pale);
+  border-radius: 8px;
+  border-top-color: transparent;
+  margin: 5px 0;
+  padding: 0 18px 4px;
+}
+.hub .study-topics details[open] + details { border-top-color: transparent; }
+.hub .study-diagrams {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  max-width: 620px;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.hub .study-diagrams figure {
+  margin: 0;
+  color: #222;
+  background: white;
+  border-radius: 9px;
+  border: 1px solid #e3e2db;
+  overflow: hidden;
+}
+.study-structure {
+  aspect-ratio: 380/208;
+  background: white url('/study/structures.webp') no-repeat;
+  background-size: 400% 1000%;
+}
+.study-diagrams figcaption { padding: 4px 6px 10px; text-align: center; font-size: 14px; font-weight: 600; }
+.study-rules { margin: 0; }
+.study-rules > div {
+  display: grid;
+  grid-template-columns: minmax(140px,24%) minmax(0,1fr);
+  gap: 18px;
+  padding: 16px 10px;
+  border-top: 1px solid var(--border);
+}
+.study-rules dt { font-weight: 600; font-size: 15px; }
+.study-rules dd { margin: 0; }
+.study-rules strong { display: block; font-size: 18px; line-height: 1.5; }
+.study-rules span { display: block; margin-top: 5px; font-size: 15px; color: var(--text-sec); }
+.study-match { background: var(--gold-pale); box-shadow: inset 3px 0 var(--gold); }
+.hub .study-question details { border: none; color: var(--text-sec); }
+.hub .study-question { border-top: 1px solid var(--border); }
+.hub .study-sources summary { font-size: 14px; color: var(--text-sec); }
+.hub .study-sources p { font-size: 14px; margin: 5px 0; }
+@media (max-width: 650px) {
+  .study-rules > div { grid-template-columns: 1fr; gap: 3px; padding: 13px 6px; }
+  .study-rules dt { color: var(--text-sec); font-size: 13px; }
+  .study-rules strong { font-size: 16px; }
+  .study-modes { flex-wrap: nowrap; gap: 4px; }
+  .study-modes button { font-size: 13px; flex: 1 1 auto; padding: 10px 4px; }
+  .hub .study-topics details[open] { padding-inline: 10px; }
+  .study-diagrams figcaption { font-size: 12px; }
+}

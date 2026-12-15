@@ -1,7 +1,7 @@
 // One small public collection, fetched only on opening Study Hub.
 let collection;
 const normal = value => value.normalize('NFKC').toLowerCase()
-  .replace(/[₋−–-]/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  .replace(/([a-z])\s*\/\s*([a-z])\b/g, '$1$2').replace(/[₋−–-]/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 function near(word, term) {
   if (word.length < term.length) return near(term, word);
@@ -14,7 +14,7 @@ function near(word, term) {
 }
 
 function score(entry, query) {
-  if (entry.heading.includes(query)) return 4;
+  if (entry.heading.includes(query)) return entry.mode === 'checks' ? 3 : 4;
   if (entry.terms.includes(query)) return 3;
   let rank = 2;
   for (const term of query.split(' ')) {
@@ -57,18 +57,27 @@ export async function mount(root, showSaved) {
   }
   if (!root.isConnected) return;
   const subjects = [...new Set(chapters.map(c => c.subject))];
-  const entries = chapters.flatMap(chapter => chapter.sections.map((s, index) => {
-    const heading = normal(index ? s.title : chapter.title);
-    const terms = normal([chapter.subject, chapter.title, s.title, ...s.notes,
-      index ? '' : chapter.keywords].join(' '));
-    return { chapter, index, heading, terms, words: terms.split(' ') };
-  }));
+  const entries = [];
+  function indexEntry(chapter, mode, index, title, content) {
+    const heading = normal(title);
+    const terms = normal([chapter.subject, chapter.title, title, content].join(' '));
+    entries.push({ chapter, mode, index, title, heading, terms, words: terms.split(' ') });
+  }
+  for (const chapter of chapters) {
+    indexEntry(chapter,'topics',0,chapter.title,chapter.keywords + ' ' + chapter.sections[0].notes.join(' '));
+    chapter.sections.slice(1).forEach((topic,i) => {
+      const names = (topic.structures || []).map(s => s.name);
+      indexEntry(chapter,'topics',i+1,topic.title,[...topic.notes,...names].join(' '));
+    });
+    (chapter.sheet || []).forEach((row,i) => indexEntry(chapter,'sheet',i,row.label,row.value + ' ' + row.when));
+    chapter.checks.forEach((row,i) => indexEntry(chapter,'checks',i,row.question,row.answer));
+  }
   let current = chapters[0];
   root.classList.add('hub');
   root.innerHTML = `
     <div class="hub-top"><h2>Study Hub</h2></div>
     <div class="hub-search">
-      <input type="search" autocomplete="off" placeholder="Search all chapters, formulas or topics" aria-label="Search all study notes">
+      <input type="search" autocomplete="off" placeholder="Search topics, formulas and reactions" aria-label="Search all study notes">
       <div class="hub-matches" hidden></div>
     </div>
     <div class="hub-subjects" aria-label="Subjects"></div>
@@ -76,53 +85,122 @@ export async function mount(root, showSaved) {
       <select aria-label="Class"><option value="11">Class 11</option><option value="12">Class 12</option></select>
       <select aria-label="Chapter"></select>
     </div>
-    <div class="hub-layout"><nav aria-label="Chapter sections"></nav><article></article></div>`;
+    <article class="study-page">
+      <h3></h3><small class="study-scope"></small>
+      <div class="study-modes" role="group" aria-label="Revision view"></div>
+      <div class="study-body"></div>
+      <details class="study-sources"><summary>References</summary><div></div></details>
+    </article>`;
   const top = root.querySelector('.hub-top');
-  if (showSaved) top.append(button('Saved questions',showSaved));
+  if (showSaved) {
+    const direct = node('a','Open standalone');
+    direct.href = '/aittsstudyhub';
+    top.append(direct,button('Saved questions',showSaved));
+  }
   const input = root.querySelector('input');
   const matches = root.querySelector('.hub-matches');
   const tabs = root.querySelector('.hub-subjects');
   const [grade, picker] = root.querySelectorAll('select');
-  const nav = root.querySelector('nav');
   const article = root.querySelector('article');
+  const modes = root.querySelector('.study-modes');
+  const body = root.querySelector('.study-body');
+  const labels = {topics:'Topics', sheet:'Quick sheet', checks:'Self-check'};
 
-  function jump(target) {
-    target.open = true;
+  function reveal(target) {
     target.scrollIntoView({block:'start'});
-    target.querySelector('summary').focus({preventScroll:true});
+    target.focus({preventScroll:true});
   }
-  function openChapter(chapter, section) {
+
+  function topics(active) {
+    const intro = current.sections[0];
+    for (const note of intro.notes) body.append(node('p',note,'study-intro'));
+    if (current.plot) body.append(graph(current.plot));
+    const list = node('div',null,'study-topics');
+    body.append(list);
+    const sections = current.sections.slice(1);
+    for (const [i, topic] of sections.entries()) {
+      const section = node('details');
+      section.append(node('summary',topic.title));
+      if (topic.structures) {
+        const diagrams = node('div',null,'study-diagrams');
+        for (const structure of topic.structures) {
+          const figure = node('figure');
+          const img = node('div',null,'study-structure');
+          img.setAttribute('role','img');
+          img.setAttribute('aria-label','Skeletal structure of ' + structure.name);
+          // The chemistry atlas has four columns and ten rows.
+          const column = structure.index % 4;
+          const row = Math.floor(structure.index / 4);
+          img.style.backgroundPosition = (column / 3 * 100) + '% ' + (row / 9 * 100) + '%';
+          figure.append(img,node('figcaption',structure.name));
+          diagrams.append(figure);
+        }
+        section.append(diagrams);
+      }
+      for (const note of topic.notes) section.append(node('p',note));
+      section.open = active === i+1;
+      list.append(section);
+    }
+    if (active) reveal(list.children[active-1].querySelector('summary'));
+  }
+
+  function quickSheet(active) {
+    const list = node('dl',null,'study-rules');
+    for (const [i, row] of current.sheet.entries()) {
+      const item = node('div');
+      item.tabIndex = -1;
+      const description = node('dd');
+      description.append(node('strong',row.value),node('span',row.when));
+      item.append(node('dt',row.label),description);
+      if (active === i) item.classList.add('study-match');
+      list.append(item);
+    }
+    body.append(list);
+    if (active != null) reveal(list.children[active]);
+  }
+
+  function checks(active) {
+    for (const check of current.checks) {
+      const card = node('div',null,'study-question');
+      card.tabIndex = -1;
+      const answer = node('details');
+      answer.append(node('summary','Show reasoning'),node('p',check.answer));
+      card.append(node('p',check.question,'hub-prompt'),answer);
+      body.append(card);
+    }
+    if (active != null) reveal(body.children[active]);
+  }
+
+  const render = {topics, sheet:quickSheet, checks};
+  function selectMode(mode, active) {
+    for (const tab of modes.children) tab.setAttribute('aria-pressed',tab.dataset.mode === mode);
+    body.replaceChildren();
+    render[mode](active ?? (mode === 'topics' ? 0 : null));
+  }
+  function openChapter(chapter, mode = 'topics', active) {
     current = chapter;
     grade.value = String(chapter.grade);
     [...tabs.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === chapter.subject));
     const choices = chapters.filter(c => c.subject === chapter.subject && c.grade === chapter.grade);
     picker.replaceChildren(...choices.map(c => new Option(c.title, chapters.indexOf(c))));
     picker.value = chapters.indexOf(chapter);
-    article.replaceChildren(node('h3', chapter.title));
-    nav.replaceChildren();
-    function panel(title) {
-      const el = node('details');
-      el.append(node('summary',title));
-      article.append(el);
-      nav.append(button(title, () => jump(el)));
-      return el;
+    article.querySelector('h3').textContent = chapter.title;
+    article.querySelector('.study-scope').textContent = chapter.scope || '';
+    const refs = article.querySelector('.study-sources');
+    refs.open = false;
+    refs.querySelector('div').replaceChildren(...chapter.sources.map(s => node('p',s)));
+    modes.replaceChildren();
+    for (const [key,label] of Object.entries(labels)) {
+      if (key === 'sheet' && !chapter.sheet?.length) continue;
+      const control = button(label,() => selectMode(key));
+      control.dataset.mode = key;
+      modes.append(control);
     }
-    const panels = chapter.sections.map((s,i) => {
-      const el = panel(s.title);
-      el.open = i === 0 || i === section;
-      for (const note of s.notes) el.append(node('p',note));
-      return el;
-    });
-    if (chapter.plot) panels[0].append(graph(chapter.plot));
-    const checks = panel('Self-check');
-    for (const check of chapter.checks) {
-      const reveal = node('details');
-      reveal.append(node('summary','Show reasoning'),node('p',check.answer));
-      checks.append(node('p', check.question, 'hub-prompt'), reveal);
+    selectMode(mode, active);
+    if (mode === 'topics' && active === 0) {
+      modes.firstElementChild.focus({preventScroll:true});
+      article.scrollIntoView({block:'start'});
     }
-    const sources = panel('References');
-    for (const source of chapter.sources) sources.append(node('p',source));
-    if (section != null) jump(panels[section]);
   }
   const choose = subject => openChapter(chapters.find(c => c.subject === subject && c.grade === Number(grade.value))
     || chapters.find(c => c.subject === subject));
@@ -137,21 +215,22 @@ export async function mount(root, showSaved) {
     closeMatches();
     const query = normal(input.value);
     if (!query) return;
-    const hits = entries.map(entry => ({...entry, rank: score(entry,query)}))
+    const hits = entries.map(entry => ({...entry, rank: entry.heading === query ? 5 : score(entry,query)}))
       .filter(hit => hit.rank).sort((a,b) => b.rank - a.rank);
     matches.hidden = false;
     if (!hits.length) matches.append(node('p','No matching notes yet. Try a shorter topic name.'));
+    const fragment = document.createDocumentFragment();
     for (const hit of hits) {
       const c = hit.chapter;
-      const label = c.title + ' · ' + c.sections[hit.index].title;
-      const item = button(label, () => {
+      const item = button(hit.title, () => {
         input.value = '';
         closeMatches();
-        openChapter(c, hit.index);
+        openChapter(c, hit.mode, hit.index);
       });
-      item.append(node('small', c.subject + ' · Class ' + c.grade));
-      matches.append(item);
+      item.append(node('small', [hit.title === c.title ? c.subject : c.title, 'Class ' + c.grade, labels[hit.mode]].join(' · ')));
+      fragment.append(item);
     }
+    matches.append(fragment);
   };
   input.onfocus = input.oninput;
   root.onkeydown = e => {
@@ -162,10 +241,39 @@ export async function mount(root, showSaved) {
     if (!root.querySelector('.hub-search')?.contains(e.relatedTarget)) closeMatches();
   };
   openChapter(current);
-  if (showSaved) {
-    const offline = node('a','Open the offline reader');
-    offline.href = '/study/index.html';
-    root.append(offline);
+  const status = showSaved ? node('small') : document.getElementById('availability');
+  if (showSaved) root.append(status);
+  if (status) offlineStatus(status);
+}
+
+// Saving is optional and never delays reading. Cache only the public reader.
+let saving;
+async function offlineStatus(status) {
+  if (!('serviceWorker' in navigator)) {
+    status.textContent = 'Offline storage unavailable';
+    return;
+  }
+  if (!saving) {
+    saving = new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => { channel.port1.close(); reject(); }, 30000);
+      channel.port1.onmessage = event => {
+        clearTimeout(timer);
+        channel.port1.close();
+        if (event.data) resolve(); else reject();
+      };
+      navigator.serviceWorker.ready.then(registration => {
+        registration.active.postMessage('cache-study', [channel.port2]);
+      }).catch(reject);
+    });
+  }
+  status.textContent = 'Saving notes on this device…';
+  try {
+    await saving;
+    status.textContent = 'Ready offline · Bookmark /aittsstudyhub';
+  } catch {
+    saving = null;
+    status.textContent = 'Offline copy unavailable · Reopen online to retry';
   }
 }
 

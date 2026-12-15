@@ -26,9 +26,14 @@
         ]
       },
       {
-        "title": "Reading line structures and formal charges",
+        "title": "Reading line structures",
         "notes": [
-          "Each unlabelled corner or end is carbon. Supply enough H atoms to satisfy ordinary carbon valency after counting multiple bonds. Include the formal charge when deciding how many bonds are possible.",
+          "Each unlabelled corner or end is carbon. Supply enough H atoms to satisfy ordinary carbon valency after counting multiple bonds. Include the formal charge when deciding how many bonds are possible."
+        ]
+      },
+      {
+        "title": "Calculating formal charge",
+        "notes": [
           "Formal charge = valence electrons of free atom − nonbonding electrons − ½(bonding electrons). In NH₄⁺, nitrogen has four bonds and no lone pair, so 5 − 0 − 4 = +1. Check that all formal charges sum to the net charge."
         ]
       },
@@ -58,17 +63,32 @@
         ]
       },
       {
-        "title": "Bond cleavage and curved arrows",
+        "title": "Homolysis and heterolysis",
         "notes": [
-          "In homolysis one electron goes to each fragment. Two single-headed fishhook arrows show this. In heterolysis one fragment gets both electrons and one full-headed curved arrow tracks the pair.",
-          "For C–Br cleavage to C⁺ and Br⁻, start the arrow on the bond and end on Br. For donation from NH₃ to BF₃, start at the nitrogen lone pair and point to boron. A neutral molecule can be a nucleophile or an electrophile.",
+          "In homolysis one electron goes to each fragment. Two single-headed fishhook arrows show this. In heterolysis one fragment gets both electrons and one full-headed curved arrow tracks the pair."
+        ]
+      },
+      {
+        "title": "Drawing curved arrows",
+        "notes": [
+          "For C–Br cleavage to C⁺ and Br⁻, start the arrow on the bond and end on Br. For donation from NH₃ to BF₃, start at the nitrogen lone pair and point to boron. A neutral molecule can be a nucleophile or an electrophile."
+        ]
+      },
+      {
+        "title": "Electrophiles and nucleophiles",
+        "notes": [
           "An electron-rich π bond can donate. In a carbonyl the carbon is electrophilic and the oxygen is electron rich. When a nucleophile adds to the carbon, shift the C=O π electrons onto O to respect carbon’s octet."
         ]
       },
       {
-        "title": "Inductive and electromeric effects",
+        "title": "Inductive effect through σ bonds",
         "notes": [
-          "Induction is polarisation transmitted through σ bonds. It weakens with distance. A nearby electron-withdrawing group (−I) generally stabilises negative charge and destabilises positive charge. Alkyl groups are commonly treated as +I relative to H.",
+          "Induction is polarisation transmitted through σ bonds. It weakens with distance. A nearby electron-withdrawing group (−I) generally stabilises negative charge and destabilises positive charge. Alkyl groups are commonly treated as +I relative to H."
+        ]
+      },
+      {
+        "title": "Electromeric effect during attack",
+        "notes": [
           "In the traditional electromeric description, an approaching reagent triggers complete displacement of a π pair to one end of a multiple bond. Use the direction of the actual arrows. A carbonyl addition moves the pair away from the attacked carbon (−E)."
         ]
       },
@@ -82,29 +102,115 @@
         ]
       },
       {
-        "title": "Intermediates and hyperconjugation",
+        "title": "Geometry of short-lived intermediates",
         "notes": [
-          "A simple carbocation has an empty p orbital and approximately planar geometry. A typical simple alkyl radical is near planar with one unpaired electron. A localised alkyl carbanion generally has a pyramidal arrangement and a lone pair. Conjugation may flatten it.",
-          "An adjacent aligned σ bond can share electron density with an empty or partly filled p orbital or a π system. Count hydrogens on the carbons immediately next to C⁺ for the textbook C–H comparison. tert-Butyl, isopropyl and ethyl cations have 9, 6 and 3 respectively.",
-          "For comparable unsubstituted alkyl cations and radicals the usual order is 3° > 2° > 1° > methyl. Simple localised alkyl carbanions generally show the reverse trend. Check benzylic and allylic resonance separately.",
+          "A simple carbocation has an empty p orbital and approximately planar geometry. A typical simple alkyl radical is near planar with one unpaired electron. A localised alkyl carbanion generally has a pyramidal arrangement and a lone pair. Conjugation may flatten it."
+        ]
+      },
+      {
+        "title": "Hyperconjugation and α-hydrogen count",
+        "notes": [
+          "An adjacent aligned σ bond can share electron density with an empty or partly filled p orbital or a π system. Count hydrogens on the carbons immediately next to C⁺ for the textbook C–H comparison. tert-Butyl, isopropyl and ethyl cations have 9, 6 and 3 respectively."
+        ]
+      },
+      {
+        "title": "Alkyl cations, radicals and carbanions",
+        "notes": [
+          "For comparable unsubstituted alkyl cations and radicals the usual order is 3° > 2° > 1° > methyl. Simple localised alkyl carbanions generally show the reverse trend. Check benzylic and allylic resonance separately."
+        ]
+      },
+      {
+        "title": "Benzyl versus phenyl cations",
+        "notes": [
           "A benzyl cation has its positive centre next to a ring. A phenyl cation has it on the ring. Only the former gains the familiar benzylic delocalisation."
         ]
       },
       {
-        "title": "Acidity, basicity and equilibrium",
+        "title": "Proton transfer and pKₐ",
         "notes": [
-          "pKₐ = −log₁₀Kₐ. In one solvent at one temperature, lower pKₐ means a stronger acid. For HA + B ⇌ A⁻ + BH⁺, K ≈ 10^[pKₐ(BH⁺) − pKₐ(HA)] using consistent conventions.",
-          "Phenol is more acidic than ethanol because phenoxide can delocalise charge into the ring. A carboxylate distributes charge across two equivalent oxygens, a stronger stabilisation than placing charge partly on ring carbons.",
-          "For related hydrocarbon C–H bonds, greater s character holds the conjugate-base lone pair closer to the nucleus. Terminal alkyne > alkene > alkane in acidity. An internal alkyne has no terminal alkyne H.",
+          "pKₐ = −log₁₀Kₐ. In one solvent at one temperature, lower pKₐ means a stronger acid. For HA + B ⇌ A⁻ + BH⁺, K ≈ 10 raised to the power [pKₐ(BH⁺) − pKₐ(HA)] using consistent conventions."
+        ]
+      },
+      {
+        "title": "Phenol, ethanol and carboxylic acids",
+        "notes": [
+          "Phenol is more acidic than ethanol because phenoxide can delocalise charge into the ring. A carboxylate distributes charge across two equivalent oxygens, a stronger stabilisation than placing charge partly on ring carbons."
+        ],
+        "structures": [
+          {
+            "name": "Phenoxide",
+            "index": 2
+          },
+          {
+            "name": "Ethoxide",
+            "index": 3
+          }
+        ]
+      },
+      {
+        "title": "C–H acidity and s character",
+        "notes": [
+          "For related hydrocarbon C–H bonds, greater s character holds the conjugate-base lone pair closer to the nucleus. Terminal alkyne > alkene > alkane in acidity. An internal alkyne has no terminal alkyne H."
+        ]
+      },
+      {
+        "title": "Basicity of amines and amides",
+        "notes": [
           "Aniline is a weaker base than a typical alkylamine in water because its lone pair participates in ring conjugation. An amide nitrogen is even less available. Solvation and crowding can change the order among alkylamines."
         ]
       },
       {
-        "title": "Reaction families and exam traps",
+        "title": "Recognising a reaction family",
         "notes": [
-          "Substitution exchanges groups. Addition attaches groups across a multiple bond. Elimination removes groups to generate a multiple bond. Rearrangement changes the skeleton or the position of a group within a molecule.",
-          "Distinguish basicity (equilibrium for binding a proton) from nucleophilicity (rate of attack at a specified site). A bulky base can remove an accessible proton yet attack a crowded carbon slowly.",
+          "Substitution exchanges groups. Addition attaches groups across a multiple bond. Elimination removes groups to generate a multiple bond. Rearrangement changes the skeleton or the position of a group within a molecule."
+        ]
+      },
+      {
+        "title": "Basicity versus nucleophilicity",
+        "notes": [
+          "Distinguish basicity (equilibrium for binding a proton) from nucleophilicity (rate of attack at a specified site). A bulky base can remove an accessible proton yet attack a crowded carbon slowly."
+        ]
+      },
+      {
+        "title": "Worked example • distance and induction",
+        "notes": [
           "Worked comparison • CH₃CHClCOOH is usually more acidic than ClCH₂CH₂COOH. The chlorine closer to the carboxylate stabilises its charge more strongly through σ bonds. Both molecules contain one Cl, so counting substituents misses the difference."
+        ]
+      },
+      {
+        "title": "Aromaticity and antiaromaticity",
+        "notes": [
+          "Test for a ring, planarity and continuous p overlap before counting π electrons. A planar fully conjugated ring with 4n+2 π electrons is aromatic in the simple Hückel model. A 4n system satisfying the same structural conditions is antiaromatic.",
+          "Benzene contributes six. The cyclopentadienyl anion contributes four from two double bonds plus two from a lone pair. A nonplanar cyclooctatetraene avoids the fully conjugated planar arrangement and is nonaromatic."
+        ]
+      },
+      {
+        "title": "Pyrrole versus pyridine",
+        "notes": [
+          "A pyrrole nitrogen supplies a pair to complete the six-electron π system. A pyridine nitrogen contributes one p electron and keeps its lone pair in the ring plane. Check the orbital that accepts H⁺ when comparing basicity."
+        ],
+        "structures": [
+          {
+            "name": "Pyrrole",
+            "index": 0
+          },
+          {
+            "name": "Pyridine",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "title": "Competing effects at a carbonyl",
+        "notes": [
+          "For similar unconjugated carbonyls, HCHO generally undergoes nucleophilic addition faster than CH₃CHO, then (CH₃)₂CO. Each alkyl group crowds the attack and donates electron density.",
+          "Replacing H on the neighbouring carbon by Cl can increase electrophilicity through induction. A memorised stability order is unsafe if two structures differ in several effects."
+        ]
+      },
+      {
+        "title": "Alkene stability and heat of hydrogenation",
+        "notes": [
+          "For isomeric alkenes giving the same alkane, the more stable starting alkene releases less heat on hydrogenation. Compare magnitudes of negative enthalpies. For example, −115 kJ/mol means less heat evolved than −125 kJ/mol."
         ]
       }
     ],
@@ -132,13 +238,777 @@
       {
         "question": "Why is pyridine usually more basic than pyrrole?",
         "answer": "Pyridine’s lone pair lies outside the aromatic π system. Pyrrole’s lone pair supplies two electrons to that system, making protonation at nitrogen less favourable."
+      },
+      {
+        "question": "Which is aromatic, the planar cyclopentadienyl anion or a cyclopentadiene molecule with a CH₂ group?",
+        "answer": "The anion has a continuous six-electron π system. In the neutral molecule the sp³ CH₂ interrupts cyclic overlap."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Formal charge",
+        "value": "FC = V − N − B/2",
+        "when": "V is the free atom’s valence count, N nonbonding electrons, B bonding electrons. Sum FC over all atoms to recover net charge."
+      },
+      {
+        "label": "Unsaturation",
+        "value": "DBE = (2C + 2 + N − H − X)/2",
+        "when": "Ordinary neutral closed-shell formula. X counts halogens. One ring or π bond adds one unit."
+      },
+      {
+        "label": "Bond inventory",
+        "value": "Single = σ · Double = σ + π · Triple = σ + 2π",
+        "when": "Count implicit C–H bonds too. A ring has one more skeletal σ link than an open chain with the same atom count."
+      },
+      {
+        "label": "Orbital character",
+        "value": "sp 50% > sp² 33⅓% > sp³ 25% s character",
+        "when": "Compare similar C–H bonds. More s character generally increases acidity."
+      },
+      {
+        "label": "Induction",
+        "value": "−I withdraws · +I donates",
+        "when": "The effect weakens along σ bonds with distance. Compare equivalent substitution sites."
+      },
+      {
+        "label": "Simple alkyl carbocations",
+        "value": "3° > 2° > 1° > CH₃⁺",
+        "when": "Check for resonance and adjacent lone pairs first. A localised alkyl carbanion generally reverses the trend."
+      },
+      {
+        "label": "Conjugate pair",
+        "value": "pKₐ = −log₁₀ Kₐ",
+        "when": "Lower pKₐ means a stronger acid in a common solvent and temperature."
+      },
+      {
+        "label": "Proton transfer",
+        "value": "log₁₀ K = pKₐ(BH⁺) − pKₐ(HA)",
+        "when": "For HA + B ⇌ A⁻ + BH⁺. A positive difference favours products."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "IUPAC nomenclature",
+    "keywords": "naming nomenclature locants trivial common names spiro bicyclo parent chain",
+    "sources": [
+      "IUPAC Blue Book, P-14, P-22, P-24, P-44 and P-65",
+      "NCERT XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques, nomenclature",
+      "OpenStax Organic Chemistry, §§3.4, 4.1, 7.3 and 15.1"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Find the senior functional group. Choose a parent that includes it. Number it, place the unsaturation, then assemble the prefixes and suffix. Finish by drawing back the name and checking every carbon."
+        ]
+      },
+      {
+        "title": "Bond-line drawings and hidden hydrogens",
+        "notes": [
+          "Each unlabelled endpoint or corner represents carbon. Fill neutral carbon to bond order four. A corner can be CH₂, CH or a carbon with no H, depending on branches and multiple bonds.",
+          "In CH₃–C(CH₃)₂–CH₂–OH, the central carbon has no hydrogen. The carbon bearing OH has two H and one carbon neighbour. This is a primary alcohol."
+        ]
+      },
+      {
+        "title": "Carbon and hydrogen degree",
+        "notes": [
+          "Count direct carbon neighbours. In 2-methylpropane the central CH is tertiary and each CH₃ is primary. There are nine primary hydrogens and one tertiary hydrogen. A quaternary carbon cannot carry a hydrogen."
+        ]
+      },
+      {
+        "title": "Parent chain and tied lengths",
+        "notes": [
+          "For a simple alkane trace the longest continuous carbon path without revisiting an atom. Among equal candidates favour the path that gives more substituents in ordinary school examples.",
+          "CH₃CH₂CH(CH₃)CH₂CH₃ has five carbons in its longest path and one methyl branch. Its name is 3-methylpentane, even if a drawing puts a shorter chain horizontally."
+        ]
+      },
+      {
+        "title": "Locants and the first point of difference",
+        "notes": [
+          "Compare sorted locant lists digit by digit. In a ten-carbon chain, 2,7,8 precedes 3,4,9 because 2 precedes 3. The sums do not decide the result.",
+          "If the sets genuinely tie for otherwise equivalent substituents, the prefix cited first alphabetically gets the lower locant. Thus 3-ethyl-5-methylheptane wins over the reverse numbering."
+        ]
+      },
+      {
+        "title": "Punctuation and alphabetical order",
+        "notes": [
+          "Separate numbers by commas and a number from a word by a hyphen. Ignore multiplicative di, tri and tetra for simple prefixes when alphabetising. In 3-ethyl-2,2-dimethylpentane, ethyl precedes methyl."
+        ]
+      },
+      {
+        "title": "Branched substituents and attachment points",
+        "notes": [
+          "Identify the free valence first. Propan-1-yl attaches at an end and propan-2-yl at the middle. Butan-2-yl and 2-methylpropyl each contain four carbons but attach differently.",
+          "Place a compound substituent in parentheses, as in 4-(propan-2-yl)heptane. The 4 belongs to the parent and the 2 to the attached group."
+        ]
+      },
+      {
+        "title": "Alkenes, alkynes and enynes",
+        "notes": [
+          "For a fixed parent with no higher suffix, compare multiple-bond locants together before substituent locants. In a tie between a double and a triple bond the double bond gets the lower number. CH₂=CH–CH₂–C≡CH gives pent-1-en-4-yne.",
+          "For preferred IUPAC names, parent selection among ordinary acyclic carbon chains gives length priority before unsaturation once higher-ranking criteria are satisfied. Older classroom rules sometimes prioritise the number of multiple bonds. Check which convention an exercise specifies."
+        ]
+      },
+      {
+        "title": "Principal functional group and numbering",
+        "notes": [
+          "CH₃COCH₂CH₂OH has a ketone and an alcohol. Ketone is senior, so give it locant 2 and call the OH hydroxy. The name is 4-hydroxybutan-2-one.",
+          "For HOCH₂CH=CH₂ the alcohol gets 1. Prop-2-en-1-ol shows the order of the unsaturation and suffix locants."
+        ],
+        "structures": [
+          {
+            "name": "4-Hydroxybutan-2-one",
+            "index": 4
+          },
+          {
+            "name": "Prop-2-en-1-ol",
+            "index": 5
+          }
+        ]
+      },
+      {
+        "title": "Acids, nitriles and ring suffixes",
+        "notes": [
+          "CH₃CH₂COOH and CH₃CH₂CN each have three parent carbons, giving propanoic acid and propanenitrile. The acid or nitrile carbon is C1.",
+          "When –COOH attaches to a cyclohexane ring its carbon lies outside the parent ring. Use cyclohexanecarboxylic acid. Similarly a ring bearing –CHO can use carbaldehyde."
+        ]
+      },
+      {
+        "title": "Esters, ethers and amides",
+        "notes": [
+          "For CH₃COOCH₂CH₃ name the group attached through oxygen first, then the acid-derived part. This gives ethyl ethanoate. For CH₃OCH₂CH₃ use methoxyethane.",
+          "In CH₃CONHCH₃ the extra methyl is on nitrogen, so use N-methylethanamide. N,N-dimethyl indicates two such substituents."
+        ],
+        "structures": [
+          {
+            "name": "Ethyl ethanoate",
+            "index": 6
+          },
+          {
+            "name": "N-Methylethanamide",
+            "index": 7
+          }
+        ]
+      },
+      {
+        "title": "Cyclic and aromatic parents",
+        "notes": [
+          "In a simple substituted cycloalkanol the carbon bearing –OH is C1. Number around the ring to give the next substituent the lower available locant. In 3-methylphenol the methyl is meta to OH.",
+          "C₆H₅– is phenyl. C₆H₅CH₂– is benzyl. C₆H₅CO– is benzoyl. Identify the atom at the attachment point before naming a substituent."
+        ]
+      },
+      {
+        "title": "Bridged and fused bicyclic skeletons",
+        "notes": [
+          "Locate the two bridgeheads and trace the three paths between them. A direct bridgehead bond contributes zero. Decalin has paths 4,4,0 and ten carbons, giving bicyclo[4.4.0]decane. Start at a bridgehead, traverse the longest bridge first and return by the next longest."
+        ],
+        "structures": [
+          {
+            "name": "Bicyclo[2.2.1]heptane",
+            "index": 8
+          },
+          {
+            "name": "Bicyclo[4.4.0]decane",
+            "index": 9
+          }
+        ]
+      },
+      {
+        "title": "Spiro skeletons",
+        "notes": [
+          "Two rings meeting at just one atom form a spiro system. Rings of size four and five share one atom, so their contributions are 3 and 4. The eight-carbon parent is spiro[3.4]octane. Number from a neighbour of the junction around the smaller ring first."
+        ],
+        "structures": [
+          {
+            "name": "Spiro[3.4]octane",
+            "index": 10
+          },
+          {
+            "name": "Spiro[4.4]nonane",
+            "index": 11
+          }
+        ]
+      },
+      {
+        "title": "Historical context and homologous series",
+        "notes": [
+          "Wöhler’s 1828 conversion of ammonium cyanate to urea challenged a strict vital-force view. The reactant and product have the same overall atom count and different connectivity. In contrast, successive members of a homologous series differ by CH₂."
+        ]
+      },
+      {
+        "title": "Recognising iso, sec, tert and neo",
+        "notes": [
+          "In common names sec-butyl attaches at carbon 2 of butane. Isobutyl is (CH₃)₂CHCH₂–. tert-Butyl is (CH₃)₃C–. Neopentyl has a CH₂ spacer, (CH₃)₃CCH₂–. Its attachment carbon is primary despite the bulky neighbour."
+        ]
+      },
+      {
+        "title": "Acid halides and anhydrides",
+        "notes": [
+          "CH₃COCl is ethanoyl chloride. Two identical ethanoic acid units losing water give ethanoic anhydride, (CH₃CO)₂O. In a mixed anhydride give both acid names in alphabetical order before anhydride."
+        ]
+      },
+      {
+        "title": "Cyclic esters and cyclic amides",
+        "notes": [
+          "A lactone closes a chain through –C(=O)–O–. A lactam closes through –C(=O)–N–. The carbonyl carbon is in the ring, while the double-bonded oxygen lies outside. Count the single-bonded O or N when determining ring size."
+        ]
+      },
+      {
+        "title": "Heterocyclic and fused ring names",
+        "notes": [
+          "Furan, pyrrole and thiophene are five-membered aromatic rings with O, NH and S respectively. Pyridine contains a six-membered ring with one N. Naphthalene has two fused benzene rings. Anthracene and phenanthrene differ in linear versus angular fusion."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Name CH₃CH(Br)CH₂COOH.",
+        "answer": "3-bromobutanoic acid. The carboxyl carbon is C1, making the bromine-bearing carbon C3."
+      },
+      {
+        "question": "Why is CH₃CH₂COOCH₃ methyl propanoate rather than propyl methanoate?",
+        "answer": "The O–CH₃ part gives methyl. The carbonyl carbon and its two-carbon neighbour chain give propanoate."
+      },
+      {
+        "question": "How many skeletal carbons are in bicyclo[2.2.1]heptane?",
+        "answer": "2 + 2 + 1 + two bridgeheads = 7. The bracket contains only the internal atoms of each bridge."
+      },
+      {
+        "question": "What is the difference between propan-2-ol and propan-2-one?",
+        "answer": "The central carbon is tetrahedral CHOH in the alcohol and trigonal C=O in the ketone. The suffix changes the formula by two hydrogens."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Carbon roots",
+        "value": "1–5 meth, eth, prop, but, pent",
+        "when": "6–10 hex, hept, oct, non, dec. Count atoms in the parent, including eligible terminal group carbons."
+      },
+      {
+        "label": "Unsaturation",
+        "value": "–ane · –ene · –yne",
+        "when": "Give each multiple bond the locant of its first atom. Two double bonds give –diene."
+      },
+      {
+        "label": "Common suffix order",
+        "value": "COOH > COOR > COX > CONH₂ > CN > CHO > CO > OH > NH₂",
+        "when": "Selection guide for these groups, with CO denoting a ketone carbonyl. Other groups may intervene in the full hierarchy."
+      },
+      {
+        "label": "Group as prefix",
+        "value": "–OH hydroxy · –NH₂ amino · =O oxo · –CN cyano",
+        "when": "Use the appropriate prefix when the group is subordinate. An external –CHO can be formyl."
+      },
+      {
+        "label": "Aromatic positions",
+        "value": "ortho 1,2 · meta 1,3 · para 1,4",
+        "when": "Common shorthand on disubstituted benzene."
+      },
+      {
+        "label": "Bicyclic carbon count",
+        "value": "bicyclo[a.b.c] → a+b+c+2",
+        "when": "Two bridgeheads. List the three paths longest first, excluding bridgeheads."
+      },
+      {
+        "label": "Spiro carbon count",
+        "value": "spiro[a.b] → a+b+1",
+        "when": "One shared atom. List the smaller ring contribution first, omitting the shared atom."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "Isomerism",
+    "keywords": "stereochemistry cis trans CIP E Z R S meso optical enantiomer conformations tautomerism",
+    "sources": [
+      "NCERT XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques and Hydrocarbons",
+      "OpenStax Organic Chemistry, §§3.6–3.7, 4.5–4.8, 5.1–5.8 and 7.5"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Check the molecular formula, then connectivity, then configuration. Try rotation and symmetry before counting distinct structures."
+        ]
+      },
+      {
+        "title": "Chain and position isomerism",
+        "notes": [
+          "Butane and 2-methylpropane differ in branching. But-1-ene and but-2-ene keep the same skeleton and move the double bond. Reversing the numbering of a chain alone cannot create a new compound."
+        ],
+        "structures": [
+          {
+            "name": "Butane",
+            "index": 16
+          },
+          {
+            "name": "2-Methylpropane",
+            "index": 17
+          }
+        ]
+      },
+      {
+        "title": "Functional and ring–chain isomers",
+        "notes": [
+          "C₂H₆O can be ethanol or methoxymethane. C₃H₆ can be propene or cyclopropane. The latter pair spends the same one unit of unsaturation on a π bond or a ring."
+        ]
+      },
+      {
+        "title": "Metamerism and tautomerism",
+        "notes": [
+          "Ethoxyethane and 1-methoxypropane distribute four carbons differently around oxygen. In keto–enol tautomerism a proton changes position and a π bond moves, as in CH₃CHO ⇌ CH₂=CHOH. These are distinguishable structures. Resonance contributors keep nuclei fixed."
+        ]
+      },
+      {
+        "title": "Geometrical isomerism and rings",
+        "notes": [
+          "Rotation around C=C would disrupt π overlap. But-2-ene has two geometric forms, whereas 2-methylpropene has identical substituents at an end. In a disubstituted cycloalkane cis means the same ring face. A chair flip preserves that relationship."
+        ],
+        "structures": [
+          {
+            "name": "(Z)-But-2-ene",
+            "index": 12
+          },
+          {
+            "name": "(E)-But-2-ene",
+            "index": 13
+          }
+        ]
+      },
+      {
+        "title": "CIP and E/Z assignment",
+        "notes": [
+          "At each end compare directly attached atoms by atomic number. For a tie, compare attached-atom lists sorted highest first until a difference appears. Treat multiple bonds using duplicate atoms. Higher mass number wins for isotopes of one element.",
+          "In CHBr=C(Cl)CH₃, Br beats H and Cl beats carbon. If Br and Cl are opposite, the configuration is E. The physically bigger group need not have higher priority."
+        ]
+      },
+      {
+        "title": "Enantiomers and diastereomers",
+        "notes": [
+          "Non-superimposable mirror images are enantiomers. Stereoisomers that are not related as mirror images are diastereomers. When comparing configurations, match corresponding atoms first. A molecule with a stereocentre can still be achiral if internal symmetry compensates."
+        ],
+        "structures": [
+          {
+            "name": "One mirror form",
+            "index": 14
+          },
+          {
+            "name": "Its enantiomer",
+            "index": 15
+          }
+        ]
+      },
+      {
+        "title": "R/S and Fischer projections",
+        "notes": [
+          "Horizontal Fischer bonds point towards you and vertical ones away. Rank groups, trace 1 → 2 → 3, and reverse if the lowest priority is horizontal. Rotation of a Fischer drawing through 180° in the page preserves configuration. A single swap inverts it."
+        ]
+      },
+      {
+        "title": "Meso versus racemic",
+        "notes": [
+          "2,3-dichlorobutane has an RR/SS pair plus one meso form. RS and SR are the same after aligning the symmetric ends. A meso molecule is achiral individually. A racemate contains equal amounts of two chiral mirror images.",
+          "R and S describe arrangement. Plus and minus describe measured rotation. D and L describe relative configuration in specified families. None of these pairs alone gives the others."
+        ]
+      },
+      {
+        "title": "Conformations of ethane and butane",
+        "notes": [
+          "View down the C–C bond. Ethane is lower in energy when staggered. In butane viewed along C2–C3, anti keeps methyl groups farthest apart. Gauche is a local minimum, while a methyl–methyl eclipse has strong torsional and steric strain."
+        ]
+      },
+      {
+        "title": "Cyclohexane chairs",
+        "notes": [
+          "An axial substituent interacts with axial groups on its own face two carbons away. A bulky group generally favours equatorial placement. Flipping exchanges axial and equatorial, but an up group remains up. Trans-1,2 substitution can be diequatorial in one chair."
+        ]
+      },
+      {
+        "title": "Counting structural isomers without duplication",
+        "notes": [
+          "For C₄H₁₀O alcohols use the straight and branched four-carbon skeletons. Each has two inequivalent OH sites, giving four alcohols. For ethers split carbons as 1+3 or 2+2. The propyl part has two possible attachments and 2+2 gives one, so there are seven constitutional isomers total."
+        ]
+      },
+      {
+        "title": "Cis and trans physical properties",
+        "notes": [
+          "In a comparable pair, bond dipoles can reinforce in the cis form and cancel in a symmetric trans form. Crystal packing can instead favour a higher melting trans isomer. Neither boiling point nor melting point alone defines the geometry."
+        ]
+      },
+      {
+        "title": "Optical rotation and resolution",
+        "notes": [
+          "Equal and opposite rotations cancel in an equimolar racemate under the same conditions. A chiral resolving agent can convert a pair of enantiomers into diastereomeric derivatives, whose solubilities can differ. A measured rotation requires the optical path, solvent, concentration and temperature for comparison."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "How many stereoisomers does 2,3-dichlorobutane have?",
+        "answer": "Three. The apparent fourth assignment duplicates the meso form by symmetry."
+      },
+      {
+        "question": "Does 1-bromoprop-1-ene have E/Z forms?",
+        "answer": "Yes. The ends carry Br/H and CH₃/H. Both pairs are distinguishable."
+      },
+      {
+        "question": "An enantiomer mixture has 40% ee. What are the fractions?",
+        "answer": "Solve x+y = 100 and x−y = 40. The mixture is 70:30."
+      },
+      {
+        "question": "Is a ring flip enough to turn cis-1,2-dimethylcyclohexane into trans?",
+        "answer": "No. Both methyl groups retain their face even though their axial and equatorial positions exchange."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Configurations",
+        "value": "Maximum 2ⁿ",
+        "when": "For n independent two-state stereogenic elements. Internal symmetry or ring constraints may reduce the number."
+      },
+      {
+        "label": "Alkenes",
+        "value": "Z together · E opposite",
+        "when": "Compare the higher CIP priority on each alkene carbon. Each end must carry two different groups."
+      },
+      {
+        "label": "Tetrahedral centres",
+        "value": "1 → 2 → 3 clockwise R, anticlockwise S",
+        "when": "Put priority 4 away first. Reverse the result if 4 points towards you."
+      },
+      {
+        "label": "Optical purity",
+        "value": "ee = (major − minor)/(major + minor) × 100%",
+        "when": "A two-enantiomer mixture with 80:20 composition has 60% enantiomeric excess."
+      },
+      {
+        "label": "Specific rotation",
+        "value": "[α] = α observed/(l c)",
+        "when": "Common solution convention with l in dm and c in g/mL. State temperature, wavelength and solvent."
+      },
+      {
+        "label": "Newman angles",
+        "value": "0° eclipsed · 60° gauche · 180° anti",
+        "when": "Angles between the selected front and back bonds in a Newman projection."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "Hydrocarbons",
+    "keywords": "alkane alkene alkyne benzene hydrocarbon Markovnikov peroxide Kharasch ozonolysis aromatic",
+    "sources": [
+      "NCERT XI Chemistry, Hydrocarbons",
+      "OpenStax Organic Chemistry, chapters 7–9, 15–16"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Locate the reactive bond and identify the mechanism. For each addition track which carbon receives each group and whether the groups enter from the same face."
+        ]
+      },
+      {
+        "title": "Counting alkane products",
+        "notes": [
+          "Group hydrogens related by symmetry before counting monochloro constitutional products. Propane has two terminal methyl groups related by symmetry and a distinct middle carbon. It gives two connectivities. Relative yields also depend on site reactivity."
+        ]
+      },
+      {
+        "title": "Alkane preparation and carbon accounting",
+        "notes": [
+          "Hydrogenating an alkene preserves the carbon chain. Decarboxylation of a carboxylate removes its carboxyl carbon. Coupling two identical alkyl fragments in a Wurtz reaction doubles their carbon count. A mixed pair can give multiple coupling products."
+        ]
+      },
+      {
+        "title": "Radical substitution",
+        "notes": [
+          "Initiation produces radicals by homolysis. Propagation consumes one radical and produces another, first by H abstraction and then by halogen transfer. Recombining two radicals is termination. A more selective abstraction gives a stronger preference for the site forming the more stable radical."
+        ]
+      },
+      {
+        "title": "Alkene formation and β elimination",
+        "notes": [
+          "Find the leaving-group carbon and each neighbouring carbon bearing H. Eliminate from distinct β sites and check E/Z for each product. With small bases the more substituted product often dominates. Conjugation, bulky bases and anti-periplanar geometry can change the result."
+        ]
+      },
+      {
+        "title": "Markovnikov addition and the peroxide effect",
+        "notes": [
+          "In ordinary propene addition, protonation that leaves the more stable secondary cation leads to 2-bromopropane. In a peroxide-initiated chain, bromine radical addition instead leaves the more stable carbon radical before H transfer, giving 1-bromopropane."
+        ],
+        "structures": [
+          {
+            "name": "2-Bromopropane",
+            "index": 18
+          },
+          {
+            "name": "1-Bromopropane",
+            "index": 19
+          }
+        ]
+      },
+      {
+        "title": "Bromination and halohydrins",
+        "notes": [
+          "A bridged bromonium ion blocks attack from the same face. Opening by bromide gives anti vicinal addition. With water as the nucleophile the halohydrin normally places OH on the more substituted carbon, opposite Br."
+        ]
+      },
+      {
+        "title": "Hydration versus hydroboration",
+        "notes": [
+          "Acid-catalysed hydration can involve a rearranging carbocation. Hydroboration places boron preferentially on the less hindered end. Oxidation replaces B with OH retaining configuration. Propene gives propan-1-ol by this route and propan-2-ol by ordinary acid hydration."
+        ]
+      },
+      {
+        "title": "Oxidation and reductive ozonolysis",
+        "notes": [
+          "Mild syn dihydroxylation retains the C–C bond and gives a vicinal diol. Reductive ozonolysis cleaves it. The end =CH₂ produces HCHO, =CHR gives RCHO and =CR₂ gives a ketone.",
+          "Worked example • Ethanal and propanone as the only two fragments from one acyclic monoalkene imply CH₃CH=C(CH₃)₂. Join the two former carbonyl carbons and remove the two oxygens."
+        ]
+      },
+      {
+        "title": "Terminal alkyne acidity",
+        "notes": [
+          "A terminal alkyne can lose its sp-bound H to a sufficiently strong base. The acetylide stabilises charge through high s character. A weak base such as aqueous hydroxide does not give substantial deprotonation. But-2-yne lacks an acetylenic hydrogen."
+        ],
+        "structures": [
+          {
+            "name": "But-1-yne",
+            "index": 20
+          },
+          {
+            "name": "But-2-yne",
+            "index": 21
+          }
+        ]
+      },
+      {
+        "title": "Alkyne hydration and tautomerism",
+        "notes": [
+          "Conventional mercury-catalysed hydration of a terminal alkyne R–C≡CH gives an enol that generally becomes a methyl ketone for alkyl R. Ethyne gives ethanal. Hydroboration–oxidation with an appropriate bulky borane gives the terminal aldehyde."
+        ]
+      },
+      {
+        "title": "Partial hydrogenation",
+        "notes": [
+          "A poisoned metal surface delivers H from the same side and stops predominantly at an alkene. A dissolving-metal reduction of an ordinary internal alkyne yields mainly the trans alkene. A terminal product has no E/Z alternative."
+        ]
+      },
+      {
+        "title": "Benzene and electrophilic aromatic substitution",
+        "notes": [
+          "Benzene has equivalent carbon–carbon bonds and six delocalised π electrons. Electrophilic attack temporarily disrupts aromaticity in the σ complex. Loss of a proton restores it. Substitution conserves the aromatic ring overall."
+        ]
+      },
+      {
+        "title": "Directing effects and Friedel–Crafts limits",
+        "notes": [
+          "Alkyl and lone-pair donors such as –OH favour ortho and para substitution. Strong resonance withdrawers such as –NO₂ and –CHO favour meta. Halogens slow the overall reaction but direct ortho and para.",
+          "Alkylation can rearrange and give further alkylation. Acylation introduces a carbonyl group that deactivates the product, and the acylium ion avoids ordinary alkyl shifts."
+        ]
+      },
+      {
+        "title": "Side chain versus ring",
+        "notes": [
+          "In toluene a radical substitution can attack a benzylic C–H bond while electrophilic aromatic substitution attacks the ring. Strong side-chain oxidation to a benzoic acid group generally requires at least one benzylic H. tert-Butylbenzene lacks that H."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Which monoalkene gives only propanone on reductive ozonolysis?",
+        "answer": "2,3-dimethylbut-2-ene. Both double-bond carbons carry two methyl groups."
+      },
+      {
+        "question": "What is the difference between but-2-yne reduction on Lindlar catalyst and complete catalytic reduction?",
+        "answer": "The former gives mainly cis-but-2-ene. Complete reduction consumes two H₂ per triple bond and gives butane."
+      },
+      {
+        "question": "Which carbon in propene receives OH after hydroboration–oxidation?",
+        "answer": "The terminal carbon. Boron adds there preferentially and oxidation replaces it by OH."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Hydrocarbon series",
+        "value": "CₙH₂ₙ₊₂ · CₙH₂ₙ · CₙH₂ₙ₋₂",
+        "when": "Open-chain alkane, monoalkene and monoalkyne respectively. A ring also removes two H."
+      },
+      {
+        "label": "Complete combustion",
+        "value": "CₓHᵧ + (x + y/4)O₂ → xCO₂ + (y/2)H₂O",
+        "when": "Assumes complete combustion in sufficient oxygen."
+      },
+      {
+        "label": "Addition to propene",
+        "value": "HBr → 2-bromopropane · HBr with peroxide → 1-bromopropane",
+        "when": "The standard radical reversal applies to HBr. Do not extend it to HCl or HI."
+      },
+      {
+        "label": "Hydration",
+        "value": "Acidic water → Markovnikov · hydroboration–oxidation → anti-Markovnikov",
+        "when": "Hydroboration gives syn addition without a free carbocation."
+      },
+      {
+        "label": "C=C cleavage",
+        "value": "Reductive ozonolysis → aldehydes or ketones",
+        "when": "Replace each alkene carbon’s double bond with C=O. Keep the groups already on it."
+      },
+      {
+        "label": "Alkyne reduction",
+        "value": "Lindlar → cis · dissolving metal → trans",
+        "when": "For suitable internal alkynes. Full catalytic reduction gives the alkane."
+      },
+      {
+        "label": "Aromaticity",
+        "value": "π electrons = 4n + 2",
+        "when": "Requires a cyclic, planar, fully conjugated system in the Hückel model."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "Purification and characterisation",
+    "keywords": "TLC Rf chromatography distillation separation partition crystallisation crystallization combustion empirical formula",
+    "sources": [
+      "NCERT Exemplar • XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques, Q1–53",
+      "NCERT • XI Chemistry Laboratory Manual, unit 3, Purification and Criteria of Purity",
+      "JEE Main 2027 • Chemistry, unit 13"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Choose the property that distinguishes the components. Differences in solubility point to crystallisation or extraction, volatility to distillation, and affinity for stationary and mobile phases to chromatography. Ask whether heat would alter the sample."
+        ]
+      },
+      {
+        "title": "Solids and purity",
+        "notes": [
+          "A suitable recrystallisation solvent dissolves much more of the desired substance when hot than when cold. Insoluble material can be separated from the hot solution. Soluble impurities should remain in the mother liquor as the desired crystals form.",
+          "Slow cooling usually gives larger crystals. A seed crystal provides a starting surface for crystal growth. Extra solvent can reduce recovery because more product remains dissolved when cold.",
+          "A sharp melting range supports purity but cannot establish identity by itself. Many soluble impurities depress and broaden the melting range. A heat-sensitive solid that passes directly to vapour can sometimes be separated from nonvolatile material by sublimation."
+        ]
+      },
+      {
+        "title": "Distillation • choose by constraint",
+        "notes": [
+          "Simple distillation can separate a volatile liquid from a nonvolatile solute. A fractionating column provides successive vapour–liquid equilibria, improving separation for liquids with closer boiling points. An azeotrope limits what ordinary fractional distillation can achieve at fixed pressure.",
+          "Lowering external pressure lowers the boiling temperature. For a water-immiscible, steam-volatile liquid the component vapour pressures add while both liquid phases remain, allowing boiling below the normal boiling points of both components."
+        ]
+      },
+      {
+        "title": "TLC versus paper chromatography",
+        "notes": [
+          "For conventional silica thin-layer chromatography (TLC), stronger adsorption generally gives less travel in a fixed eluent. Classical paper chromatography is described by partition between a liquid retained by the paper and a moving liquid phase."
+        ]
+      },
+      {
+        "title": "Calculating Rf",
+        "notes": [
+          "Rf = distance from origin to spot centre / distance from origin to solvent front. A 3.2 cm spot and 8.0 cm front give 0.40. Use the same baseline and direction for both. Equal values in one solvent system are insufficient to prove identity."
+        ]
+      },
+      {
+        "title": "Partition coefficient",
+        "notes": [
+          "A solute distributed between two immiscible liquids can be characterised by K = concentration in organic layer / concentration in aqueous layer at equilibrium for the same molecular form. If it ionises, the apparent distribution can change with pH."
+        ]
+      },
+      {
+        "title": "Worked composition problem",
+        "notes": [
+          "A 0.300 g compound containing only C, H and O gives 0.440 g CO₂ and 0.180 g H₂O on complete combustion. Carbon mass = 0.440 × 12/44 = 0.120 g. Hydrogen mass = 0.180 × 2/18 = 0.020 g. Oxygen by difference = 0.160 g.",
+          "Moles of atoms are 0.010, 0.020 and 0.010. The empirical formula is CH₂O. Oxygen by difference requires that all other constituent elements have been accounted for."
+        ]
+      },
+      {
+        "title": "Element detection and interference",
+        "notes": [
+          "In the classical Lassaigne analysis covalently bound elements are converted into ions for detection. A Prussian-blue result indicates nitrogen in the standard nitrogen test, and violet with nitroprusside supports sulfide. Nitrogen and sulfur together can form thiocyanate, giving a blood-red iron(III) complex."
+        ]
+      },
+      {
+        "title": "Halogen identification",
+        "notes": [
+          "AgCl is white and dissolves in dilute ammonia. AgBr is cream and needs stronger ammonia. AgI is yellow and remains insoluble in ammonia. Other precipitating ions can interfere, so a silver precipitate alone is insufficient."
+        ]
+      },
+      {
+        "title": "Dumas versus Kjeldahl",
+        "notes": [
+          "Dumas analysis estimates nitrogen from molecular nitrogen. Conventional Kjeldahl estimates nitrogen that is converted to ammonium. Nitro, azo and some ring nitrogen compounds are limitations of the unmodified method. For a wet gas sample subtract water vapour pressure before using PV = nRT."
+        ]
+      },
+      {
+        "title": "Sulfur and phosphorus bookkeeping",
+        "notes": [
+          "One mole of BaSO₄ corresponds to one mole of S. One mole of Mg₂P₂O₇ corresponds to two moles of P. Convert the weighed solid to moles first, apply the atom ratio and divide the element mass by the original sample mass."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "A substance decomposes before reaching its normal boiling point. Which condition could lower its boiling point?",
+        "answer": "Reduced pressure. Steam distillation also merits consideration when the substance is steam volatile, immiscible with water and stable under those conditions."
+      },
+      {
+        "question": "Two spots travel 2 and 4 cm with a solvent front at 5 cm. Which is more strongly retained?",
+        "answer": "The first spot, with a ratio of 0.40 versus 0.80. This comparison assumes the same stationary phase and eluent on the same run."
+      },
+      {
+        "question": "A 0.50 g sample gives 0.88 g CO₂. What is the carbon percentage?",
+        "answer": "Carbon mass = 0.88 × 12/44 = 0.24 g. The mass percentage is 48%."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Thin-layer chromatography",
+        "value": "Rf = spot travel / solvent-front travel",
+        "when": "Measure from the same origin. Rf lies between 0 and 1 in a normal run."
+      },
+      {
+        "label": "Partition",
+        "value": "K = c organic / c aqueous",
+        "when": "Same molecular form at fixed temperature. Ionisation changes the apparent distribution."
+      },
+      {
+        "label": "Carbon by combustion",
+        "value": "%C = 100 × (12/44) × m(CO₂)/m(sample)",
+        "when": "Assume quantitative conversion and collection. Use the same mass unit."
+      },
+      {
+        "label": "Hydrogen by combustion",
+        "value": "%H = 100 × (2/18) × m(H₂O)/m(sample)",
+        "when": "Count both H atoms in water."
+      },
+      {
+        "label": "Nitrogen by gas volume",
+        "value": "%N = 100 × 28 × n(N₂)/m(sample in g)",
+        "when": "Use dry gas pressure and n = PV/RT with compatible units."
+      },
+      {
+        "label": "Gravimetric halogen",
+        "value": "%X = 100 × m(AgX) × M(X) / [m(sample) × M(AgX)]",
+        "when": "One mole AgX per mole of Cl, Br or I in the ideal Carius determination."
+      },
+      {
+        "label": "Empirical to molecular",
+        "value": "Multiplier = molar mass / empirical formula mass",
+        "when": "An integer within experimental uncertainty. Scale all subscripts."
       }
     ]
   },
   {
     "subject": "Organic Chemistry",
     "grade": 12,
-    "title": "Haloalkanes • substitution and elimination",
+    "title": "Haloalkanes and haloarenes",
     "keywords": "SN1 SN2 E1 E2 alkyl halides nucleophilic substitution stereochemistry",
     "sources": [
       "OpenStax • Organic Chemistry, §§11.2–11.12",
@@ -177,6 +1047,82 @@
         "notes": [
           "For CH₃Br with a nucleophile there is no β carbon, so E2 is impossible. For (CH₃)₃CBr with a strong base, the crowded centre blocks SN2 and nine β hydrogens are available for elimination to 2-methylpropene."
         ]
+      },
+      {
+        "title": "Alkyl, allylic, benzylic, vinyl and aryl",
+        "notes": [
+          "Identify the carbon actually bonded to X. Allyl chloride is CH₂=CH–CH₂Cl. Vinyl chloride is CH₂=CHCl. Benzyl chloride is C₆H₅CH₂Cl. Chlorobenzene is C₆H₅Cl. Only the first and third put X on an sp³ carbon adjacent to a π system."
+        ],
+        "structures": [
+          {
+            "name": "Benzyl chloride",
+            "index": 22
+          },
+          {
+            "name": "Chlorobenzene",
+            "index": 23
+          }
+        ]
+      },
+      {
+        "title": "Geminal and vicinal dihalides",
+        "notes": [
+          "Two halogens on one carbon give a geminal dihalide, as in 1,1-dichloroethane. On neighbours they give a vicinal dihalide, as in 1,2-dichloroethane. Halogen addition across ethene gives the latter arrangement."
+        ],
+        "structures": [
+          {
+            "name": "1,1-Dichloroethane",
+            "index": 24
+          },
+          {
+            "name": "1,2-Dichloroethane",
+            "index": 25
+          }
+        ]
+      },
+      {
+        "title": "Preparing and exchanging halides",
+        "notes": [
+          "Replacing an alcohol OH requires activation because hydroxide leaves poorly. Addition of HX to an alkene instead changes the saturation of the carbon skeleton. Finkelstein exchange commonly uses iodide and precipitation of an alkali chloride or bromide. Swarts exchange introduces F."
+        ]
+      },
+      {
+        "title": "Ambident nucleophiles",
+        "notes": [
+          "A nucleophile with two possible donor atoms can give different connectivity. In standard primary alkyl halide comparisons KCN favours R–C≡N while AgCN favours R–N≡C. Similarly, alkali nitrite often gives R–O–N=O and silver nitrite favours R–NO₂."
+        ]
+      },
+      {
+        "title": "Haloarene resistance and activation",
+        "notes": [
+          "Overlap with a halogen lone pair gives the aryl C–X bond partial double-bond character. A simple phenyl cation is costly and ordinary backside substitution at the ring carbon is disfavoured.",
+          "A nitro group ortho or para to X can stabilise an anionic addition intermediate by resonance. The meta isomer lacks this direct stabilisation. In addition-limited activated systems aryl fluoride can react fastest."
+        ]
+      },
+      {
+        "title": "C–C coupling and Grignard reagents",
+        "notes": [
+          "Wurtz joins alkyl fragments, Fittig joins aryl fragments and Wurtz–Fittig joins alkyl and aryl fragments. In RMgX carbon behaves as a nucleophile. Reaction with CO₂ and acid work-up adds one carbon and gives RCOOH."
+        ]
+      },
+      {
+        "title": "Physical properties and environmental context",
+        "notes": [
+          "Polar C–X bonds do not guarantee high water solubility. For comparable alkyl chlorides, bromides and iodides, increasing polarizability generally raises boiling point. Branching often lowers it. The more symmetric para-dichlorobenzene packs efficiently in crystals.",
+          "Some chlorofluorocarbons release chlorine radicals in the stratosphere. DDT is a persistent organochlorine associated with accumulation in food webs. Keep these environmental effects distinct."
+        ]
+      },
+      {
+        "title": "Hunsdiecker carbon count",
+        "notes": [
+          "Decarboxylative halogenation of a silver carboxylate removes the carboxyl carbon. For example, the propanoate skeleton gives a two-carbon haloalkane. Compare this with simple alcohol substitution, which retains the chain."
+        ]
+      },
+      {
+        "title": "Allylic versus addition products",
+        "notes": [
+          "Allylic radical substitution preserves a double bond and replaces an adjacent H. Addition consumes the double bond. Resonance of an unsymmetrical allyl radical can lead to different product positions. Track the final π bond in each drawing."
+        ]
       }
     ],
     "checks": [
@@ -187,8 +1133,1016 @@
       {
         "question": "Why can neopentyl bromide react slowly by SN2?",
         "answer": "The reactive carbon is primary but the adjacent quaternary carbon blocks backside approach. Counting only substituents on the reactive carbon misses this."
+      },
+      {
+        "question": "Why can benzyl chloride undergo substitution more readily than chlorobenzene?",
+        "answer": "The benzylic carbon is sp³ and adjacent to a delocalising ring. In chlorobenzene chlorine is directly attached to the aromatic carbon."
+      },
+      {
+        "question": "Does hydrolysing CH₃CH₂CN produce a two-carbon or three-carbon acid?",
+        "answer": "Three. The nitrile carbon becomes C1 in propanoic acid."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Nucleophilic substitution",
+        "value": "SN1: k[RX] · SN2: k[RX][Nu]",
+        "when": "Ideal rate laws. SN1 allows shifts. SN2 gives backside inversion."
+      },
+      {
+        "label": "Elimination",
+        "value": "E1: k[RX] · E2: k[RX][base]",
+        "when": "E2 normally requires anti-periplanar H and leaving group. Check β-H availability."
+      },
+      {
+        "label": "Halide leaving groups",
+        "value": "I⁻ > Br⁻ > Cl⁻ ≫ F⁻",
+        "when": "Comparable alkyl substrates. Activated aromatic substitution can show a different order."
+      },
+      {
+        "label": "Carbon counting",
+        "value": "RX → RCN adds one carbon",
+        "when": "The nitrile carbon becomes the carbonyl carbon after hydrolysis."
+      },
+      {
+        "label": "Halogen exchange",
+        "value": "Finkelstein → R–I · Swarts → R–F",
+        "when": "Alkyl halide interconversion. Salt precipitation drives the classic iodide exchange."
+      },
+      {
+        "label": "Organomagnesium",
+        "value": "RMgX + H₂O → RH + Mg(OH)X",
+        "when": "Protic groups consume the carbon nucleophile before carbonyl addition."
       }
     ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Alcohols, phenols and ethers",
+    "keywords": "hydroxyl Williamson Lucas Kolbe Schmitt Reimer Tiemann ethylene glycol diol anisole",
+    "sources": [
+      "NCERT XII Chemistry, Alcohols, Phenols and Ethers",
+      "OpenStax Organic Chemistry, chapters 17–18"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "First identify the C–O attachment. An aryl OH, a benzylic OH and an ether oxygen have different acidity and cleavage patterns. Use the carbon bearing OH to classify an alcohol."
+        ]
+      },
+      {
+        "title": "Alcohol, phenol and ether identity",
+        "notes": [
+          "C₆H₅CH₂OH is a primary benzylic alcohol. C₆H₅OH is a phenol. C₆H₅OCH₃ is anisole, an ether. For alcohol degree count carbon neighbours of the carbon bearing OH, not the total carbons in the molecule."
+        ]
+      },
+      {
+        "title": "Hydrogen bonding and boiling point",
+        "notes": [
+          "Alcohol molecules donate and accept hydrogen bonds. Ethers accept them from water but lack an O–H donor. Ethanol therefore boils above its isomer dimethyl ether. Water solubility generally falls as the nonpolar chain grows."
+        ]
+      },
+      {
+        "title": "Alcohol formation from a carbonyl",
+        "notes": [
+          "Reduction converts an aldehyde into a primary alcohol and a ketone into a secondary alcohol. With Grignard addition followed by work-up, formaldehyde gives a primary alcohol, other ordinary aldehydes give secondary alcohols and ketones give tertiary alcohols. Count the new C–C bond."
+        ]
+      },
+      {
+        "title": "Lucas test and substitution",
+        "notes": [
+          "In the usual Lucas test a poorly soluble chloride causes turbidity. Simple tertiary alcohols respond fastest, secondary alcohols more slowly and ordinary primary alcohols react slowly at room temperature. Benzylic and allylic substrates can depart from that pattern."
+        ]
+      },
+      {
+        "title": "Dehydration and rearrangements",
+        "notes": [
+          "Protonation converts OH into a better leaving group. For a secondary or tertiary cation, check a shift before removing a β-H. Butan-2-ol typically gives more but-2-ene than but-1-ene. An alkene needs a β-H on an adjacent carbon."
+        ]
+      },
+      {
+        "title": "Oxidation and ester formation",
+        "notes": [
+          "For a primary alcohol, an aldehyde retains a hydrogen on the carbonyl carbon. Further oxidation gives an acid. A secondary alcohol gives a ketone. Esterification with a carboxylic acid instead forms RCOOR′ and water in a reversible reaction."
+        ]
+      },
+      {
+        "title": "Ethylene glycol • two adjacent OH groups",
+        "notes": [
+          "Ethane-1,2-diol is HOCH₂CH₂OH. Both carbons are primary. It is a vicinal diol, and the two OH groups can form a five-membered cyclic acetal with an aldehyde or a ketone under acid catalysis.",
+          "Periodate cleavage splits the bond joining the two OH-bearing carbons. Each carbon in ethylene glycol becomes methanal. For propane-1,2-diol the fragments are methanal and ethanal. Count the carbon substituents on each end before splitting."
+        ],
+        "structures": [
+          {
+            "name": "Ethane-1,2-diol",
+            "index": 28
+          },
+          {
+            "name": "Propane-1,2-diol",
+            "index": 29
+          }
+        ]
+      },
+      {
+        "title": "Phenol acidity and substituent position",
+        "notes": [
+          "Phenoxide has resonance contributors with charge at ortho and para carbons. A nitro group at either site accepts electron density by resonance, usually increasing acidity more than at meta. Phenol reacts with hydroxide but ordinarily gives no CO₂ with bicarbonate."
+        ]
+      },
+      {
+        "title": "Phenol ring substitution",
+        "notes": [
+          "The OH group activates the ring and directs ortho and para. Bromine water commonly gives a white 2,4,6-tribromophenol precipitate. A less polar medium and controlled substitution can favour monobromination. Product counts depend on conditions."
+        ]
+      },
+      {
+        "title": "Kolbe–Schmitt versus Reimer–Tiemann",
+        "notes": [
+          "For Kolbe–Schmitt, carbon dioxide is the new carboxyl carbon. For Reimer–Tiemann, dichlorocarbene is the electrophilic species and hydrolysis reveals an aldehyde. In both common products the original phenolic OH remains."
+        ],
+        "structures": [
+          {
+            "name": "Salicylic acid",
+            "index": 26
+          },
+          {
+            "name": "Salicylaldehyde",
+            "index": 27
+          }
+        ]
+      },
+      {
+        "title": "Williamson synthesis and ether cleavage",
+        "notes": [
+          "To make tert-butyl methyl ether, take methyl as the electrophilic end and tert-butoxide as the nucleophile. Using tert-butyl halide instead promotes elimination. For cleavage by HX on an unsymmetrical dialkyl ether, attack at the less hindered end is typical unless a stable carbocation can form."
+        ]
+      },
+      {
+        "title": "Anisole and aromatic ethers",
+        "notes": [
+          "The methoxy oxygen donates a lone pair into the ring. Substitution tends towards ortho and para, often favouring para for a bulky incoming group. Cleaving anisole at the alkyl end leaves phenol, not an aryl iodide."
+        ]
+      },
+      {
+        "title": "Phenol from cumene and chlorobenzene",
+        "notes": [
+          "The industrial cumene route produces phenol together with propanone after cleavage of a hydroperoxide intermediate. In the chlorobenzene route substitution first yields phenoxide under forcing alkaline conditions. Acidification gives phenol. Only the cumene route explains a carbonyl coproduct."
+        ]
+      },
+      {
+        "title": "Ethanol versus phenol in tests",
+        "notes": [
+          "Both can release hydrogen with sodium. Only phenol ordinarily forms a salt with aqueous sodium hydroxide. Many phenols give coloured complexes with neutral ferric chloride. Colour alone cannot establish a unique structure."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Which carbonyl plus CH₃MgBr gives propan-2-ol after work-up?",
+        "answer": "Ethanal. Its two carbons plus the new methyl give three, and the aldehydic hydrogen remains on the carbinol carbon."
+      },
+      {
+        "question": "Which phenol reaction installs a carboxyl group rather than an aldehyde?",
+        "answer": "Kolbe–Schmitt. Reimer–Tiemann gives a formyl group."
+      },
+      {
+        "question": "What products result from periodate cleavage of HOCH₂CH(OH)CH₃?",
+        "answer": "HCHO and CH₃CHO. One alcohol carbon had two H atoms, the other had H and methyl."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Oxidation",
+        "value": "RCH₂OH → RCHO → RCOOH",
+        "when": "Controlled primary oxidation can stop at the aldehyde. Stronger oxidation can continue."
+      },
+      {
+        "label": "Secondary alcohol",
+        "value": "R₂CHOH → R₂C=O",
+        "when": "A tertiary alcohol has no H on the OH-bearing carbon. Ordinary oxidation without C–C cleavage is blocked."
+      },
+      {
+        "label": "Acidity",
+        "value": "Carboxylic acid > phenol > simple alkanol",
+        "when": "Compare conjugate-base stabilisation. Substitution and solvent matter."
+      },
+      {
+        "label": "Williamson",
+        "value": "RO⁻ + R′X → ROR′ + X⁻",
+        "when": "Use a methyl or accessible primary electrophile to favour SN2."
+      },
+      {
+        "label": "Kolbe–Schmitt",
+        "value": "Phenoxide + CO₂ → salicylate → salicylic acid",
+        "when": "The major textbook product gains –COOH ortho to OH after acidification."
+      },
+      {
+        "label": "Reimer–Tiemann",
+        "value": "Phenol → 2-hydroxybenzaldehyde",
+        "when": "Formylation introduces –CHO, usually ortho. Distinguish it from carboxylation."
+      },
+      {
+        "label": "Ether cleavage",
+        "value": "Ph–O–CH₃ + HI → PhOH + CH₃I",
+        "when": "Iodide attacks methyl. The aryl carbon resists ordinary SN2."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Aldehydes and ketones",
+    "keywords": "carbonyl ketone aldehyde aldol Cannizzaro haloform iodoform tests Tollens Fehling reduction",
+    "sources": [
+      "NCERT XII Chemistry, Aldehydes, Ketones and Carboxylic Acids",
+      "OpenStax Organic Chemistry, chapters 19, 22 and 23"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Put a mark on the carbonyl carbon, then inspect its neighbours for α-H. Attack at C=O and reaction at the adjacent carbon are different pathways."
+        ]
+      },
+      {
+        "title": "Identifying the carbonyl carbon",
+        "notes": [
+          "An aldehyde carbonyl carries at least one H. A ketone carbonyl bears two carbon groups. A hydrogen on the carbonyl carbon is aldehydic. A hydrogen on a carbon next to it is α. Benzaldehyde has the first type but lacks the second."
+        ]
+      },
+      {
+        "title": "Routes to aldehydes and ketones",
+        "notes": [
+          "Controlled oxidation of a primary alcohol gives an aldehyde. Oxidation of a secondary alcohol gives a ketone. Rosenmund reduction converts an acyl chloride to an aldehyde using a deactivated catalyst. Selective reduction of a nitrile followed by hydrolysis can also stop at an aldehyde."
+        ]
+      },
+      {
+        "title": "Nucleophilic addition and selectivity",
+        "notes": [
+          "A nucleophile approaches electrophilic carbon while π density shifts to oxygen. The alkoxide is then protonated. A ketone is usually less accessible and less electrophilic than a comparable aldehyde. Resonance and electron-withdrawing groups can change the comparison."
+        ]
+      },
+      {
+        "title": "Grignard addition and carbon counting",
+        "notes": [
+          "A ketone retains both carbon substituents and gains the carbon group of RMgX. Propanone plus an ethyl nucleophile followed by protonation gives 2-methylbutan-2-ol. Free OH or COOH would first consume organomagnesium reagent through proton transfer."
+        ]
+      },
+      {
+        "title": "Hemiacetals, acetals and ketals",
+        "notes": [
+          "Addition of an alcohol gives a carbon bearing OH and OR. Conversion to two OR groups gives an acetal. Ethylene glycol can make a cyclic acetal. This protects a carbonyl from many bases and nucleophiles until aqueous acid restores it."
+        ]
+      },
+      {
+        "title": "Nitrogen derivatives and 2,4-DNP",
+        "notes": [
+          "Hydroxylamine gives an oxime. Hydrazine gives a hydrazone. A primary amine gives an imine. A coloured 2,4-dinitrophenylhydrazone precipitate supports the presence of an aldehyde or ketone but does not distinguish the two classes."
+        ]
+      },
+      {
+        "title": "Tollens and Fehling comparisons",
+        "notes": [
+          "An ordinary aldehyde reduces Tollens reagent to metallic silver. Simple ketones normally fail. α-Hydroxy ketones and reducing sugars are important exceptions. Fehling solution commonly gives red Cu₂O with aliphatic aldehydes. Benzaldehyde usually fails this second test."
+        ]
+      },
+      {
+        "title": "Enols and enolates",
+        "notes": [
+          "Removal of an α-H gives an enolate with charge shared between carbon and oxygen. Reaction at its carbon end forms a C–C bond. In unsymmetrical ketones inspect both α positions for different enolates."
+        ]
+      },
+      {
+        "title": "Aldol addition and condensation",
+        "notes": [
+          "An enolate attacks a second carbonyl. The donor retains its carbonyl while the acceptor becomes an alcohol. The OH is on the β carbon of the product. Dehydrating 3-hydroxybutanal gives but-2-enal.",
+          "If both partners can enolise, multiple products are possible. Benzaldehyde can act as an acceptor in a crossed aldol even though it cannot supply its own enolate."
+        ],
+        "structures": [
+          {
+            "name": "3-Hydroxybutanal",
+            "index": 30
+          },
+          {
+            "name": "But-2-enal",
+            "index": 31
+          }
+        ]
+      },
+      {
+        "title": "Cannizzaro disproportionation",
+        "notes": [
+          "A non-enolisable aldehyde such as benzaldehyde can transfer hydride between two aldehyde-derived species in concentrated base. The products are benzoate and benzyl alcohol. Acidification converts benzoate to benzoic acid."
+        ]
+      },
+      {
+        "title": "Haloform and iodoform tests",
+        "notes": [
+          "Search for CH₃CO– or a group oxidisable to it. Propan-2-ol and ethanal give the yellow iodoform result. Propan-1-ol gives propanal, which lacks the necessary motif. The methyl carbon becomes CHI₃."
+        ]
+      },
+      {
+        "title": "Ketone reaction map • choose the bond change",
+        "notes": [
+          "For propanone, reduction gives propan-2-ol, deoxygenation gives propane and carbon addition can give a tertiary alcohol. A Baeyer–Villiger oxidation inserts an O between a carbonyl carbon and a migrating group. Propanone therefore gives methyl ethanoate."
+        ],
+        "structures": [
+          {
+            "name": "Propanone",
+            "index": 32
+          },
+          {
+            "name": "Methyl ethanoate",
+            "index": 33
+          }
+        ]
+      },
+      {
+        "title": "Clemmensen versus Wolff–Kishner",
+        "notes": [
+          "Both replace an aldehyde or ketone carbonyl oxygen by two hydrogens while retaining the carbon. Clemmensen uses an acidic medium. Wolff–Kishner proceeds through a hydrazone under basic conditions. Consider which conditions other functional groups can tolerate."
+        ]
+      },
+      {
+        "title": "Rosenmund versus Stephen reduction",
+        "notes": [
+          "Rosenmund starts from an acid chloride. Stephen reduction starts from a nitrile and reaches an iminium salt before hydrolysis. In each case the functional carbon becomes the aldehyde carbon. A complete reduction of the nitrile instead gives an amine."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "An unknown gives 2,4-DNP and iodoform but fails Tollens. Which fits better, propanone or ethanal?",
+        "answer": "Propanone. Both can give the first two tests, but ethanal normally reduces Tollens reagent."
+      },
+      {
+        "question": "Why can benzaldehyde take part in a crossed aldol reaction?",
+        "answer": "It has an electrophilic carbonyl. The other compound supplies the enolate, so benzaldehyde need not have an α-H."
+      },
+      {
+        "question": "Which bond is made in the self-aldol of ethanal?",
+        "answer": "The α carbon of the donor joins the carbonyl carbon of the acceptor. The product has four carbon atoms."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Carbonyl addition",
+        "value": "R₂C=O + Nu⁻ → R₂C(O⁻)Nu → R₂C(OH)Nu",
+        "when": "For an anionic nucleophile followed by protonation. The carbon changes from planar to tetrahedral."
+      },
+      {
+        "label": "Hydride reduction",
+        "value": "RCHO → RCH₂OH · R₂CO → R₂CHOH",
+        "when": "NaBH₄ commonly reduces ordinary aldehydes and ketones while leaving a simple ester intact."
+      },
+      {
+        "label": "Deoxygenation",
+        "value": "C=O → CH₂",
+        "when": "Clemmensen uses acidic conditions. Wolff–Kishner uses strongly basic conditions. Check other sensitive groups."
+      },
+      {
+        "label": "Aldol addition",
+        "value": "2 CH₃CHO → CH₃CH(OH)CH₂CHO",
+        "when": "An enolisable donor supplies the new C–C bond. Dehydration gives an α,β-unsaturated carbonyl."
+      },
+      {
+        "label": "Cannizzaro",
+        "value": "2 RCHO → RCOO⁻ + RCH₂OH",
+        "when": "Typical aldehyde without α-H in strong base. One equivalent is oxidised and one reduced."
+      },
+      {
+        "label": "Iodoform",
+        "value": "RCOCH₃ → RCOO⁻ + CHI₃",
+        "when": "Also positive for compounds oxidised to that motif, including ethanol and suitable secondary alcohols."
+      },
+      {
+        "label": "Oxime and hydrazone",
+        "value": "C=O → C=NOH or C=NNH₂",
+        "when": "Condensation with hydroxylamine or hydrazine respectively releases water."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Carboxylic acids and derivatives",
+    "keywords": "carboxyl acidity esterification hydrolysis acid chloride HVZ decarboxylation saponification",
+    "sources": [
+      "NCERT XII Chemistry, Aldehydes, Ketones and Carboxylic Acids",
+      "OpenStax Organic Chemistry, chapters 20–21"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Look for an acyl carbon attached to a potential leaving group. Track the carboxyl carbon separately when the product gains or loses a carbon."
+        ]
+      },
+      {
+        "title": "Carboxylate resonance and acidity",
+        "notes": [
+          "In RCOO⁻ the two C–O bonds are equivalent. Both major contributors place the charge on oxygen. In the acid the C=O and C–OH environments differ. Preferential stabilisation of the conjugate base favours dissociation."
+        ]
+      },
+      {
+        "title": "Substituent effects",
+        "notes": [
+          "Electron-withdrawing substituents usually raise acidity by stabilising RCOO⁻. The effect weakens with distance. Trichloroacetic acid is stronger than chloroacetic acid, which is stronger than acetic acid. For benzoic acids compare resonance at ortho and para in addition to induction."
+        ]
+      },
+      {
+        "title": "Preparation and carbon bookkeeping",
+        "notes": [
+          "Oxidising a primary alcohol or an aldehyde retains carbon count. Hydrolysis of a nitrile keeps its C≡N carbon. Carbonation of a Grignard reagent introduces the carbon of CO₂. Thus ethylmagnesium bromide gives propanoic acid after acidification."
+        ]
+      },
+      {
+        "title": "Nucleophilic acyl substitution",
+        "notes": [
+          "Attack makes a tetrahedral intermediate. Re-forming C=O expels a leaving group. An amide is relatively unreactive because nitrogen donates strongly into the carbonyl and the departing amide anion would be strongly basic."
+        ]
+      },
+      {
+        "title": "Esterification and hydrolysis",
+        "notes": [
+          "In ordinary Fischer esterification the alcohol oxygen becomes the single-bonded ester oxygen. Acidic hydrolysis is reversible. Base hydrolysis traps the product as a carboxylate, which resists further nucleophilic attack. Ethyl ethanoate gives ethanol and ethanoate in base."
+        ],
+        "structures": [
+          {
+            "name": "Ethanoic acid",
+            "index": 34
+          },
+          {
+            "name": "Ethyl ethanoate",
+            "index": 35
+          }
+        ]
+      },
+      {
+        "title": "Reduction selectivity",
+        "notes": [
+          "LiAlH₄ generally reduces carboxylic acids to primary alcohols and esters to alcohol products. For an ester, track both the acyl fragment and the group on oxygen. NaBH₄ under ordinary conditions usually leaves these functions intact."
+        ]
+      },
+      {
+        "title": "Hell–Volhard–Zelinsky reaction",
+        "notes": [
+          "The HVZ transformation replaces an α hydrogen of a carboxylic acid with halogen. Propanoic acid gives 2-halopropanoic acid. Benzoic acid has no suitable α-H. Check the adjacent carbon before suggesting the reaction."
+        ]
+      },
+      {
+        "title": "Decarboxylation and Kolbe electrolysis",
+        "notes": [
+          "Soda-lime decarboxylation gives a hydrocarbon with one fewer carbon than the carboxylate. In Kolbe electrolysis two radicals formed after CO₂ loss can combine. Propanoate therefore gives ethane by the first pathway and butane by the ideal coupling pathway."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "What products follow alkaline hydrolysis of methyl propanoate?",
+        "answer": "Propanoate and methanol. The ester methyl group originally attached to oxygen becomes the alcohol."
+      },
+      {
+        "question": "Two acids have pKₐ values 3 and 5. What is the Kₐ ratio?",
+        "answer": "The first has 100 times the Kₐ in the same solvent at the same temperature."
+      },
+      {
+        "question": "Why does ethanoic acid boil above a comparable aldehyde?",
+        "answer": "Carboxylic acids can associate strongly through paired hydrogen bonds. An ordinary aldehyde lacks the corresponding O–H donor."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Acid dissociation",
+        "value": "Kₐ = [H₃O⁺][RCOO⁻]/[RCOOH]",
+        "when": "Dilute-solution expression. One pKₐ unit represents a factor of ten in Kₐ."
+      },
+      {
+        "label": "Bicarbonate test",
+        "value": "RCOOH + NaHCO₃ → RCOONa + CO₂ + H₂O",
+        "when": "Ordinary carboxylic acids release gas. Simple phenols generally do not."
+      },
+      {
+        "label": "Fischer esterification",
+        "value": "RCOOH + R′OH ⇌ RCOOR′ + H₂O",
+        "when": "Acid catalysis. Excess alcohol or removing water can favour ester."
+      },
+      {
+        "label": "Saponification",
+        "value": "RCOOR′ + OH⁻ → RCOO⁻ + R′OH",
+        "when": "Acid work-up is required to obtain the free acid."
+      },
+      {
+        "label": "Acyl reactivity",
+        "value": "Acid chloride > anhydride > ester > amide",
+        "when": "Typical neutral derivatives under comparable nucleophilic substitution conditions."
+      },
+      {
+        "label": "Carbon change",
+        "value": "RCN → RCOOH · RCOO⁻ → RH + CO₂ equivalent",
+        "when": "Nitrile hydrolysis retains its carbon. Decarboxylation removes the carboxyl carbon."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Amines and diazonium salts",
+    "keywords": "amine aniline Gabriel basicity Hofmann Hoffmann bromamide Hinsberg diazotisation Sandmeyer azo",
+    "sources": [
+      "NCERT XII Chemistry, Amines",
+      "OpenStax Organic Chemistry, chapter 24"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Count groups on nitrogen, check where its lone pair can spread and decide whether the substrate is aliphatic or aromatic before applying a reaction rule."
+        ]
+      },
+      {
+        "title": "Degree and nomenclature",
+        "notes": [
+          "C₆H₅NH₂ is aniline, a primary arylamine. C₆H₅CH₂NH₂ is benzylamine with an sp³ spacer. (CH₃)₃CNH₂ is also primary since nitrogen has only one carbon neighbour. CH₃NHCH₂CH₃ is N-methylethanamine."
+        ]
+      },
+      {
+        "title": "Basicity in water and the gas phase",
+        "notes": [
+          "Electron donation favours proton binding, while crowding and hydration change the free energy of the ammonium ion in water. In the simple methyl series in water the usual order is dimethylamine > methylamine > trimethylamine > ammonia. Avoid applying this exact order to every alkyl series."
+        ]
+      },
+      {
+        "title": "Aniline versus benzylamine",
+        "notes": [
+          "In aniline the nitrogen lone pair delocalises into the benzene ring. In benzylamine a CH₂ group interrupts this overlap. Benzylamine is generally more basic. A para nitro group lowers aniline basicity by withdrawing electron density."
+        ],
+        "structures": [
+          {
+            "name": "Aniline",
+            "index": 36
+          },
+          {
+            "name": "Benzylamine",
+            "index": 37
+          }
+        ]
+      },
+      {
+        "title": "Ammonolysis and Gabriel synthesis",
+        "notes": [
+          "Direct alkylation can continue beyond a primary amine because the first product still has a lone pair. Gabriel synthesis uses a protected nitrogen nucleophile and an accessible alkyl electrophile. Ordinary aryl halides resist the required SN2 step."
+        ]
+      },
+      {
+        "title": "Reduction versus Hofmann bromamide degradation",
+        "notes": [
+          "Reducing CH₃CONH₂ retains the carbonyl carbon and gives ethylamine. Hofmann rearrangement of the same primary amide gives methylamine. Migration from carbonyl carbon to nitrogen precedes loss of that carbon. Reduction of a nitroarene gives the corresponding arylamine."
+        ]
+      },
+      {
+        "title": "Hinsberg and carbylamine tests",
+        "notes": [
+          "A primary amine gives a sulfonamide with an acidic N–H that can dissolve in base. A secondary amine gives a sulfonamide without N–H. A tertiary amine lacks N–H and can instead form an ammonium salt in dilute acid.",
+          "The standard carbylamine test is associated with primary aliphatic and aromatic amines. It does not distinguish a primary arylamine from a primary alkylamine."
+        ]
+      },
+      {
+        "title": "Nitrous acid and diazonium stability",
+        "notes": [
+          "A primary aliphatic diazonium ion usually loses N₂ readily and can give mixed products. A primary aromatic amine can furnish an arenediazonium ion in cold solution. The aromatic and aliphatic cases cannot be interchanged."
+        ]
+      },
+      {
+        "title": "Sandmeyer and related substitutions",
+        "notes": [
+          "In the Sandmeyer transformation Cu(I) salts enable replacement by Cl, Br or CN. Iodide substitution can proceed with KI. Hydrolysis gives phenol. Conversion through the tetrafluoroborate is associated with the Balz–Schiemann fluorination."
+        ]
+      },
+      {
+        "title": "Azo coupling and ring activation",
+        "notes": [
+          "An activated ring such as phenoxide couples with the diazonium electrophile, often para when that site is free. The product contains Ar–N=N–Ar′. The extended conjugated system accounts for the colour of many azo dyes."
+        ]
+      },
+      {
+        "title": "Aniline substitution and protection",
+        "notes": [
+          "Free –NH₂ strongly activates the ring and favours ortho and para attack. Strong acid can protonate it to –NH₃⁺, reversing the directing tendency. Acylation makes the lone pair less available and moderates substitution. Hydrolysis then restores –NH₂."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Which gives a shorter carbon skeleton, reducing propanamide or Hofmann rearrangement?",
+        "answer": "Hofmann rearrangement gives ethylamine. Reduction gives propylamine with the original three carbons."
+      },
+      {
+        "question": "Why is tert-butylamine a primary amine?",
+        "answer": "One tert-butyl group is attached to nitrogen. The carbon directly attached to nitrogen is tertiary, which is a different classification."
+      },
+      {
+        "question": "What visible structural clue separates an azo coupling product from a Sandmeyer product?",
+        "answer": "Azo coupling preserves an N=N bridge. Sandmeyer replacement releases the two nitrogens as N₂."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Classification",
+        "value": "RNH₂ · R₂NH · R₃N · R₄N⁺",
+        "when": "Primary, secondary, tertiary amines and quaternary ammonium. Count carbon groups bonded directly to N."
+      },
+      {
+        "label": "Conjugate pair",
+        "value": "pKₐ(BH⁺) + pKᵦ(B) = pK𝑤",
+        "when": "At 25 °C in water pK𝑤 ≈ 14. A larger pKₐ of BH⁺ usually means a stronger base B."
+      },
+      {
+        "label": "Nitrile reduction",
+        "value": "RCN → RCH₂NH₂",
+        "when": "The nitrile carbon is retained."
+      },
+      {
+        "label": "Hofmann rearrangement",
+        "value": "RCONH₂ → RNH₂",
+        "when": "Loss of the carbonyl carbon gives one fewer carbon atom."
+      },
+      {
+        "label": "Diazotisation",
+        "value": "ArNH₂ → ArN₂⁺",
+        "when": "A primary arylamine forms an arenediazonium salt in cold nitrous acid, conventionally 273–278 K."
+      },
+      {
+        "label": "Substitution map",
+        "value": "ArN₂⁺ → ArCl, ArBr, ArI, ArOH or ArH",
+        "when": "Replacement releases N₂. Azo coupling instead retains the two nitrogens."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Biomolecules",
+    "keywords": "glucose fructose sucrose maltose amino acid peptide DNA RNA vitamin enzymes protein hormones",
+    "sources": [
+      "NCERT XII Chemistry, Biomolecules",
+      "OpenStax Organic Chemistry, chapters 25, 26 and 28",
+      "NIH Office of Dietary Supplements, Biotin fact sheet",
+      "PubChem, trehalose CID 7427"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "For carbohydrates identify the anomeric carbon and see whether it can open. For proteins and nucleic acids follow the bond connecting adjacent units. Sequence and three-dimensional structure answer different questions."
+        ]
+      },
+      {
+        "title": "Classifying sugars",
+        "notes": [
+          "A monosaccharide cannot be hydrolysed to a simpler carbohydrate. Classify its open form by carbonyl type and carbon count. Glucose is an aldohexose, fructose a ketohexose and ribose an aldopentose. Hydrolysis distinguishes a disaccharide from a monosaccharide."
+        ]
+      },
+      {
+        "title": "Glucose ring formation",
+        "notes": [
+          "In glucopyranose, the C5 hydroxyl attacks the C1 aldehyde to form a six-membered hemiacetal ring containing five carbons and one oxygen. The former planar carbonyl carbon becomes an anomeric stereocentre."
+        ]
+      },
+      {
+        "title": "D/L, epimers and anomers",
+        "notes": [
+          "In the usual Fischer orientation the highest-numbered stereocentre determines D or L. A D sugar need not rotate light clockwise. D-glucose and D-mannose differ at C2, glucose and galactose at C4. Anomers differ specifically at the anomeric carbon."
+        ]
+      },
+      {
+        "title": "Mutarotation and osazones",
+        "notes": [
+          "In water the two glucose anomers interconvert through a small open-chain population. Optical rotation approaches an equilibrium value. A glycoside with a locked anomeric centre cannot interconvert that way without cleavage.",
+          "The osazone derivative alters C1 and C2. Glucose, mannose and fructose have matching configurations farther down the chain, so they give the same osazone."
+        ]
+      },
+      {
+        "title": "Reducing sugars and the fructose exception",
+        "notes": [
+          "A free anomeric carbon allows a reducing end. In alkaline reducing-sugar tests fructose can interconvert with aldoses through an enediol, so it responds even though its open form is a ketone. A standard ketone such as propanone lacks this behaviour."
+        ]
+      },
+      {
+        "title": "Maltose, lactose, sucrose and trehalose",
+        "notes": [
+          "Maltose is glucose α(1→4) glucose. Lactose is galactose β(1→4) glucose. Both retain a free anomeric carbon. In sucrose the glucose C1 and fructose C2 form the linkage. In common trehalose the two glucose C1 atoms participate. Both are non-reducing.",
+          "Sucrose hydrolysis gives equimolar glucose and fructose. Their mixture is called invert sugar because the net optical rotation changes sign relative to sucrose."
+        ]
+      },
+      {
+        "title": "Starch, glycogen and cellulose",
+        "notes": [
+          "Amylose is mostly linear α(1→4) glucose. Amylopectin adds α(1→6) branches. Glycogen branches more frequently. Cellulose has β(1→4) chains whose packing supports structural fibres. A long chain may have a reducing end yet give a weak bulk response per unit mass."
+        ]
+      },
+      {
+        "title": "Amino acids and zwitterions",
+        "notes": [
+          "Near neutral pH a simple amino acid such as glycine predominantly contains both –NH₃⁺ and –COO⁻. A net charge of zero need not mean uncharged groups. Lower pH favours the cation, higher pH the anion. Glycine has two H atoms on its α carbon and is achiral."
+        ],
+        "structures": [
+          {
+            "name": "Glycine zwitterion",
+            "index": 38
+          },
+          {
+            "name": "Alanine zwitterion",
+            "index": 39
+          }
+        ]
+      },
+      {
+        "title": "Peptide bonds and sequence",
+        "notes": [
+          "The –CO–NH– link has partial double-bond character and limited rotation. Read a peptide from N terminus to C terminus. Gly–Ala and Ala–Gly have equal masses but different sequences. Add the masses of free residues and subtract approximately 18 g/mol per condensation."
+        ]
+      },
+      {
+        "title": "Protein structure and denaturation",
+        "notes": [
+          "Primary structure specifies sequence. Local hydrogen bonding produces α helices and β sheets. Tertiary structure describes a folded chain and quaternary structure its association with other chains. Ordinary denaturation can disrupt folding while retaining peptide connectivity."
+        ]
+      },
+      {
+        "title": "Enzymes and hormones",
+        "notes": [
+          "An enzyme stabilises the transition state and accelerates approach to equilibrium. It leaves the equilibrium constant unchanged at fixed temperature. A hormone conveys information through a receptor. Insulin is a peptide hormone. Steroid hormones have a different molecular framework."
+        ]
+      },
+      {
+        "title": "Vitamins and solubility",
+        "notes": [
+          "B vitamins and C are water soluble. A, D, E and K are fat soluble. Biotin belongs to the B group despite the older name vitamin H. Grouping by solubility is independent of whether a molecule functions as a coenzyme."
+        ]
+      },
+      {
+        "title": "Nucleoside, nucleotide and strand direction",
+        "notes": [
+          "Base plus sugar gives a nucleoside. Adding phosphate gives a nucleotide. The base is attached at sugar C1′. A standard backbone joins a 3′ oxygen to the following 5′ site through phosphate. DNA uses deoxyribose and usually thymine, RNA uses ribose and usually uracil."
+        ]
+      },
+      {
+        "title": "DNA base pairing and strand orientation",
+        "notes": [
+          "The complementary strand to 5′-AGCTT-3′ is 3′-TCGAA-5′. If asked for the answer in the 5′ to 3′ direction, reverse the second string to 5′-AAGCT-3′. A pair of complementary strands runs antiparallel."
+        ]
+      },
+      {
+        "title": "Biuret and xanthoproteic tests",
+        "notes": [
+          "The biuret colour arises from copper complexation by multiple peptide bonds under alkaline conditions. Free amino acids do not give the usual violet colour. The xanthoproteic response depends mainly on suitably reactive aromatic side chains. These tests probe different structural features."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "A DNA duplex has 100 base pairs and 40 GC pairs. How many base-pair hydrogen bonds are there?",
+        "answer": "40 × 3 + 60 × 2 = 240. There are 200 nucleotides, but only 100 pairs."
+      },
+      {
+        "question": "Why can lactose mutarotate while sucrose cannot before hydrolysis?",
+        "answer": "Lactose has a glucose unit with a free anomeric site. Both anomeric centres participate in the sucrose linkage."
+      },
+      {
+        "question": "Two unbranched linear peptides contain 21 and 30 residues. How many backbone peptide bonds are present?",
+        "answer": "20 + 29 = 49. Subtract one for each separate linear chain."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Common hexoses",
+        "value": "Glucose and fructose · C₆H₁₂O₆",
+        "when": "Open forms are an aldose and a ketose respectively. A common formula does not fix connectivity."
+      },
+      {
+        "label": "Two hexoses",
+        "value": "2 C₆H₁₂O₆ − H₂O → C₁₂H₂₂O₁₁",
+        "when": "Maltose, lactose and sucrose share this formula. Check the linkage for reducing behaviour."
+      },
+      {
+        "label": "Reducing end",
+        "value": "A free anomeric hemiacetal or hemiketal",
+        "when": "Allows ring opening. Sucrose and trehalose have both anomeric sites tied up."
+      },
+      {
+        "label": "Glucose polymers",
+        "value": "(C₆H₁₀O₅)ₙ",
+        "when": "Repeat-unit notation. Starch uses α linkages, cellulose β(1→4)."
+      },
+      {
+        "label": "Linear peptide",
+        "value": "n residues → n − 1 peptide bonds",
+        "when": "One uninterrupted, noncyclic chain. For k separate linear chains use n − k."
+      },
+      {
+        "label": "Double-stranded DNA",
+        "value": "A = T · G = C · H bonds = 2N_AT + 3N_GC",
+        "when": "Count base pairs once. A single isolated strand need not obey equalities."
+      },
+      {
+        "label": "Vitamin grouping",
+        "value": "Fat soluble A, D, E, K · Water soluble B group, C",
+        "when": "Biotin, also called vitamin H or B7, is water soluble."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Polymers",
+    "keywords": "addition condensation rubber nylon PET thermoplastics molecular weight",
+    "sources": [
+      "NCERT XII Chemistry, Polymers, earlier edition",
+      "OpenStax Organic Chemistry, §§31.1–31.5"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Read the repeating unit before memorising a trade name. Identify the backbone linkage, then decide which small molecules could supply it."
+        ]
+      },
+      {
+        "title": "Chain growth versus step growth",
+        "notes": [
+          "In chain growth an active end adds monomers. In step growth any compatible reactive ends can combine. Many step-growth polymers release a small molecule, but polyurethane formation illustrates that step growth does not require elimination."
+        ]
+      },
+      {
+        "title": "Repeat units and averages",
+        "notes": [
+          "To recover the monomer of a simple vinyl polymer, isolate a two-carbon backbone repeat and restore its double bond. For polyethylene M₀ ≈ 28 g/mol. If Mₙ = 56,000 g/mol the average chain contains roughly 2,000 repeats."
+        ]
+      },
+      {
+        "title": "Polyethylene and chain packing",
+        "notes": [
+          "Linear HDPE packs more efficiently than highly branched LDPE. Closer packing usually increases density and stiffness. PVC comes from chloroethene, PTFE from tetrafluoroethene and polystyrene from styrene. Expanded polystyrene is a foam."
+        ]
+      },
+      {
+        "title": "Nylon-6 versus nylon-6,6",
+        "notes": [
+          "Nylon-6 derives from a six-carbon unit such as caprolactam. Nylon-6,6 combines a six-carbon diamine and a six-carbon diacid, counting both carboxyl carbons. Both have recurring amide linkages capable of hydrogen bonding."
+        ]
+      },
+      {
+        "title": "Polyesters and thermosets",
+        "notes": [
+          "PET combines ethylene glycol with a terephthalate unit. Hydrolysis breaks backbone ester links. Bakelite is a cross-linked phenol–formaldehyde material. A network cannot flow like an ordinary linear thermoplastic on reheating."
+        ]
+      },
+      {
+        "title": "Natural and synthetic rubber",
+        "notes": [
+          "Natural rubber is predominantly cis-1,4-polyisoprene. Sulfur cross-links reduce permanent chain slippage. Buna-S uses butadiene and styrene. Buna-N uses butadiene and acrylonitrile. Neoprene derives from chloroprene."
+        ]
+      },
+      {
+        "title": "Degradability and composition",
+        "notes": [
+          "PHBV contains hydroxybutyrate and hydroxyvalerate units connected by ester bonds. Chemical structure and environmental conditions affect degradation. A biological origin alone does not predict the rate of breakdown."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Which monomer produces [–CH₂–CHCl–]ₙ?",
+        "answer": "Restore the double bond to obtain CH₂=CHCl, chloroethene."
+      },
+      {
+        "question": "What does the second 6 count in nylon-6,6?",
+        "answer": "Six carbons in the diacid, including the carbon in each terminal carboxyl group."
+      },
+      {
+        "question": "Equal numbers of chains have molar masses 10 and 30 kg/mol. Calculate Mₙ and M𝑤.",
+        "answer": "Mₙ = 20 kg/mol. M𝑤 = (100 + 900)/(10 + 30) = 25 kg/mol. Dispersity is 1.25."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Degree of polymerisation",
+        "value": "DPₙ ≈ Mₙ / M₀",
+        "when": "Mₙ is number-average molar mass and M₀ repeat-unit mass. Neglect end groups only for long chains."
+      },
+      {
+        "label": "Molar mass averages",
+        "value": "Mₙ = ΣNᵢMᵢ / ΣNᵢ",
+        "when": "Nᵢ counts chains with molar mass Mᵢ. M𝑤 = ΣNᵢMᵢ² / ΣNᵢMᵢ."
+      },
+      {
+        "label": "Dispersity",
+        "value": "Đ = M𝑤 / Mₙ ≥ 1",
+        "when": "Equality for a single molar mass. Large chains contribute more to M𝑤."
+      },
+      {
+        "label": "Vinyl polymer",
+        "value": "n CH₂=CHX → [–CH₂–CHX–]ₙ",
+        "when": "X = H for polyethylene, Cl for PVC, phenyl for polystyrene."
+      },
+      {
+        "label": "Backbone recognition",
+        "value": "–CONH– polyamide · –COO– polyester",
+        "when": "Look along the backbone. An ester merely on a side chain does not make a polyester."
+      }
+    ],
+    "scope": "Supplementary · earlier NCERT edition"
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Chemistry in everyday life",
+    "keywords": "soaps detergents medicines classification surfactants preservative sweetener antacids",
+    "sources": [
+      "NCERT XII Chemistry, Chemistry in Everyday Life, earlier edition",
+      "NCERT Exemplar, XII Chemistry, unit 16"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Classify each substance by the question being asked. A chemical family, a molecular target and a biological effect are different labels. For cleaning agents, identify the water-facing group."
+        ]
+      },
+      {
+        "title": "Molecular targets and effects",
+        "notes": [
+          "An enzyme catalyses a reaction. A receptor translates binding into a cellular signal. An agonist activates a receptor and an antagonist blocks activation. A competitive inhibitor can occupy an enzyme’s active site. An allosteric regulator binds elsewhere."
+        ]
+      },
+      {
+        "title": "Analgesic, antipyretic and anti-inflammatory",
+        "notes": [
+          "These terms refer respectively to reduction of pain, fever and inflammation. One compound can belong to multiple functional categories. Structural classification asks a different question, such as whether the molecule contains a β-lactam ring."
+        ]
+      },
+      {
+        "title": "Antimicrobials and spectrum",
+        "notes": [
+          "An antibacterial targets bacteria. Broad spectrum refers to activity against a relatively wide range of bacteria. Antiseptics are classified by use on living tissue and disinfectants by use on nonliving surfaces. The categories do not imply that formulations are interchangeable."
+        ]
+      },
+      {
+        "title": "Food preservation and sweeteners",
+        "notes": [
+          "Preservatives slow deterioration. Antioxidants interrupt oxidation while antimicrobial preservatives limit microbial growth. Benzoate preservatives are especially effective under acidic conditions because a larger fraction is present as undissociated acid.",
+          "Aspartame is a dipeptide derivative that can lose sweetness during prolonged heating. Saccharin and sucralose are chemically distinct sweeteners. Sweetness and thermal stability are separate properties."
+        ]
+      },
+      {
+        "title": "Micelles and cleaning",
+        "notes": [
+          "Above a suitable concentration in water, surfactant tails cluster away from water while polar heads contact it. Oily material can be dispersed within these aggregates. A charged head is not essential. Nonionic surfactants can have hydrophilic polyether groups."
+        ]
+      },
+      {
+        "title": "Hard water and biodegradation",
+        "notes": [
+          "Calcium and magnesium remove soap as insoluble salts, reducing lather. Many synthetic sulfate or sulfonate detergents retain cleaning performance. Straight-chain surfactants are often more readily biodegraded than related highly branched ones."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "How many moles of soap anions can 0.10 mol Ca²⁺ precipitate if soap is in excess?",
+        "answer": "0.20 mol, since each calcium ion balances two carboxylate anions."
+      },
+      {
+        "question": "Can a nonionic detergent still form micelles?",
+        "answer": "Yes. Its head can interact with water through polar groups while its hydrocarbon tail avoids water."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Soap",
+        "value": "RCOO⁻ Na⁺ or RCOO⁻ K⁺",
+        "when": "A long hydrocarbon chain is the hydrophobic tail. The carboxylate head is hydrophilic."
+      },
+      {
+        "label": "Hard water",
+        "value": "2 RCOO⁻ + Ca²⁺ → (RCOO)₂Ca ↓",
+        "when": "Two monovalent carboxylates balance one divalent ion. Magnesium behaves similarly."
+      },
+      {
+        "label": "Synthetic detergents",
+        "value": "RSO₃⁻ · ROSO₃⁻ · R₄N⁺",
+        "when": "Sulfonate and sulfate heads are anionic. A quaternary ammonium head is cationic."
+      },
+      {
+        "label": "Acid neutralisation",
+        "value": "Mg(OH)₂ + 2H⁺ → Mg²⁺ + 2H₂O",
+        "when": "One mole neutralises two moles of H⁺ in the ideal equation."
+      }
+    ],
+    "scope": "Supplementary · earlier NCERT edition"
   },
   {
     "subject": "Physical Chemistry",
@@ -207,10 +2161,20 @@
         ]
       },
       {
-        "title": "Particle count and concentration",
+        "title": "Counting molecules and atoms",
         "notes": [
-          "n = m/M, with m in g and molar mass M in g mol⁻¹. Number of entities N = nNₐ, where Nₐ = 6.02214076 × 10²³ mol⁻¹. One mole of O₂ molecules contains two moles of oxygen atoms.",
-          "Molarity = moles of solute / litres of solution. Molality = moles of solute / kg of solvent. Mole fraction xᵢ = nᵢ/Σnⱼ, so all mole fractions sum to 1. Volume can vary with temperature even when composition by mass stays fixed.",
+          "n = m/M, with m in g and molar mass M in g mol⁻¹. Number of entities N = nNₐ, where Nₐ = 6.02214076 × 10²³ mol⁻¹. One mole of O₂ molecules contains two moles of oxygen atoms."
+        ]
+      },
+      {
+        "title": "Molarity, molality and mole fraction",
+        "notes": [
+          "Molarity = moles of solute / litres of solution. Molality = moles of solute / kg of solvent. Mole fraction xᵢ = nᵢ/Σnⱼ, so all mole fractions sum to 1. Volume can vary with temperature even when composition by mass stays fixed."
+        ]
+      },
+      {
+        "title": "Dilution and the ideal gas law",
+        "notes": [
           "For dilution without reaction or solute loss, c₁V₁ = c₂V₂ by conservation of solute. V₂ is the final solution volume. For a gas, use PV = nRT in the ideal limit with temperature in kelvin and matching pressure and volume units."
         ]
       },
@@ -238,6 +2202,43 @@
         "question": "Which has more atoms, 1 mol He or 0.5 mol CO₂?",
         "answer": "CO₂ provides 1.5 mol atoms. He supplies 1 mol atoms."
       }
+    ],
+    "sheet": [
+      {
+        "label": "Amount",
+        "value": "n = m/M = N/Nₐ",
+        "when": "m in g, M in g/mol, N counts specified particles. Nₐ = 6.02214076 × 10²³ mol⁻¹."
+      },
+      {
+        "label": "Gas law",
+        "value": "n = PV/(RT)",
+        "when": "Ideal gas. Use kelvin. R = 0.082057 L atm mol⁻¹ K⁻¹ for L and atm."
+      },
+      {
+        "label": "Molarity",
+        "value": "c = n solute / V solution",
+        "when": "V in litres. For dilution of a conserved solute, c₁V₁ = c₂V₂."
+      },
+      {
+        "label": "Molality",
+        "value": "b = n solute / mass of solvent in kg",
+        "when": "Exclude the solute mass from the denominator."
+      },
+      {
+        "label": "Mole fraction",
+        "value": "xᵢ = nᵢ / Σnⱼ",
+        "when": "Dimensionless. All fractions add to 1."
+      },
+      {
+        "label": "Limiting reagent",
+        "value": "Maximum extent = smallest nᵢ/νᵢ",
+        "when": "Use positive reactant coefficients from the balanced equation. Multiply by product coefficient."
+      },
+      {
+        "label": "Yield",
+        "value": "100 × actual / theoretical",
+        "when": "Both amounts must refer to the same product in the same units."
+      }
     ]
   },
   {
@@ -257,24 +2258,44 @@
         ]
       },
       {
-        "title": "Rate, order and molecularity",
+        "title": "Rate law and units of k",
         "notes": [
-          "At constant volume for aA → bB, reaction rate = −(1/a)d[A]/dt = (1/b)d[B]/dt. For r = k[A]ᵐ[B]ⁿ, overall order is m+n and units of k are (mol L⁻¹)^(1−m−n) s⁻¹ when time is in seconds.",
+          "At constant volume for aA → bB, reaction rate = −(1/a)d[A]/dt = (1/b)d[B]/dt. For r = k[A]ᵐ[B]ⁿ, overall order is m+n and units of k are (mol L⁻¹)^(1−m−n) s⁻¹ when time is in seconds."
+        ]
+      },
+      {
+        "title": "Order versus molecularity",
+        "notes": [
           "Determine exponents experimentally for an overall reaction. Molecularity counts reacting species in one elementary step and is a positive integer. An observed order may be zero or fractional."
         ]
       },
       {
-        "title": "Integrated laws and half-life",
+        "title": "Zero-order kinetics",
         "notes": [
-          "Write A₀ for initial concentration and Aₜ for concentration at time t. If −dA/dt = k, integration gives Aₜ = A₀ − kt and t½ = A₀/(2k). Stop at depletion. Successive halvings take less time.",
-          "If −dA/dt = kA, integrate dA/A = −k dt. Then ln(A₀/Aₜ) = kt = 2.303 log₁₀(A₀/Aₜ). Half-life t½ = ln 2/k, independent of A₀. A plot of log₁₀ A against t has slope −k/2.303.",
+          "Write A₀ for initial concentration and Aₜ for concentration at time t. If −dA/dt = k, integration gives Aₜ = A₀ − kt and t½ = A₀/(2k). Stop at depletion. Successive halvings take less time."
+        ]
+      },
+      {
+        "title": "First-order kinetics",
+        "notes": [
+          "If −dA/dt = kA, integrate dA/A = −k dt. Then ln(A₀/Aₜ) = kt = 2.303 log₁₀(A₀/Aₜ). Half-life t½ = ln 2/k, independent of A₀. A plot of log₁₀ A against t has slope −k/2.303."
+        ]
+      },
+      {
+        "title": "Pseudo-first-order kinetics",
+        "notes": [
           "When r = k[A][B] and B is in large excess, [B] is nearly constant. Then kₒᵦₛ ≈ k[B]₀ and the observed dependence on A looks first order. The apparent constant changes if the excess concentration changes."
         ]
       },
       {
-        "title": "Temperature and the Arrhenius plot",
+        "title": "Arrhenius graph and slope",
         "notes": [
-          "k = A exp(−Eₐ/RT), where A is the frequency factor. On a plot of ln k against 1/T, slope = −Eₐ/R. Use kelvin and Eₐ in J mol⁻¹ with R = 8.314 J mol⁻¹ K⁻¹.",
+          "k = A exp(−Eₐ/RT), where A is the frequency factor. On a plot of ln k against 1/T, slope = −Eₐ/R. Use kelvin and Eₐ in J mol⁻¹ with R = 8.314 J mol⁻¹ K⁻¹."
+        ]
+      },
+      {
+        "title": "Two temperatures and catalysis",
+        "notes": [
           "For approximately constant A and Eₐ, ln(k₂/k₁) = (Eₐ/R)(1/T₁ − 1/T₂). Effective collisions require suitable orientation as well as energy. A catalyst offers another pathway and speeds approach to equilibrium without changing K at fixed T."
         ]
       },
@@ -295,7 +2316,44 @@
         "answer": "At 48 min from the start. Remaining fractions are 1/4 and 1/16, corresponding to two and four half-lives."
       }
     ],
-    "plot": "kinetics"
+    "plot": "kinetics",
+    "sheet": [
+      {
+        "label": "Reaction rate",
+        "value": "r = −(1/a)d[A]/dt = (1/b)d[B]/dt",
+        "when": "For aA → bB at fixed volume. Stoichiometric coefficients normalise rates."
+      },
+      {
+        "label": "Rate constant",
+        "value": "[k] = (mol L⁻¹)^(1−n) s⁻¹",
+        "when": "For overall order n and time measured in seconds."
+      },
+      {
+        "label": "Zero order",
+        "value": "Aₜ = A₀ − kt · t½ = A₀/(2k)",
+        "when": "For −dA/dt = k. A versus t has slope −k until depletion."
+      },
+      {
+        "label": "First order",
+        "value": "ln(A₀/Aₜ) = kt · t½ = 0.693/k",
+        "when": "For −dA/dt = kA. Slope of log₁₀ A versus t is −k/2.303."
+      },
+      {
+        "label": "Fraction remaining",
+        "value": "Aₜ/A₀ = 2^(−t/t½)",
+        "when": "First order. Subtract percentage completed from 100 before using this relation."
+      },
+      {
+        "label": "Arrhenius",
+        "value": "ln k = ln A − Eₐ/(RT)",
+        "when": "Use T in K, Eₐ in J/mol for R = 8.314 J mol⁻¹ K⁻¹. A here is the frequency factor."
+      },
+      {
+        "label": "Two temperatures",
+        "value": "ln(k₂/k₁) = (Eₐ/R)(1/T₁ − 1/T₂)",
+        "when": "Assume A and Eₐ constant over the interval."
+      }
+    ]
   },
   {
     "subject": "Inorganic Chemistry",
@@ -330,10 +2388,20 @@
         ]
       },
       {
-        "title": "Electron gain and sign conventions",
+        "title": "Sign of electron gain enthalpy",
         "notes": [
-          "For X(g) + e⁻ → X⁻(g), negative electron gain enthalpy indicates energy release. Electron affinity is sometimes tabulated as positive energy released. Read the sign convention before ordering values.",
-          "Chlorine has a more negative first electron gain enthalpy than fluorine. Crowding in compact F 2p orbitals increases electron repulsion. Sulfur and oxygen show an analogous comparison. A second electron added to a free anion faces electrostatic repulsion.",
+          "For X(g) + e⁻ → X⁻(g), negative electron gain enthalpy indicates energy release. Electron affinity is sometimes tabulated as positive energy released. Read the sign convention before ordering values."
+        ]
+      },
+      {
+        "title": "Chlorine versus fluorine",
+        "notes": [
+          "Chlorine has a more negative first electron gain enthalpy than fluorine. Crowding in compact F 2p orbitals increases electron repulsion. Sulfur and oxygen show an analogous comparison. A second electron added to a free anion faces electrostatic repulsion."
+        ]
+      },
+      {
+        "title": "Electronegativity",
+        "notes": [
           "Electronegativity describes attraction for shared electrons in a bond. Fluorine can have the highest electronegativity while chlorine releases more energy on gaining an isolated electron."
         ]
       }
@@ -346,6 +2414,33 @@
       {
         "question": "Which is easier to ionise, Mg or Al, in the first step?",
         "answer": "Al. Its 3p electron is less tightly held than a 3s electron in Mg."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Electron count",
+        "value": "Nₑ = Z − q",
+        "when": "q is signed ionic charge in units of e. O²⁻ has 8 − (−2) = 10 electrons."
+      },
+      {
+        "label": "Effective nuclear charge",
+        "value": "Z effective ≈ Z − shielding constant",
+        "when": "A qualitative model. Electrons in different orbitals experience different screening."
+      },
+      {
+        "label": "Isoelectronic radii",
+        "value": "O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺",
+        "when": "Same electron count. Larger nuclear charge contracts the cloud."
+      },
+      {
+        "label": "First ionisation",
+        "value": "Be > B · N > O · Mg > Al · P > S",
+        "when": "New p subshell or a paired p electron explains these local reversals."
+      },
+      {
+        "label": "Electron gain",
+        "value": "ΔH for Cl is more negative than for F",
+        "when": "Compare first electron gain in the gas phase. Fluorine’s compact shell increases repulsion."
       }
     ]
   },
@@ -367,17 +2462,32 @@
         ]
       },
       {
-        "title": "Ligands and nomenclature",
+        "title": "Naming complexes",
         "notes": [
-          "Neutral NH₃ and H₂O are ammine and aqua. Coordinated Cl⁻ is chlorido. List ligands alphabetically ignoring multiplicative prefixes. Give the metal oxidation state in Roman numerals. An anionic complex takes an -ate metal name.",
-          "[Co(NH₃)₅Cl]Cl₂ is pentaamminechloridocobalt(III) chloride. Two chlorides are outside the sphere. Inside it x − 1 = +2, so x = +3. Coordination number is six.",
+          "Neutral NH₃ and H₂O are ammine and aqua. Coordinated Cl⁻ is chlorido. List ligands alphabetically ignoring multiplicative prefixes. Give the metal oxidation state in Roman numerals. An anionic complex takes an -ate metal name."
+        ]
+      },
+      {
+        "title": "Worked example • cobalt chloride ligands",
+        "notes": [
+          "[Co(NH₃)₅Cl]Cl₂ is pentaamminechloridocobalt(III) chloride. Two chlorides are outside the sphere. Inside it x − 1 = +2, so x = +3. Coordination number is six."
+        ]
+      },
+      {
+        "title": "Denticity and ambidentate ligands",
+        "notes": [
           "Ethylenediamine (en) binds through two nitrogens. Three en ligands give six donor atoms. An ambidentate ligand such as NO₂⁻ can attach through different atoms in different linkage isomers, usually one at a time."
         ]
       },
       {
-        "title": "Octahedral splitting and magnetism",
+        "title": "Octahedral and tetrahedral splitting",
         "notes": [
-          "In an octahedral field, t₂g lies 0.4Δₒ below the barycentre and e_g lies 0.6Δₒ above. For d⁴ to d⁷ compare Δₒ with pairing energy P. Large Δₒ favours low spin. A tetrahedral field reverses the group ordering and is usually weak enough for high spin.",
+          "In an octahedral field, t₂g lies 0.4Δₒ below the barycentre and e_g lies 0.6Δₒ above. For d⁴ to d⁷ compare Δₒ with pairing energy P. Large Δₒ favours low spin. A tetrahedral field reverses the group ordering and is usually weak enough for high spin."
+        ]
+      },
+      {
+        "title": "Spin-only magnetic moment",
+        "notes": [
           "Spin-only moment μ ≈ √[n(n+2)] BM for n unpaired electrons. The approximation neglects orbital contributions. Closed-shell ions can still form coloured complexes through charge-transfer transitions."
         ]
       },
@@ -403,6 +2513,38 @@
         "question": "A complex has three unpaired electrons. What is its spin-only moment?",
         "answer": "√15 ≈ 3.87 BM. The number of d electrons alone does not give n."
       }
+    ],
+    "sheet": [
+      {
+        "label": "Metal oxidation state",
+        "value": "x = complex charge − Σ ligand charges",
+        "when": "Exclude counterions after using them to establish the complex charge."
+      },
+      {
+        "label": "Coordination number",
+        "value": "CN = number of bound donor atoms",
+        "when": "en usually contributes 2, NH₃ contributes 1, fully bound EDTA contributes 6."
+      },
+      {
+        "label": "d count",
+        "value": "Group number − oxidation state",
+        "when": "Useful for ordinary transition-metal ions. Fe²⁺ gives 8 − 2 = d⁶."
+      },
+      {
+        "label": "Octahedral energy",
+        "value": "E = (−0.4nₜ₂g + 0.6nₑg)Δₒ",
+        "when": "Relative to the barycentre, excluding pairing energy. Count electrons in each set."
+      },
+      {
+        "label": "Tetrahedral energy",
+        "value": "E = (−0.6nₑ + 0.4nₜ₂)Δₜ",
+        "when": "e is lower. For a comparable metal and ligands, Δₜ ≈ 4Δₒ/9."
+      },
+      {
+        "label": "Spin-only moment",
+        "value": "μ ≈ √[n(n+2)] BM",
+        "when": "n is the unpaired count. n = 0, 1, 2, 3, 4, 5 gives 0, 1.73, 2.83, 3.87, 4.90, 5.92 BM."
+      }
     ]
   },
   {
@@ -424,7 +2566,12 @@
       {
         "title": "Vector components and relative motion",
         "notes": [
-          "A vector at angle θ from +x has components A cos θ and A sin θ. Add components independently. Check the quadrant of the resultant before assigning its angle. For velocity of A seen from B use v⃗AB = v⃗A − v⃗B.",
+          "A vector at angle θ from +x has components A cos θ and A sin θ. Add components independently. Check the quadrant of the resultant before assigning its angle. For velocity of A seen from B use v⃗AB = v⃗A − v⃗B."
+        ]
+      },
+      {
+        "title": "Crossing a river",
+        "notes": [
           "For a river of width w, swim perpendicular to the bank at speed u relative to the water for minimum time w/u. Current v then carries you vw/u downstream. To arrive directly opposite, cancel the current with an upstream component, giving time w/√(u²−v²), possible only for u > v."
         ]
       },
@@ -459,7 +2606,44 @@
         "answer": "Its required inward acceleration and radial force quadruple. The time to cover the same arc halves."
       }
     ],
-    "plot": "projectile"
+    "plot": "projectile",
+    "sheet": [
+      {
+        "label": "Components",
+        "value": "uₓ = u cos θ · uᵧ = u sin θ",
+        "when": "θ measured from +x. Use m/s. Up is positive and g denotes the positive acceleration magnitude."
+      },
+      {
+        "label": "Relative velocity",
+        "value": "v⃗AB = v⃗A − v⃗B",
+        "when": "Velocity of A observed from B. Subtract components separately."
+      },
+      {
+        "label": "Position",
+        "value": "x = uₓt · y = uᵧt − gt²/2",
+        "when": "Launch at origin, uniform gravity, negligible drag. Use these for different landing heights."
+      },
+      {
+        "label": "Velocity",
+        "value": "vₓ = uₓ · vᵧ = uᵧ − gt",
+        "when": "At the highest point vᵧ = 0, but acceleration is still −g vertically."
+      },
+      {
+        "label": "Flight and range",
+        "value": "T = 2uᵧ/g · R = u²sin(2θ)/g",
+        "when": "Equal launch and landing heights with upward launch. Range is maximum at 45°."
+      },
+      {
+        "label": "Peak",
+        "value": "H = uᵧ²/(2g) · t peak = uᵧ/g",
+        "when": "Height in metres above launch for uᵧ > 0."
+      },
+      {
+        "label": "Circular motion",
+        "value": "v = ωr · aᵣ = v²/r · T = 2π/ω",
+        "when": "ω in rad/s. Period formula for constant positive angular speed."
+      }
+    ]
   },
   {
     "subject": "Physics",
@@ -485,23 +2669,38 @@
         ]
       },
       {
-        "title": "Dipole and torque",
+        "title": "Dipole fields at large distances",
         "notes": [
-          "For charges ±q separated by 2a, dipole moment p = 2aq points from minus to plus. For r ≫ a, the axial field is 2kp/r³ along p⃗ and the equatorial field is kp/r³ opposite p⃗. The leading far-field terms fall faster than a monopole field.",
+          "For charges ±q separated by 2a, dipole moment p = 2aq points from minus to plus. For r ≫ a, the axial field is 2kp/r³ along p⃗ and the equatorial field is kp/r³ opposite p⃗. The leading far-field terms fall faster than a monopole field."
+        ]
+      },
+      {
+        "title": "Torque and dipole energy",
+        "notes": [
           "In a uniform field the forces cancel but torque has magnitude pE sin θ. U = −pE cos θ with zero at 90°. Parallel alignment minimises energy. Antiparallel alignment has zero torque but is unstable."
         ]
       },
       {
         "title": "Flux and Gauss’s law",
         "notes": [
-          "A flat area A in uniform E has flux EA cos θ, where θ is measured from its normal. For a closed surface use the outward normal and integrate E⃗ · dA⃗. The result is Qinside/ε₀ in N m²/C. External charges can alter the local field while contributing zero net flux.",
+          "A flat area A in uniform E has flux EA cos θ, where θ is measured from its normal. For a closed surface use the outward normal and integrate E⃗ · dA⃗. The result is Qinside/ε₀ in N m²/C. External charges can alter the local field while contributing zero net flux."
+        ]
+      },
+      {
+        "title": "Infinite line and plane sheet",
+        "notes": [
           "For an infinite line a coaxial cylinder gives E(2πrL) = λL/ε₀, hence magnitude |λ|/(2πε₀r). For a uniform infinite nonconducting sheet the two flat faces contribute equally, giving |σ|/(2ε₀). Just outside a conductor in electrostatic equilibrium the field magnitude is |σ|/ε₀."
         ]
       },
       {
-        "title": "Worked symmetry problems",
+        "title": "Spherical shell",
         "notes": [
-          "A uniformly charged thin spherical shell of radius R gives zero field for r < R by spherical symmetry and zero enclosed charge. For r > R the field equals that of a central point charge. A nonsymmetric empty region need not have zero field.",
+          "A uniformly charged thin spherical shell of radius R gives zero field for r < R by spherical symmetry and zero enclosed charge. For r > R the field equals that of a central point charge. A nonsymmetric empty region need not have zero field."
+        ]
+      },
+      {
+        "title": "Flux through a cube",
+        "notes": [
           "A charge q at a cube’s centre gives q/(6ε₀) through each face by symmetry. Shift it off centre within the cube and total flux stays fixed, while individual shares change."
         ]
       }
@@ -514,6 +2713,43 @@
       {
         "question": "If a closed box in a uniform external field encloses no charge, what is the flux?",
         "answer": "Zero. Flux entering and leaving cancels even though the field is nonzero."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Point charge",
+        "value": "E⃗ = kq r̂/r² · F⃗ = QE⃗",
+        "when": "k ≈ 8.99 × 10⁹ N m²/C² in vacuum. E in N/C. Add field vectors before multiplying by the test charge."
+      },
+      {
+        "label": "Charge distribution",
+        "value": "dq = λ dl, σ dA or ρ dV",
+        "when": "Use line, area or volume density respectively. Integrate the vector contribution."
+      },
+      {
+        "label": "Electric dipole",
+        "value": "p = q(2a) · τ = pE sin θ",
+        "when": "2a is separation. p points from − to +. Torque formula for a uniform field."
+      },
+      {
+        "label": "Far dipole field",
+        "value": "Axial 2kp/r³ · Equatorial kp/r³",
+        "when": "Magnitudes for r ≫ a. Equatorial field opposes the dipole moment."
+      },
+      {
+        "label": "Flux",
+        "value": "Φ = EA cos θ · ∮E⃗·dA⃗ = Qinside/ε₀",
+        "when": "First for a uniform field on a plane, θ measured from its normal. Second for a closed surface."
+      },
+      {
+        "label": "Line and sheet",
+        "value": "E = |λ|/(2πε₀r) · E = |σ|/(2ε₀)",
+        "when": "Magnitudes for an infinite uniform line and a single infinite nonconducting sheet."
+      },
+      {
+        "label": "Spherical shell",
+        "value": "Inside E = 0 · Outside E = k|Q|/r²",
+        "when": "Uniform thin spherical shell. Outside distance is measured from its centre."
       }
     ]
   },
@@ -541,16 +2777,26 @@
         ]
       },
       {
-        "title": "Parallel plates and networks",
+        "title": "Parallel plates",
         "notes": [
-          "C = Q/V using magnitudes. For large, closely spaced parallel plates with uniform filling, C ≈ κε₀A/d, where κ is relative permittivity. With negligible fringing use E = V/d. One farad equals one coulomb per volt.",
+          "C = Q/V using magnitudes. For large, closely spaced parallel plates with uniform filling, C ≈ κε₀A/d, where κ is relative permittivity. With negligible fringing use E = V/d. One farad equals one coulomb per volt."
+        ]
+      },
+      {
+        "title": "Capacitors in series and parallel",
+        "notes": [
           "Parallel branches share voltage and charges add, so Cₑq = ΣCᵢ. Series capacitors with initially neutral isolated intermediate nodes carry equal charge magnitudes and voltages add, so 1/Cₑq = Σ(1/Cᵢ). Check that series capacitance is less than the smallest member for two positive capacitors."
         ]
       },
       {
-        "title": "Energy and dielectric traps",
+        "title": "Energy stored in a capacitor",
         "notes": [
-          "Integrating V(q) = q/C from 0 to Q gives U = Q²/(2C) = QV/2 = CV²/2. In a linear dielectric energy density is εE²/2. Multiply C by κ at fixed Q and both V and U divide by κ. At fixed V, Q and U multiply by κ, with energy exchanged with the battery.",
+          "Integrating V(q) = q/C from 0 to Q gives U = Q²/(2C) = QV/2 = CV²/2. In a linear dielectric energy density is εE²/2. Multiply C by κ at fixed Q and both V and U divide by κ. At fixed V, Q and U multiply by κ, with energy exchanged with the battery."
+        ]
+      },
+      {
+        "title": "Layered dielectrics",
+        "notes": [
           "A slab filling part of the plate area across the whole gap acts like parallel regions. Layers stacked along the field act in series. First identify whether the regions share voltage or carry equal displacement flux."
         ]
       },
@@ -569,6 +2815,43 @@
       {
         "question": "Can V vanish at a point where E does not?",
         "answer": "Yes. Halfway between equal opposite charges the potentials cancel but the two fields point the same way."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Potential",
+        "value": "V = kΣ(qᵢ/rᵢ) · ΔU = qΔV",
+        "when": "Point charges in vacuum with zero at infinity. V is scalar, in J/C."
+      },
+      {
+        "label": "Gradient",
+        "value": "Eₓ = −dV/dx",
+        "when": "In a uniform field along displacement, ΔV = −Ed. Along an equipotential ΔV = 0."
+      },
+      {
+        "label": "Charge pair",
+        "value": "U = kq₁q₂/r",
+        "when": "Keep signs. For many charges sum over distinct pairs once."
+      },
+      {
+        "label": "Capacitance",
+        "value": "C = Q/V = κε₀A/d",
+        "when": "Second equality for large parallel plates with a uniformly filled gap. C in farads."
+      },
+      {
+        "label": "Networks",
+        "value": "Parallel C = ΣCᵢ · Series 1/C = Σ(1/Cᵢ)",
+        "when": "Parallel shares voltage. Equal series charges assume neutral internal nodes."
+      },
+      {
+        "label": "Energy",
+        "value": "U = CV²/2 = Q²/(2C) = QV/2",
+        "when": "Joules for SI data. At fixed Q, multiplying C by κ divides U by κ. At fixed V it multiplies U by κ."
+      },
+      {
+        "label": "Layered dielectric",
+        "value": "C = ε₀A / Σ(dᵢ/κᵢ)",
+        "when": "Layers stacked along the field. Side-by-side areas instead contribute in parallel."
       }
     ]
   },
@@ -596,9 +2879,14 @@
         ]
       },
       {
-        "title": "Viète’s relations and transformed roots",
+        "title": "Root transformations",
         "notes": [
-          "Expand a(x−α)(x−β) to get S = α+β = −b/a and P = αβ = c/a. Then α²+β² = S²−2P, and (α−β)² = D/a². For reciprocal roots require c ≠ 0. Their equation is cx² + bx + a = 0.",
+          "Expand a(x−α)(x−β) to get S = α+β = −b/a and P = αβ = c/a. Then α²+β² = S²−2P, and (α−β)² = D/a². For reciprocal roots require c ≠ 0. Their equation is cx² + bx + a = 0."
+        ]
+      },
+      {
+        "title": "Signs of real roots",
+        "notes": [
           "For real roots, P < 0 gives opposite signs. If P > 0, the sign of S decides their common sign. Verify D ≥ 0 first. When P = 0 one root is zero."
         ]
       },
@@ -620,7 +2908,39 @@
         "answer": "[1,4]. The product is negative between the roots and zero at each endpoint."
       }
     ],
-    "plot": "quadratic"
+    "plot": "quadratic",
+    "sheet": [
+      {
+        "label": "Discriminant",
+        "value": "D = b² − 4ac",
+        "when": "For real ax² + bx + c and a ≠ 0, positive, zero and negative D give two, one and zero distinct real roots."
+      },
+      {
+        "label": "Roots",
+        "value": "x = (−b ± √D)/(2a)",
+        "when": "The denominator divides the whole numerator. For D < 0 use i√(−D) in place of √D."
+      },
+      {
+        "label": "Vertex",
+        "value": "xᵥ = −b/(2a) · yᵥ = −D/(4a)",
+        "when": "Minimum for a > 0, maximum for a < 0. On a bounded interval test the endpoints too."
+      },
+      {
+        "label": "Sum and product",
+        "value": "S = α + β = −b/a · P = αβ = c/a",
+        "when": "The monic equation with those roots is x² − Sx + P = 0."
+      },
+      {
+        "label": "Symmetric sums",
+        "value": "α² + β² = S² − 2P · α³ + β³ = S³ − 3PS",
+        "when": "For reciprocals 1/α + 1/β = S/P only when P ≠ 0."
+      },
+      {
+        "label": "Root separation",
+        "value": "Distance = √D / |a|",
+        "when": "For real roots. D = 0 means the parabola touches the axis."
+      }
+    ]
   },
   {
     "subject": "Mathematics",
@@ -645,17 +2965,32 @@
         ]
       },
       {
-        "title": "Derivative sheet",
+        "title": "Product, quotient and chain rules",
         "notes": [
-          "For differentiable u and v, (uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v² for v ≠ 0. The chain rule gives [f(g(x))]′ = f′(g(x))g′(x). In radians, (sin u)′ = u′cos u and (cos u)′ = −u′sin u.",
-          "(eᵘ)′ = u′eᵘ and (ln|u|)′ = u′/u for u ≠ 0. For x > 0, take logs of y = xˣ to obtain y′ = xˣ(1+ln x). The fixed-power rule alone misses the changing exponent.",
+          "For differentiable u and v, (uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v² for v ≠ 0. The chain rule gives [f(g(x))]′ = f′(g(x))g′(x). In radians, (sin u)′ = u′cos u and (cos u)′ = −u′sin u."
+        ]
+      },
+      {
+        "title": "Exponential and logarithmic derivatives",
+        "notes": [
+          "(eᵘ)′ = u′eᵘ and (ln|u|)′ = u′/u for u ≠ 0. For x > 0, take logs of y = xˣ to obtain y′ = xˣ(1+ln x). The fixed-power rule alone misses the changing exponent."
+        ]
+      },
+      {
+        "title": "Parametric derivatives",
+        "notes": [
           "If x = x(t), y = y(t), then dy/dx = y′(t)/x′(t) when x′(t) ≠ 0. Differentiate that ratio with respect to t and divide by x′(t) again for d²y/dx²."
         ]
       },
       {
-        "title": "Worked join and implicit curve",
+        "title": "Matching slopes at a join",
         "notes": [
-          "Let f(x) = ax+b for x < 1 and x² for x ≥ 1. Continuity gives a+b = 1. Matching the two slopes gives a = 2, hence b = −1. Matching slopes alone could leave a jump.",
+          "Let f(x) = ax+b for x < 1 and x² for x ≥ 1. Continuity gives a+b = 1. Matching the two slopes gives a = 2, hence b = −1. Matching slopes alone could leave a jump."
+        ]
+      },
+      {
+        "title": "Implicit differentiation",
+        "notes": [
           "For x²+y² = 25, implicit differentiation gives 2x+2yy′ = 0, so y′ = −x/y when y ≠ 0. At (5,0) the tangent is vertical. The formula’s zero denominator signals a separate geometric check."
         ]
       }
@@ -668,6 +3003,48 @@
       {
         "question": "Can defining f(0) make sin(1/x) continuous at zero?",
         "answer": "No. The two-sided limit fails because values oscillate between −1 and 1 arbitrarily close to zero."
+      }
+    ],
+    "sheet": [
+      {
+        "label": "Continuity",
+        "value": "Left limit = right limit = f(a)",
+        "when": "At an interior point. At an endpoint use the limit from the domain."
+      },
+      {
+        "label": "Derivative",
+        "value": "f′(a) = lim as h→0 of [f(a+h)−f(a)]/h",
+        "when": "Both slopes must approach the same finite value at an interior point."
+      },
+      {
+        "label": "Product and quotient",
+        "value": "(uv)′ = u′v + uv′ · (u/v)′ = (u′v − uv′)/v²",
+        "when": "The quotient requires v ≠ 0."
+      },
+      {
+        "label": "Chain and powers",
+        "value": "[f(u)]′ = f′(u)u′ · (uⁿ)′ = nuⁿ⁻¹u′",
+        "when": "Constant n on a differentiable real domain. A variable exponent needs another step."
+      },
+      {
+        "label": "Trigonometry",
+        "value": "(sin u)′ = u′cos u · (cos u)′ = −u′sin u · (tan u)′ = u′sec²u",
+        "when": "Angles in radians. For tangent require cos u ≠ 0."
+      },
+      {
+        "label": "Inverse functions",
+        "value": "(arcsin u)′ = u′/√(1−u²) · (arctan u)′ = u′/(1+u²)",
+        "when": "For the first formula −1 < u < 1. Arccos has the negative of the arcsin derivative."
+      },
+      {
+        "label": "Exponential and log",
+        "value": "(aᵘ)′ = aᵘln(a)u′ · (ln |u|)′ = u′/u",
+        "when": "a > 0 is constant. For logarithm require u ≠ 0."
+      },
+      {
+        "label": "Parametric",
+        "value": "dy/dx = (dy/dt)/(dx/dt)",
+        "when": "Require dx/dt ≠ 0. For a second derivative differentiate the ratio in t and divide by dx/dt again."
       }
     ]
   },
@@ -688,10 +3065,20 @@
         ]
       },
       {
-        "title": "Interphase and mitosis",
+        "title": "Interphase and G₀",
         "notes": [
-          "G₁ supports growth and synthesis. In S phase nuclear DNA replicates. G₂ prepares for division. Cells that enter G₀ can remain metabolically active. Interphase includes considerable biochemical activity.",
-          "In prophase chromosomes condense. By metaphase spindle fibres attach at kinetochores and chromosomes align. In mitotic anaphase sisters separate and each becomes a daughter chromosome. During telophase nuclei reform and chromosomes decondense.",
+          "G₁ supports growth and synthesis. In S phase nuclear DNA replicates. G₂ prepares for division. Cells that enter G₀ can remain metabolically active. Interphase includes considerable biochemical activity."
+        ]
+      },
+      {
+        "title": "Stages of mitosis",
+        "notes": [
+          "In prophase chromosomes condense. By metaphase spindle fibres attach at kinetochores and chromosomes align. In mitotic anaphase sisters separate and each becomes a daughter chromosome. During telophase nuclei reform and chromosomes decondense."
+        ]
+      },
+      {
+        "title": "Animal and plant cytokinesis",
+        "notes": [
           "Animal cytokinesis usually proceeds by a cleavage furrow. A plant cell plate grows from the centre outwards. Division of nuclei without immediate cytokinesis can produce a multinucleate stage, as in early coconut endosperm."
         ]
       },
@@ -719,6 +3106,38 @@
         "question": "A cell is haploid but contains 2C DNA. Where might it be?",
         "answer": "After meiosis I and before separation of sister chromatids in meiosis II. It has one homologue of each pair, each still duplicated."
       }
+    ],
+    "sheet": [
+      {
+        "label": "Before S",
+        "value": "Diploid G₁ = 2n, 2C",
+        "when": "Count chromosomes by centromeres and DNA amount in unreplicated haploid genome units."
+      },
+      {
+        "label": "After S",
+        "value": "Diploid G₂ = 2n, 4C",
+        "when": "Each chromosome now has two sister chromatids."
+      },
+      {
+        "label": "Metaphase I",
+        "value": "n bivalents = 2n chromosomes = 4n chromatids",
+        "when": "Standard fully paired diploid meiocyte before homologues separate."
+      },
+      {
+        "label": "After meiosis I",
+        "value": "Per cell n, 2C",
+        "when": "Homologues have separated. Sisters remain attached."
+      },
+      {
+        "label": "After meiosis II",
+        "value": "Per product n, 1C",
+        "when": "Sisters have separated without an intervening S phase."
+      },
+      {
+        "label": "Independent assortment",
+        "value": "2ⁿ combinations",
+        "when": "Possible maternal/paternal chromosome combinations over many meioses, ignoring recombination."
+      }
     ]
   },
   {
@@ -738,16 +3157,26 @@
         ]
       },
       {
-        "title": "Segregation and the test cross",
+        "title": "Segregation",
         "notes": [
-          "For Aa × Aa, each parent supplies A or a with probability ½ under ordinary segregation. The genotype ratio is 1 AA : 2 Aa : 1 aa. Complete dominance combines the first two phenotypes, giving 3:1.",
+          "For Aa × Aa, each parent supplies A or a with probability ½ under ordinary segregation. The genotype ratio is 1 AA : 2 Aa : 1 aa. Complete dominance combines the first two phenotypes, giving 3:1."
+        ]
+      },
+      {
+        "title": "Test crosses",
+        "notes": [
           "Cross an A– individual with aa. An Aa parent predicts equal proportions Aa and aa. An AA parent predicts all Aa. Observing a recessive offspring identifies the heterozygote under this model. A short run of dominant offspring alone cannot prove homozygosity."
         ]
       },
       {
-        "title": "Independent assortment and linkage",
+        "title": "Independent assortment",
         "notes": [
-          "An AaBb individual with independent loci forms AB, Ab, aB and ab at ¼ each. In AaBb × AaBb, complete dominance at each locus, independent assortment, no interaction and equal survival give 9:3:3:1 phenotypes. A test cross with aabb gives 1:1:1:1 under the same assumptions.",
+          "An AaBb individual with independent loci forms AB, Ab, aB and ab at ¼ each. In AaBb × AaBb, complete dominance at each locus, independent assortment, no interaction and equal survival give 9:3:3:1 phenotypes. A test cross with aabb gives 1:1:1:1 under the same assumptions."
+        ]
+      },
+      {
+        "title": "Genetic linkage",
+        "notes": [
           "Linked loci can give more parental than recombinant gametes. Recombination frequency = 100 × recombinant offspring / total in an informative test cross. A value near 50% can mean different chromosomes or widely separated sites on one chromosome."
         ]
       },
@@ -773,64 +3202,37 @@
         "question": "What is the chance an Aa parent crossed with aa produces four consecutive dominant offspring?",
         "answer": "Under independent births, (½)⁴ = 1/16. One recessive child in a later birth is still possible."
       }
-    ]
-  },
-  {
-    "subject": "Organic Chemistry",
-    "grade": 11,
-    "title": "Purification and characterisation",
-    "keywords": "TLC Rf chromatography distillation separation partition crystallisation crystallization combustion empirical formula",
-    "sources": [
-      "NCERT Exemplar • XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques, Q1–53",
-      "NCERT • XI Chemistry Laboratory Manual, unit 3, Purification and Criteria of Purity",
-      "JEE Main 2027 • Chemistry, unit 13"
     ],
-    "sections": [
+    "sheet": [
       {
-        "title": "Quick revision",
-        "notes": [
-          "Choose the property that distinguishes the components. Differences in solubility point to crystallisation or extraction, volatility to distillation, and affinity for stationary and mobile phases to chromatography. Ask whether heat would alter the sample."
-        ]
+        "label": "Monohybrid",
+        "value": "Aa × Aa → 1 AA : 2 Aa : 1 aa",
+        "when": "With complete dominance the expected phenotype ratio is 3:1."
       },
       {
-        "title": "Solids and purity",
-        "notes": [
-          "A suitable recrystallisation solvent dissolves much more of the desired substance when hot than when cold. Insoluble material can be separated from the hot solution. Soluble impurities should remain in the mother liquor as the desired crystals form.",
-          "Slow cooling usually gives larger crystals. A seed crystal provides a starting surface for crystal growth. Extra solvent can reduce recovery because more product remains dissolved when cold.",
-          "A sharp melting range supports purity but cannot establish identity by itself. Many soluble impurities depress and broaden the melting range. A heat-sensitive solid that passes directly to vapour can sometimes be separated from nonvolatile material by sublimation."
-        ]
+        "label": "Carrier conditional probability",
+        "value": "P(Aa given dominant phenotype) = 2/3",
+        "when": "For Aa × Aa with complete dominance and equal viability. Remove aa from the denominator."
       },
       {
-        "title": "Distillation • choose by constraint",
-        "notes": [
-          "Simple distillation can separate a volatile liquid from a nonvolatile solute. A fractionating column provides successive vapour–liquid equilibria, improving separation for liquids with closer boiling points. An azeotrope limits what ordinary fractional distillation can achieve at fixed pressure.",
-          "Lowering external pressure lowers the boiling temperature. For a water-immiscible, steam-volatile liquid the component vapour pressures add while both liquid phases remain, allowing boiling below the normal boiling points of both components."
-        ]
+        "label": "Dihybrid",
+        "value": "AaBb × AaBb → 9:3:3:1",
+        "when": "Independent assortment, complete dominance at each locus, no interaction or differential viability."
       },
       {
-        "title": "Chromatography and partition",
-        "notes": [
-          "For conventional silica thin-layer chromatography (TLC), stronger adsorption generally gives less travel in a fixed eluent. Classical paper chromatography is described by partition between a liquid retained by the paper and a moving liquid phase.",
-          "Rf = distance from origin to spot centre / distance from origin to solvent front. A 3.2 cm spot and 8.0 cm front give 0.40. Use the same baseline and direction for both. Equal values in one solvent system are insufficient to prove identity.",
-          "A solute distributed between two immiscible liquids can be characterised by K = concentration in organic layer / concentration in aqueous layer at equilibrium for the same molecular form. If it ionises, the apparent distribution can change with pH."
-        ]
+        "label": "Test cross",
+        "value": "AaBb × aabb → 1:1:1:1",
+        "when": "Independent loci and equal survival. The tester reveals the gamete from the heterozygote."
       },
       {
-        "title": "Worked composition problem",
-        "notes": [
-          "A 0.300 g compound containing only C, H and O gives 0.440 g CO₂ and 0.180 g H₂O on complete combustion. Carbon mass = 0.440 × 12/44 = 0.120 g. Hydrogen mass = 0.180 × 2/18 = 0.020 g. Oxygen by difference = 0.160 g.",
-          "Moles of atoms are 0.010, 0.020 and 0.010. The empirical formula is CH₂O. Oxygen by difference requires that all other constituent elements have been accounted for."
-        ]
-      }
-    ],
-    "checks": [
-      {
-        "question": "A substance decomposes before reaching its normal boiling point. Which condition could lower its boiling point?",
-        "answer": "Reduced pressure. Steam distillation also merits consideration when the substance is steam volatile, immiscible with water and stable under those conditions."
+        "label": "Recombination",
+        "value": "RF = 100 × recombinants / total offspring",
+        "when": "Informative test cross. Short intervals give approximately 1 cM per 1% recombination."
       },
       {
-        "question": "Two spots travel 2 and 4 cm with a solvent front at 5 cm. Which is more strongly retained?",
-        "answer": "The first spot, with a ratio of 0.40 versus 0.80. This comparison assumes the same stationary phase and eluent on the same run."
+        "label": "Probability",
+        "value": "P(A and B) = P(A)P(B) for independent A and B",
+        "when": "For mutually exclusive alternatives add their probabilities. For at least one, subtract the probability of none from 1."
       }
     ]
   }

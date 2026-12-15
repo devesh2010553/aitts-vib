@@ -17,6 +17,14 @@ const SiteSetting = require('../models/SiteSetting');
 
 const KEY = 'studentFeatureFlags';
 const DEFAULTS = { tools: true, aiAnalytics: true };
+const examKeys = ['main1', 'main2', 'advanced', 'neet'];
+
+function validExamDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 const TTL_MS = 30 * 1000;
 
 let cache = null;      // { flags, at }
@@ -26,6 +34,11 @@ function normalise(raw) {
   const out = { ...DEFAULTS };
   if (raw && typeof raw === 'object') {
     for (const k of Object.keys(DEFAULTS)) if (typeof raw[k] === 'boolean') out[k] = raw[k];
+  }
+  out.examDates = {};
+  for (const exam of examKeys) {
+    const value = raw?.examDates?.[exam];
+    if (validExamDate(value)) out.examDates[exam] = value;
   }
   return out;
 }
@@ -53,9 +66,10 @@ async function getFlags() {
 async function setFlags(patch) {
   const next = { ...(await getFlags()) };
   for (const k of Object.keys(DEFAULTS)) if (patch && typeof patch[k] === 'boolean') next[k] = patch[k];
+  if (patch.examDates) next.examDates = normalise(patch).examDates;
   await SiteSetting.findByIdAndUpdate(KEY, { value: JSON.stringify(next) }, { upsert: true });
   cache = { flags: next, at: Date.now() };
   return next;
 }
 
-module.exports = { getFlags, setFlags, DEFAULTS };
+module.exports = { getFlags, setFlags, DEFAULTS, validExamDate, examKeys };

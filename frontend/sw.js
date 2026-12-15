@@ -7,7 +7,7 @@
 // token '<'" JSON-parse error client-side (Express's default HTML error
 // page being fed to res.json()). Bump this on every deploy touching
 // frontend/*.js or *.html, not just when something "feels" cache-related.
-var CACHE = 'aiits-v11';
+var CACHE = 'aiits-v12';
 var STATIC = ['/', '/manifest.json'];
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(STATIC); }).then(function(){ return self.skipWaiting(); }).catch(function(){ return self.skipWaiting(); }));
@@ -41,4 +41,23 @@ self.addEventListener('notificationclick', function(e) {
   e.notification.close();
   var url=(e.notification.data&&e.notification.data.url)||'/';
   e.waitUntil(clients.matchAll({ type:'window', includeUncontrolled:true }).then(function(list){ for(var i=0;i<list.length;i++){if(list[i].url.includes(self.location.origin)&&'focus' in list[i]){list[i].navigate(url);return list[i].focus();}}return clients.openWindow(url); }));
+});
+
+// Only public study assets belong in the offline reader.
+self.addEventListener('message', event => {
+  if (event.data !== 'cache-study' || !event.ports[0]) return;
+  const paths = ['/study/index.html','/study/reader.js','/study/style.css','/study/chapters.json'];
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const missing = [];
+      for (const path of paths) {
+        if (!await cache.match(path)) missing.push(path);
+      }
+      if (missing.length) await cache.addAll(missing);
+      event.ports[0].postMessage(true);
+    } catch {
+      event.ports[0].postMessage(false);
+    }
+  })());
 });

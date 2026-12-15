@@ -426,6 +426,15 @@ textarea{resize:vertical}
         <p style="font-size:13px;color:#888;margin-bottom:12px">Switch features on/off for every student instantly. Changes reach students within a few minutes (their browsers cache the setting to keep the server light).</p>
         <div class="toggle-row"><label style="font-size:13px"><strong>Tools tab</strong> &mdash; Gemini chat &amp; 3D molecule viewer (runs in the student's browser, zero server load)</label><label class="tog"><input type="checkbox" id="feat-tools" onchange="saveFeature('tools',this)" disabled><span class="tog-sl"></span></label></div>
         <div class="toggle-row"><label style="font-size:13px"><strong>Ask AI on results</strong> &mdash; AI analysis of score, time &amp; weak areas (uses server Gemini quota)</label><label class="tog"><input type="checkbox" id="feat-ai" onchange="saveFeature('aiAnalytics',this)" disabled><span class="tog-sl"></span></label></div>
+        <fieldset id="study-dates" disabled style="display:grid;gap:10px;padding:14px;margin:16px 0">
+          <legend>Exam countdown dates · India</legend>
+          <small>Enter the first exam day. Leave blank until confirmed.</small>
+          <label>JEE Main · Session 1 <input name="main1" type="date"></label>
+          <label>JEE Main · Session 2 <input name="main2" type="date"></label>
+          <label>JEE Advanced <input name="advanced" type="date"></label>
+          <label>NEET UG <input name="neet" type="date"></label>
+          <button type="button" class="btn btn-gold" onclick="saveStudyDates()">Save exam dates</button>
+        </fieldset>
         <span id="feat-status" style="font-size:12px;color:#888">Loading...</span>
       </div>
       <div class="form-card" style="max-width:580px;margin-bottom:16px">
@@ -1295,9 +1304,26 @@ function initAdminChat(){
 }
 
 // STUDENT FEATURE SWITCHES (Tools tab / Ask AI)
+async function saveStudyDates(){
+  const group = document.getElementById('study-dates');
+  const examDates = {};
+  for (const field of group.querySelectorAll('input')) {
+    if (!field.reportValidity()) return;
+    examDates[field.name] = field.value;
+  }
+  group.disabled = true;
+  try {
+    await api('/api/admin/features',{method:'PUT',body:JSON.stringify({examDates})});
+    toast('Exam dates saved','success');
+  } catch (e) { toast(e.message,'error'); }
+  finally { group.disabled = false; }
+}
 function loadFeatureFlags(){
   api('/api/admin/features').then(function(f){
     var t=document.getElementById('feat-tools'),a=document.getElementById('feat-ai');
+    const dates = document.getElementById('study-dates');
+    for (const field of dates.querySelectorAll('input')) field.value = (f.examDates || {})[field.name] || '';
+    dates.disabled = false;
     if(t){t.checked=!!f.tools;t.disabled=false;}
     if(a){a.checked=!!f.aiAnalytics;a.disabled=false;}
     var st=document.getElementById('feat-status');if(st)st.textContent='';

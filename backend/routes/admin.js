@@ -341,7 +341,15 @@ router.put('/features', async (req, res) => {
     const patch = {};
     if (typeof b.tools === 'boolean') patch.tools = b.tools;
     if (typeof b.aiAnalytics === 'boolean') patch.aiAnalytics = b.aiAnalytics;
-    res.json(await require('../utils/featureFlags').setFlags(patch));
+    const flags = require('../utils/featureFlags');
+    if (b.examDates !== undefined) {
+      const dates = b.examDates;
+      if (!dates || !flags.examKeys.every(k => dates[k] === '' || flags.validExamDate(dates[k]))) {
+        return res.status(400).json({error:'Provide a valid date or a blank for each exam.'});
+      }
+      patch.examDates = dates;
+    }
+    res.json(await flags.setFlags(patch));
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 

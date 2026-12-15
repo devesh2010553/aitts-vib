@@ -146,12 +146,25 @@ router.post('/submit', authenticateStudent, async (req, res) => {
 router.get('/my/:testId', authenticateStudent, async (req, res) => {
   try {
     const result = await Result.getByUserAndTest(req.user.uid, req.params.testId);
-    if (!result || result.inProgress) return res.status(404).json({ error:'Result not found' });
+    if (!result || result.inProgress) {
+      return res.status(404).json({ error: req.query.practice !== undefined
+        ? 'Practice requires a submitted test with an available result.' : 'Result not found' });
+    }
     // The analysis view only renders questionText/explanation per question —
     // never images — stripped here in JS since DynamoDB's GetItem doesn't
     // support Mongo-style nested-field exclusion projections the way
     // .select('-questions.questionImage ...') did.
     const rawTest = await Test.getById(req.params.testId);
+    // Reuse the authenticated, completed-attempt check above. Only return one
+    // saved question, with its diagram, without recomputing leaderboard ranks.
+    if (req.query.practice !== undefined) {
+      const id = req.query.practice;
+      const question = rawTest?.questions.find(q => q.questionId === id);
+      const answer = result.answers?.find(a => a.questionId === id);
+      if (!question || !answer) return res.status(404).json({ error:'Question no longer available.' });
+      res.set('Cache-Control', 'private, no-store');
+      return res.json({ question, answer });
+    }
     // _id: q.questionId aliased for the same reason as tests.js's GET /:id —
     // the analysis view (index.html) matches a saved answer to its question
     // via q._id.

@@ -1,0 +1,837 @@
+[
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "General Organic Chemistry",
+    "keywords": "GOC IUPAC DBE IHD bond fission inductive mesomeric hyperconjugation acidity basicity carbocation stereoisomers",
+    "sources": [
+      "JEE Main 2027 • Chemistry, unit 14",
+      "NCERT Exemplar • XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques, Q1–53",
+      "OpenStax • Organic Chemistry, §§2.4–2.5, 2.7–2.10, 6.1–6.3, 7.9"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Before ranking stability, draw the atom with its charge, lone pairs and adjacent bonds. Mark any continuous row of p orbitals. Then compare resonance, induction, hybridisation and solvent effects for the actual species in the question.",
+          "For an acid, remove H⁺ and compare the conjugate bases. For a base, find the lone pair that would bind H⁺. For a mechanism, draw arrows from the electrons that move."
+        ]
+      },
+      {
+        "title": "Carbon geometry and bond counting",
+        "notes": [
+          "A single bond gives one σ bond. Double and triple bonds contribute one σ plus one or two π bonds respectively. A multiple bond counts as one direction of electron density.",
+          "Ideal carbon centres with four, three and two bonding directions and no lone pairs are sp³ (109.5°), sp² (120°) and sp (180°). A lone pair can occupy a hybrid orbital or a p orbital involved in conjugation.",
+          "Worked example • CH₂=CH–C≡N has three C–H σ bonds and three σ links along its backbone. Total 6σ and 3π. The carbon in –C≡N is linear even though its neighbour is trigonal planar."
+        ]
+      },
+      {
+        "title": "Reading line structures and formal charges",
+        "notes": [
+          "Each unlabelled corner or end is carbon. Supply enough H atoms to satisfy ordinary carbon valency after counting multiple bonds. Include the formal charge when deciding how many bonds are possible.",
+          "Formal charge = valence electrons of free atom − nonbonding electrons − ½(bonding electrons). In NH₄⁺, nitrogen has four bonds and no lone pair, so 5 − 0 − 4 = +1. Check that all formal charges sum to the net charge."
+        ]
+      },
+      {
+        "title": "Formula sheet • unsaturation",
+        "notes": [
+          "DBE = (2C + 2 + N − H − X)/2 for a neutral closed-shell molecule with ordinary valences. X counts monovalent halogens. O and divalent S do not affect this count.",
+          "One ring or double bond costs two H relative to an open saturated chain. A triple bond costs four. DBE counts the total, so constitutional isomers have the same DBE.",
+          "Worked example • C₈H₇ClO gives (16 + 2 − 7 − 1)/2 = 5. A benzene ring accounts for four, leaving one ring or double bond. A benzene ring is possible, not proved."
+        ]
+      },
+      {
+        "title": "IUPAC naming and functional groups",
+        "notes": [
+          "For simple open chains identify the principal functional group first. Include its carbon where the suffix requires it, choose a permitted parent and give the suffix group the lowest available locant before multiple bonds and substituents.",
+          "Typical suffix priority for these examples is carboxylic acid > aldehyde > ketone > alcohol > amine. Others become prefixes such as hydroxy or amino. Alphabetise simple prefixes without counting di or tri.",
+          "CH₃CH(OH)CH₂COOH is 3-hydroxybutanoic acid. Start with the carboxyl carbon at 1. CH₂=CHCH₂OH is prop-2-en-1-ol. Common names to recognise include acetone (propanone) and acetic acid (ethanoic acid).",
+          "A homologous series shares a functional pattern. Neighbouring members differ by CH₂, about 14 g mol⁻¹. The same molecular formula alone does not establish membership in the same functional class."
+        ]
+      },
+      {
+        "title": "Isomerism • a decision tree",
+        "notes": [
+          "Different connectivity? Compare carbon skeletons (butane and 2-methylpropane), positions (propan-1-ol and propan-2-ol) or functions (ethanol and methoxymethane). Metamers have different distributions of groups around a polyvalent linking atom or group.",
+          "Same connectivity? Rotation around an ordinary single bond gives conformers. For E/Z, each double-bond carbon must carry two different groups. Higher-priority groups on the same side give Z, opposite sides E. Compare directly attached atoms by atomic number, moving outwards to break ties.",
+          "A tetrahedral carbon bearing four different groups is a stereocentre. Enantiomers are non-superimposable mirror images. Other configurational stereoisomers are diastereomers. Internal symmetry can make a molecule with several stereocentres achiral, so 2ⁿ is an upper bound for n independent tetrahedral centres."
+        ]
+      },
+      {
+        "title": "Bond cleavage and curved arrows",
+        "notes": [
+          "In homolysis one electron goes to each fragment. Two single-headed fishhook arrows show this. In heterolysis one fragment gets both electrons and one full-headed curved arrow tracks the pair.",
+          "For C–Br cleavage to C⁺ and Br⁻, start the arrow on the bond and end on Br. For donation from NH₃ to BF₃, start at the nitrogen lone pair and point to boron. A neutral molecule can be a nucleophile or an electrophile.",
+          "An electron-rich π bond can donate. In a carbonyl the carbon is electrophilic and the oxygen is electron rich. When a nucleophile adds to the carbon, shift the C=O π electrons onto O to respect carbon’s octet."
+        ]
+      },
+      {
+        "title": "Inductive and electromeric effects",
+        "notes": [
+          "Induction is polarisation transmitted through σ bonds. It weakens with distance. A nearby electron-withdrawing group (−I) generally stabilises negative charge and destabilises positive charge. Alkyl groups are commonly treated as +I relative to H.",
+          "In the traditional electromeric description, an approaching reagent triggers complete displacement of a π pair to one end of a multiple bond. Use the direction of the actual arrows. A carbonyl addition moves the pair away from the attacked carbon (−E)."
+        ]
+      },
+      {
+        "title": "Resonance • when delocalisation is possible",
+        "notes": [
+          "Contributors share the same atom positions, total charge and electron count. Move π electrons or lone pairs through overlapping orbitals. The molecule is a hybrid. Moving a proton instead can give a tautomer, a distinct species.",
+          "For second-row atoms reject expanded octets. Among reasonable contributors favour full octets, less charge separation and negative charge on more electronegative atoms, all else equal. Equivalent contributors have equal weight.",
+          "Acetate has two equivalent C–O bonds because the negative charge is shared between two oxygens. In CH₂=CH–CH₂–O⁻ the intervening saturated carbon breaks the p-orbital path.",
+          "An –OH group attached directly to an aromatic ring withdraws inductively but can donate by resonance (+M). A nitro group withdraws through both mechanisms. Always identify the point of attachment."
+        ]
+      },
+      {
+        "title": "Intermediates and hyperconjugation",
+        "notes": [
+          "A simple carbocation has an empty p orbital and approximately planar geometry. A typical simple alkyl radical is near planar with one unpaired electron. A localised alkyl carbanion generally has a pyramidal arrangement and a lone pair. Conjugation may flatten it.",
+          "An adjacent aligned σ bond can share electron density with an empty or partly filled p orbital or a π system. Count hydrogens on the carbons immediately next to C⁺ for the textbook C–H comparison. tert-Butyl, isopropyl and ethyl cations have 9, 6 and 3 respectively.",
+          "For comparable unsubstituted alkyl cations and radicals the usual order is 3° > 2° > 1° > methyl. Simple localised alkyl carbanions generally show the reverse trend. Check benzylic and allylic resonance separately.",
+          "A benzyl cation has its positive centre next to a ring. A phenyl cation has it on the ring. Only the former gains the familiar benzylic delocalisation."
+        ]
+      },
+      {
+        "title": "Acidity, basicity and equilibrium",
+        "notes": [
+          "pKₐ = −log₁₀Kₐ. In one solvent at one temperature, lower pKₐ means a stronger acid. For HA + B ⇌ A⁻ + BH⁺, K ≈ 10^[pKₐ(BH⁺) − pKₐ(HA)] using consistent conventions.",
+          "Phenol is more acidic than ethanol because phenoxide can delocalise charge into the ring. A carboxylate distributes charge across two equivalent oxygens, a stronger stabilisation than placing charge partly on ring carbons.",
+          "For related hydrocarbon C–H bonds, greater s character holds the conjugate-base lone pair closer to the nucleus. Terminal alkyne > alkene > alkane in acidity. An internal alkyne has no terminal alkyne H.",
+          "Aniline is a weaker base than a typical alkylamine in water because its lone pair participates in ring conjugation. An amide nitrogen is even less available. Solvation and crowding can change the order among alkylamines."
+        ]
+      },
+      {
+        "title": "Reaction families and exam traps",
+        "notes": [
+          "Substitution exchanges groups. Addition attaches groups across a multiple bond. Elimination removes groups to generate a multiple bond. Rearrangement changes the skeleton or the position of a group within a molecule.",
+          "Distinguish basicity (equilibrium for binding a proton) from nucleophilicity (rate of attack at a specified site). A bulky base can remove an accessible proton yet attack a crowded carbon slowly.",
+          "Worked comparison • CH₃CHClCOOH is usually more acidic than ClCH₂CH₂COOH. The chlorine closer to the carboxylate stabilises its charge more strongly through σ bonds. Both molecules contain one Cl, so counting substituents misses the difference."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Does CH₂=C(CH₃)₂ have E/Z isomers?",
+        "answer": "No. One end carries two H atoms and the other carries two methyl groups. Either pair alone rules out E/Z."
+      },
+      {
+        "question": "How many π bonds and rings together are required by C₆H₅NO₂?",
+        "answer": "DBE = (12 + 2 + 1 − 5)/2 = 5. Count a triple bond as two π bonds."
+      },
+      {
+        "question": "Why is CH₂=CH–CH₂⁺ more stable than a typical primary alkyl cation?",
+        "answer": "The vacant p orbital overlaps with the adjacent π system. Two equivalent contributors spread the positive charge over the terminal carbons."
+      },
+      {
+        "question": "Can a neutral reagent act as an electrophile? Give a reason.",
+        "answer": "Yes. BF₃ has a vacant orbital on boron and accepts a pair despite having no overall charge."
+      },
+      {
+        "question": "If pKₐ(HA) = 5 and pKₐ(BH⁺) = 9, which side dominates?",
+        "answer": "K ≈ 10⁴, favouring A⁻ and BH⁺. The product acid is weaker."
+      },
+      {
+        "question": "Why is pyridine usually more basic than pyrrole?",
+        "answer": "Pyridine’s lone pair lies outside the aromatic π system. Pyrrole’s lone pair supplies two electrons to that system, making protonation at nitrogen less favourable."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 12,
+    "title": "Haloalkanes • substitution and elimination",
+    "keywords": "SN1 SN2 E1 E2 alkyl halides nucleophilic substitution stereochemistry",
+    "sources": [
+      "OpenStax • Organic Chemistry, §§11.2–11.12",
+      "JEE Main 2027 • Chemistry, unit 16"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Mark the carbon bearing the leaving group, then its adjacent β carbons. Check crowding, resonance, nucleophile, base, solvent and available β hydrogens. Ask whether the task is to predict a rate, a product or stereochemistry."
+        ]
+      },
+      {
+        "title": "SN2 • one step",
+        "notes": [
+          "Rate = k[RX][Nu]. Backside attack and departure occur together. A methyl centre is accessible, a tertiary centre blocks ordinary SN2. Strong branching on the nearest carbon can slow even a primary substrate.",
+          "Inversion concerns geometry. The R/S label also depends on priority, which can change with the incoming group. Polar aprotic solvents often speed up attack by anions by reducing hydrogen-bond solvation."
+        ]
+      },
+      {
+        "title": "SN1 • ionisation first",
+        "notes": [
+          "Rate ≈ k[RX] when ionisation limits the rate. Tertiary, benzylic or allylic substrates can stabilise a cation. Ionising polar solvents favour charge separation. Check for a favourable hydride or alkyl shift before capture.",
+          "Attack on a planar cation can occur from either face. A departing counterion can shield one face, giving incomplete racemisation. An exact 50:50 split requires equivalent access."
+        ]
+      },
+      {
+        "title": "Elimination and special cases",
+        "notes": [
+          "E2 needs an appropriately aligned β-H and leaving group, usually anti-periplanar. In a chair cyclohexane this normally means trans-diaxial. A bulky base can favour the less substituted alkene. E1 can rearrange via a carbocation.",
+          "For comparable simple alkyl halides, leaving ability usually follows I⁻ > Br⁻ > Cl⁻ ≫ F⁻. Aryl and vinyl halides resist ordinary SN1 and SN2. Benzyl chloride has its chlorine on an sp³ carbon outside the ring."
+        ]
+      },
+      {
+        "title": "Worked comparison",
+        "notes": [
+          "For CH₃Br with a nucleophile there is no β carbon, so E2 is impossible. For (CH₃)₃CBr with a strong base, the crowded centre blocks SN2 and nine β hydrogens are available for elimination to 2-methylpropene."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Both RX and Nu double. How does each ideal rate change?",
+        "answer": "SN2 increases fourfold. SN1 doubles because only RX enters its limiting rate law."
+      },
+      {
+        "question": "Why can neopentyl bromide react slowly by SN2?",
+        "answer": "The reactive carbon is primary but the adjacent quaternary carbon blocks backside approach. Counting only substituents on the reactive carbon misses this."
+      }
+    ]
+  },
+  {
+    "subject": "Physical Chemistry",
+    "grade": 11,
+    "title": "Mole concept and stoichiometry",
+    "keywords": "molar mass limiting reagent reactant dilution molarity molality empirical formula percentage yield",
+    "sources": [
+      "OpenStax • Chemistry 2e, §§3.1–3.4 and 4.3–4.4",
+      "JEE Main 2027 • Chemistry, unit 1"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Write a balanced equation, identify the particle being counted, convert each given amount to moles and apply the coefficient ratio. Convert back to the units requested only at the end."
+        ]
+      },
+      {
+        "title": "Particle count and concentration",
+        "notes": [
+          "n = m/M, with m in g and molar mass M in g mol⁻¹. Number of entities N = nNₐ, where Nₐ = 6.02214076 × 10²³ mol⁻¹. One mole of O₂ molecules contains two moles of oxygen atoms.",
+          "Molarity = moles of solute / litres of solution. Molality = moles of solute / kg of solvent. Mole fraction xᵢ = nᵢ/Σnⱼ, so all mole fractions sum to 1. Volume can vary with temperature even when composition by mass stays fixed.",
+          "For dilution without reaction or solute loss, c₁V₁ = c₂V₂ by conservation of solute. V₂ is the final solution volume. For a gas, use PV = nRT in the ideal limit with temperature in kelvin and matching pressure and volume units."
+        ]
+      },
+      {
+        "title": "Limiting reagent and yield",
+        "notes": [
+          "For each reactant divide the available moles by its balanced coefficient. The smallest value fixes the maximum extent of reaction. Multiply it by the product coefficient for theoretical moles. Percentage yield = 100 × actual / theoretical, with like units.",
+          "Worked example • N₂ + 3H₂ → 2NH₃. With 2 mol N₂ and 3 mol H₂, the ratios are 2 and 1. H₂ limits the yield to 2 mol NH₃. At 75% yield, 1.5 mol NH₃ is obtained. At complete stoichiometric conversion 1 mol N₂ would remain."
+        ]
+      },
+      {
+        "title": "Empirical and molecular formula",
+        "notes": [
+          "Take 100 g for mass percentages. Divide each mass by its atomic molar mass and normalise by the smallest mole amount. Multiply the entire ratio to clear simple fractions before rounding.",
+          "40.0% C, 6.7% H, 53.3% O gives about 3.33 : 6.7 : 3.33 mol, hence CH₂O. A measured molar mass of 180 g mol⁻¹ gives a multiplier of 6 and C₆H₁₂O₆. Connectivity remains undetermined."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "What volume of 2.0 M stock gives 250 mL of 0.20 M solution?",
+        "answer": "25 mL. Dilute that portion to a total volume of 250 mL."
+      },
+      {
+        "question": "Which has more atoms, 1 mol He or 0.5 mol CO₂?",
+        "answer": "CO₂ provides 1.5 mol atoms. He supplies 1 mol atoms."
+      }
+    ]
+  },
+  {
+    "subject": "Physical Chemistry",
+    "grade": 12,
+    "title": "Chemical kinetics",
+    "keywords": "rate constant reaction order molecularity Arrhenius half life activation energy pseudo first order",
+    "sources": [
+      "OpenStax • Chemistry 2e, §§12.1–12.7",
+      "JEE Main 2027 • Chemistry, unit 8"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Read what the graph plots before using its slope. For a single reactant A, a straight line in [A] versus t suggests zero order. A straight line in ln[A] versus t suggests first order. Both slopes are −k for the corresponding disappearance laws."
+        ]
+      },
+      {
+        "title": "Rate, order and molecularity",
+        "notes": [
+          "At constant volume for aA → bB, reaction rate = −(1/a)d[A]/dt = (1/b)d[B]/dt. For r = k[A]ᵐ[B]ⁿ, overall order is m+n and units of k are (mol L⁻¹)^(1−m−n) s⁻¹ when time is in seconds.",
+          "Determine exponents experimentally for an overall reaction. Molecularity counts reacting species in one elementary step and is a positive integer. An observed order may be zero or fractional."
+        ]
+      },
+      {
+        "title": "Integrated laws and half-life",
+        "notes": [
+          "Write A₀ for initial concentration and Aₜ for concentration at time t. If −dA/dt = k, integration gives Aₜ = A₀ − kt and t½ = A₀/(2k). Stop at depletion. Successive halvings take less time.",
+          "If −dA/dt = kA, integrate dA/A = −k dt. Then ln(A₀/Aₜ) = kt = 2.303 log₁₀(A₀/Aₜ). Half-life t½ = ln 2/k, independent of A₀. A plot of log₁₀ A against t has slope −k/2.303.",
+          "When r = k[A][B] and B is in large excess, [B] is nearly constant. Then kₒᵦₛ ≈ k[B]₀ and the observed dependence on A looks first order. The apparent constant changes if the excess concentration changes."
+        ]
+      },
+      {
+        "title": "Temperature and the Arrhenius plot",
+        "notes": [
+          "k = A exp(−Eₐ/RT), where A is the frequency factor. On a plot of ln k against 1/T, slope = −Eₐ/R. Use kelvin and Eₐ in J mol⁻¹ with R = 8.314 J mol⁻¹ K⁻¹.",
+          "For approximately constant A and Eₐ, ln(k₂/k₁) = (Eₐ/R)(1/T₁ − 1/T₂). Effective collisions require suitable orientation as well as energy. A catalyst offers another pathway and speeds approach to equilibrium without changing K at fixed T."
+        ]
+      },
+      {
+        "title": "Worked example • fraction remaining",
+        "notes": [
+          "A first-order reaction is 87.5% complete in 30 min. The fraction remaining is 0.125 = (½)³. Three half-lives have passed, so t½ = 10 min and k = 0.0693 min⁻¹. At 40 min, 6.25% remains."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Doubling A quadruples the rate. Doubling B alone has no effect. What are the orders?",
+        "answer": "2 in A, 0 in B, total 2. For a concentration rate in mol L⁻¹ s⁻¹, k has units L mol⁻¹ s⁻¹."
+      },
+      {
+        "question": "A first-order reaction is 75% complete in 24 min. When is it 93.75% complete?",
+        "answer": "At 48 min from the start. Remaining fractions are 1/4 and 1/16, corresponding to two and four half-lives."
+      }
+    ],
+    "plot": "kinetics"
+  },
+  {
+    "subject": "Inorganic Chemistry",
+    "grade": 11,
+    "title": "Periodicity of properties",
+    "keywords": "periodic table trends atomic ionic radii ionisation ionization energy electron affinity electronegativity",
+    "sources": [
+      "OpenStax • Chemistry, §6.5",
+      "JEE Main 2027 • Chemistry, unit 9"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Write the outer configuration, identify the shell involved, then compare shielding, nuclear attraction and pairing. Establish whether the quantity refers to a neutral atom, an ion or an atom in a bond."
+        ]
+      },
+      {
+        "title": "Atomic and ionic radii",
+        "notes": [
+          "Across a period the growing effective nuclear attraction usually contracts the valence shell. Down a group the occupied principal shell increases. Compare like definitions of radius. A noble gas van der Waals radius and a neighbour’s covalent radius measure different contacts.",
+          "Cations normally shrink relative to their parent atoms and anions expand. In an isoelectronic series, increasing proton count draws the same number of electrons closer.",
+          "Worked order • O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺ in radius. Each has ten electrons. Nuclear charge rises from 8 to 13."
+        ]
+      },
+      {
+        "title": "First and successive ionisation enthalpy",
+        "notes": [
+          "Removing an electron from an isolated gaseous ground-state atom requires energy. The broad increase across a period has two useful second-period exceptions.",
+          "Be > B because B loses a higher-energy 2p electron while Be loses a 2s electron. N > O because O has a paired 2p orbital and electron removal relieves repulsion. Analogous comparisons are Mg > Al and P > S.",
+          "A large jump after the second removal suggests that the third electron is from a much more tightly bound shell. For main-group Mg, Mg²⁺ already has the neon configuration."
+        ]
+      },
+      {
+        "title": "Electron gain and sign conventions",
+        "notes": [
+          "For X(g) + e⁻ → X⁻(g), negative electron gain enthalpy indicates energy release. Electron affinity is sometimes tabulated as positive energy released. Read the sign convention before ordering values.",
+          "Chlorine has a more negative first electron gain enthalpy than fluorine. Crowding in compact F 2p orbitals increases electron repulsion. Sulfur and oxygen show an analogous comparison. A second electron added to a free anion faces electrostatic repulsion.",
+          "Electronegativity describes attraction for shared electrons in a bond. Fluorine can have the highest electronegativity while chlorine releases more energy on gaining an isolated electron."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Which is larger, Na⁺ or F⁻?",
+        "answer": "F⁻. Both have ten electrons but fluorine has two fewer protons."
+      },
+      {
+        "question": "Which is easier to ionise, Mg or Al, in the first step?",
+        "answer": "Al. Its 3p electron is less tightly held than a 3s electron in Mg."
+      }
+    ]
+  },
+  {
+    "subject": "Inorganic Chemistry",
+    "grade": 12,
+    "title": "Coordination compounds",
+    "keywords": "ligands chelation denticity oxidation state d orbitals crystal field CFT spin magnetic moment isomerism",
+    "sources": [
+      "NCERT Exemplar • XII Chemistry, Coordination Compounds, unit 9",
+      "OpenStax • Chemistry, §§19.2–19.3",
+      "JEE Main 2027 • Chemistry, unit 12"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Separate the coordination sphere inside brackets from the counterions. Calculate metal oxidation state from charges, coordination number from bonded donor atoms and d count from the metal ion. Only then choose the splitting pattern."
+        ]
+      },
+      {
+        "title": "Ligands and nomenclature",
+        "notes": [
+          "Neutral NH₃ and H₂O are ammine and aqua. Coordinated Cl⁻ is chlorido. List ligands alphabetically ignoring multiplicative prefixes. Give the metal oxidation state in Roman numerals. An anionic complex takes an -ate metal name.",
+          "[Co(NH₃)₅Cl]Cl₂ is pentaamminechloridocobalt(III) chloride. Two chlorides are outside the sphere. Inside it x − 1 = +2, so x = +3. Coordination number is six.",
+          "Ethylenediamine (en) binds through two nitrogens. Three en ligands give six donor atoms. An ambidentate ligand such as NO₂⁻ can attach through different atoms in different linkage isomers, usually one at a time."
+        ]
+      },
+      {
+        "title": "Octahedral splitting and magnetism",
+        "notes": [
+          "In an octahedral field, t₂g lies 0.4Δₒ below the barycentre and e_g lies 0.6Δₒ above. For d⁴ to d⁷ compare Δₒ with pairing energy P. Large Δₒ favours low spin. A tetrahedral field reverses the group ordering and is usually weak enough for high spin.",
+          "Spin-only moment μ ≈ √[n(n+2)] BM for n unpaired electrons. The approximation neglects orbital contributions. Closed-shell ions can still form coloured complexes through charge-transfer transitions."
+        ]
+      },
+      {
+        "title": "Worked comparison • two d⁶ complexes",
+        "notes": [
+          "In [FeF₆]⁴⁻ and [Fe(CN)₆]⁴⁻ the iron is +2, hence d⁶. Weak-field F⁻ gives t₂g⁴ e_g² and four unpaired electrons, about 4.90 BM. Strong-field CN⁻ gives t₂g⁶ e_g⁰ and zero unpaired electrons."
+        ]
+      },
+      {
+        "title": "Isomerism traps",
+        "notes": [
+          "Square planar MA₂B₂ has cis and trans arrangements. Tetrahedral MA₂B₂ has only one because all pairs of vertices are equivalent. Octahedral MA₃B₃ can have facial or meridional arrangements. [Co(en)₃]³⁺ has two mirror-image forms."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "What are the coordination number and charge on cobalt in [Co(en)₃]Cl₃?",
+        "answer": "Six donor atoms and Co(III). Each en contributes two donors and zero net charge."
+      },
+      {
+        "question": "A complex has three unpaired electrons. What is its spin-only moment?",
+        "answer": "√15 ≈ 3.87 BM. The number of d electrons alone does not give n."
+      }
+    ]
+  },
+  {
+    "subject": "Physics",
+    "grade": 11,
+    "title": "Motion in a plane",
+    "keywords": "projectile motion kinematics vectors relative velocity circular motion centripetal acceleration",
+    "sources": [
+      "OpenStax • University Physics Vol. 1, §§4.1–4.5",
+      "JEE Main 2027 • Physics, unit 2"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Choose one origin and a positive direction on each axis. Resolve vectors first, then solve each direction with the same elapsed time. For projectile motion below, take upward as positive, constant g downward and negligible air drag."
+        ]
+      },
+      {
+        "title": "Vector components and relative motion",
+        "notes": [
+          "A vector at angle θ from +x has components A cos θ and A sin θ. Add components independently. Check the quadrant of the resultant before assigning its angle. For velocity of A seen from B use v⃗AB = v⃗A − v⃗B.",
+          "For a river of width w, swim perpendicular to the bank at speed u relative to the water for minimum time w/u. Current v then carries you vw/u downstream. To arrive directly opposite, cancel the current with an upstream component, giving time w/√(u²−v²), possible only for u > v."
+        ]
+      },
+      {
+        "title": "Projectile trajectory",
+        "notes": [
+          "From the launch point x = u cos θ · t and y = u sin θ · t − gt²/2. Eliminate t for y = x tan θ − gx²/(2u²cos²θ) when the horizontal component is nonzero. The negative quadratic coefficient explains the downward parabola.",
+          "vₓ = u cos θ and vᵧ = u sin θ − gt. For upward launch the peak occurs at t = u sin θ/g, height H = u²sin²θ/(2g) above launch. At the peak vᵧ = 0 while acceleration remains downward."
+        ]
+      },
+      {
+        "title": "Range and its limits",
+        "notes": [
+          "For equal launch and landing heights, solving y = 0 gives nonzero time T = 2u sin θ/g. Hence R = u²sin(2θ)/g. For fixed u, 45° maximises range on level ground. Complementary angles give equal ranges but generally different times.",
+          "For a horizontal launch from height h, fall time = √(2h/g). Example • A ball leaves a 20 m ledge horizontally at 15 m/s. With g = 10 m/s² it lands after 2 s, 30 m away, at speed √(15² + 20²) = 25 m/s."
+        ]
+      },
+      {
+        "title": "Uniform circular motion",
+        "notes": [
+          "Speed v = ωr, period T = 2π/ω, inward acceleration a = v²/r = ω²r. Speed stays fixed while direction changes. The radial component of the net force supplies mv²/r. With changing speed there is also tangential acceleration dv/dt."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "At 30° and 60° with equal launch speeds on level ground, what is the ratio H₃₀/H₆₀?",
+        "answer": "1/3, from sin²30°/sin²60°. Equal range does not imply equal height."
+      },
+      {
+        "question": "A car doubles its speed on a bend of fixed radius. What changes?",
+        "answer": "Its required inward acceleration and radial force quadruple. The time to cover the same arc halves."
+      }
+    ],
+    "plot": "projectile"
+  },
+  {
+    "subject": "Physics",
+    "grade": 12,
+    "title": "Electric charges and fields",
+    "keywords": "electrostatics coulomb gauss law flux dipole infinite sheet spherical shell",
+    "sources": [
+      "OpenStax • University Physics Vol. 2, chapters 5–6",
+      "JEE Main 2027 • Physics, unit 11"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "For isolated charges draw each field at the observation point and add vectors. For a continuous source check symmetry before choosing a Gaussian surface. A closed surface always gives net flux, but symmetry determines whether you can extract the field easily."
+        ]
+      },
+      {
+        "title": "Source, field and force",
+        "notes": [
+          "In vacuum k = 1/(4πε₀) ≈ 8.99 × 10⁹ N m² C⁻². The field of a point charge q at distance r is E⃗ = kq r̂/r² with r̂ pointing from source to observation point. Force on Q is QE⃗. A negative test charge feels a force opposite the field.",
+          "Charge is conserved. For ordinary isolated objects q = ne with integer n and e ≈ 1.602 × 10⁻¹⁹ C. For a line, sheet or volume integrate contributions using dq = λ dl, σ dA or ρ dV respectively."
+        ]
+      },
+      {
+        "title": "Dipole and torque",
+        "notes": [
+          "For charges ±q separated by 2a, dipole moment p = 2aq points from minus to plus. For r ≫ a, the axial field is 2kp/r³ along p⃗ and the equatorial field is kp/r³ opposite p⃗. The leading far-field terms fall faster than a monopole field.",
+          "In a uniform field the forces cancel but torque has magnitude pE sin θ. U = −pE cos θ with zero at 90°. Parallel alignment minimises energy. Antiparallel alignment has zero torque but is unstable."
+        ]
+      },
+      {
+        "title": "Flux and Gauss’s law",
+        "notes": [
+          "A flat area A in uniform E has flux EA cos θ, where θ is measured from its normal. For a closed surface use the outward normal and integrate E⃗ · dA⃗. The result is Qinside/ε₀ in N m²/C. External charges can alter the local field while contributing zero net flux.",
+          "For an infinite line a coaxial cylinder gives E(2πrL) = λL/ε₀, hence magnitude |λ|/(2πε₀r). For a uniform infinite nonconducting sheet the two flat faces contribute equally, giving |σ|/(2ε₀). Just outside a conductor in electrostatic equilibrium the field magnitude is |σ|/ε₀."
+        ]
+      },
+      {
+        "title": "Worked symmetry problems",
+        "notes": [
+          "A uniformly charged thin spherical shell of radius R gives zero field for r < R by spherical symmetry and zero enclosed charge. For r > R the field equals that of a central point charge. A nonsymmetric empty region need not have zero field.",
+          "A charge q at a cube’s centre gives q/(6ε₀) through each face by symmetry. Shift it off centre within the cube and total flux stays fixed, while individual shares change."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Two equal positive charges sit at ±a on the x-axis. What is the field at the origin?",
+        "answer": "Zero. The fields cancel as vectors. The potential relative to infinity is 2kq/a since potentials add as scalars."
+      },
+      {
+        "question": "If a closed box in a uniform external field encloses no charge, what is the flux?",
+        "answer": "Zero. Flux entering and leaving cancels even though the field is nonzero."
+      }
+    ]
+  },
+  {
+    "subject": "Physics",
+    "grade": 12,
+    "title": "Electrostatic potential and capacitance",
+    "keywords": "capacitor dielectric battery energy potential difference equipotential series parallel",
+    "sources": [
+      "OpenStax • University Physics Vol. 2, chapters 7–8",
+      "JEE Main 2027 • Physics, unit 11"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Draw the circuit nodes and decide what stays fixed. An ideal connected battery fixes voltage. An isolated charged capacitor with no leakage keeps its free charge. Use the energy formula that contains the fixed quantity."
+        ]
+      },
+      {
+        "title": "Potential and work",
+        "notes": [
+          "V = kΣ(qᵢ/rᵢ) for point charges in vacuum, taking zero at infinity. ΔV = −∫E⃗ · dl⃗, ΔU = qΔV, and field work = −ΔU. Along an equipotential the field does no work. In one dimension Eₓ = −dV/dx.",
+          "For distinct point charges sum kqᵢqⱼ/rᵢⱼ once per unordered pair. A conductor in electrostatic equilibrium is equipotential. Zero internal field permits a constant nonzero potential."
+        ]
+      },
+      {
+        "title": "Parallel plates and networks",
+        "notes": [
+          "C = Q/V using magnitudes. For large, closely spaced parallel plates with uniform filling, C ≈ κε₀A/d, where κ is relative permittivity. With negligible fringing use E = V/d. One farad equals one coulomb per volt.",
+          "Parallel branches share voltage and charges add, so Cₑq = ΣCᵢ. Series capacitors with initially neutral isolated intermediate nodes carry equal charge magnitudes and voltages add, so 1/Cₑq = Σ(1/Cᵢ). Check that series capacitance is less than the smallest member for two positive capacitors."
+        ]
+      },
+      {
+        "title": "Energy and dielectric traps",
+        "notes": [
+          "Integrating V(q) = q/C from 0 to Q gives U = Q²/(2C) = QV/2 = CV²/2. In a linear dielectric energy density is εE²/2. Multiply C by κ at fixed Q and both V and U divide by κ. At fixed V, Q and U multiply by κ, with energy exchanged with the battery.",
+          "A slab filling part of the plate area across the whole gap acts like parallel regions. Layers stacked along the field act in series. First identify whether the regions share voltage or carry equal displacement flux."
+        ]
+      },
+      {
+        "title": "Worked example",
+        "notes": [
+          "3 μF and 6 μF in series across 12 V give Cₑq = 2 μF and Q = 24 μC each. The drops are 8 V and 4 V. Total energy = ½ × 2 × 12² μJ = 144 μJ. The smaller capacitor has the larger voltage drop."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "An isolated charged parallel-plate capacitor has its gap doubled. What changes?",
+        "answer": "Ignoring fringing, C halves, V and U double, E stays fixed. External work increases the stored energy."
+      },
+      {
+        "question": "Can V vanish at a point where E does not?",
+        "answer": "Yes. Halfway between equal opposite charges the potentials cancel but the two fields point the same way."
+      }
+    ]
+  },
+  {
+    "subject": "Mathematics",
+    "grade": 11,
+    "title": "Quadratic equations",
+    "keywords": "quadratic formula discriminant roots vieta vertex parabola inequalities complex numbers",
+    "sources": [
+      "NCERT Exemplar • XI Mathematics, Complex Numbers and Quadratic Equations, §5.1",
+      "OpenStax • Calculus Vol. 1, §1.2"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Write f(x) = ax² + bx + c with real coefficients. Check a ≠ 0 before dividing. Use the discriminant for the number of real intersections, the vertex for an extremum and the sum and product for symmetric expressions."
+        ]
+      },
+      {
+        "title": "Complete the square",
+        "notes": [
+          "D = b² − 4ac. Rewriting gives f(x) = a(x + b/(2a))² − D/(4a). Hence the vertex is (−b/(2a), −D/(4a)). It is a minimum if a > 0 and a maximum if a < 0. On a closed interval also check the endpoints.",
+          "Roots are (−b ± √D)/(2a). For D > 0 there are two distinct real roots. D = 0 gives a repeated root. D < 0 gives a nonreal conjugate pair and f(x) always has the sign of a for real x."
+        ]
+      },
+      {
+        "title": "Viète’s relations and transformed roots",
+        "notes": [
+          "Expand a(x−α)(x−β) to get S = α+β = −b/a and P = αβ = c/a. Then α²+β² = S²−2P, and (α−β)² = D/a². For reciprocal roots require c ≠ 0. Their equation is cx² + bx + a = 0.",
+          "For real roots, P < 0 gives opposite signs. If P > 0, the sign of S decides their common sign. Verify D ≥ 0 first. When P = 0 one root is zero."
+        ]
+      },
+      {
+        "title": "Sign chart and parameters",
+        "notes": [
+          "With distinct roots r₁ < r₂ the sign outside [r₁,r₂] agrees with a and the sign inside is opposite. A repeated root touches the axis without changing sign. Include equality only when permitted.",
+          "Worked example • For x² − 2mx + m + 2 > 0 for every real x, the leading coefficient is positive and D must be negative. Thus m² − m − 2 < 0, so −1 < m < 2. Each endpoint gives equality at the vertex."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "If α, β solve 2x² − 5x + 1 = 0, find α² + β².",
+        "answer": "S = 5/2 and P = 1/2. Thus S² − 2P = 21/4."
+      },
+      {
+        "question": "Solve (x−1)(x−4) ≤ 0.",
+        "answer": "[1,4]. The product is negative between the roots and zero at each endpoint."
+      }
+    ],
+    "plot": "quadratic"
+  },
+  {
+    "subject": "Mathematics",
+    "grade": 12,
+    "title": "Continuity and differentiability",
+    "keywords": "calculus limits derivative chain rule product quotient implicit logarithmic parametric modulus",
+    "sources": [
+      "OpenStax • Calculus Vol. 1, §§2.4, 3.2–3.9"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Check the domain first. At an interior join calculate both limits and the assigned function value. If they agree, compare one-sided difference quotients. A finite derivative implies continuity, but a continuous graph can have a corner."
+        ]
+      },
+      {
+        "title": "Definitions and a counterexample",
+        "notes": [
+          "Continuity at a requires lim(x→a) f(x) = f(a). For differentiability compute lim(h→0) [f(a+h)−f(a)]/h. If that quotient converges to a finite number, multiplying by h shows that the change in f tends to zero.",
+          "For |x| at zero the left slope is −1 and the right slope is +1. For |x²| the function equals x² everywhere and the derivative exists even at zero. A modulus sign alone cannot decide the issue."
+        ]
+      },
+      {
+        "title": "Derivative sheet",
+        "notes": [
+          "For differentiable u and v, (uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v² for v ≠ 0. The chain rule gives [f(g(x))]′ = f′(g(x))g′(x). In radians, (sin u)′ = u′cos u and (cos u)′ = −u′sin u.",
+          "(eᵘ)′ = u′eᵘ and (ln|u|)′ = u′/u for u ≠ 0. For x > 0, take logs of y = xˣ to obtain y′ = xˣ(1+ln x). The fixed-power rule alone misses the changing exponent.",
+          "If x = x(t), y = y(t), then dy/dx = y′(t)/x′(t) when x′(t) ≠ 0. Differentiate that ratio with respect to t and divide by x′(t) again for d²y/dx²."
+        ]
+      },
+      {
+        "title": "Worked join and implicit curve",
+        "notes": [
+          "Let f(x) = ax+b for x < 1 and x² for x ≥ 1. Continuity gives a+b = 1. Matching the two slopes gives a = 2, hence b = −1. Matching slopes alone could leave a jump.",
+          "For x²+y² = 25, implicit differentiation gives 2x+2yy′ = 0, so y′ = −x/y when y ≠ 0. At (5,0) the tangent is vertical. The formula’s zero denominator signals a separate geometric check."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Differentiate sin²(3x).",
+        "answer": "2 sin(3x) × cos(3x) × 3 = 3 sin(6x). Both inner factors matter."
+      },
+      {
+        "question": "Can defining f(0) make sin(1/x) continuous at zero?",
+        "answer": "No. The two-sided limit fails because values oscillate between −1 and 1 arbitrarily close to zero."
+      }
+    ]
+  },
+  {
+    "subject": "Biology",
+    "grade": 11,
+    "title": "Cell cycle and cell division",
+    "keywords": "mitosis meiosis chromosome chromatid DNA crossing over interphase prophase pachytene",
+    "sources": [
+      "NCERT • XI Biology, Cell Cycle and Cell Division, §§10.1–10.4",
+      "OpenStax • Biology 2e, §§10.2 and 11.1"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Track three quantities separately. Ploidy counts sets of homologues. Count chromosomes by independently segregating centromeres. C measures DNA relative to one unreplicated haploid genome. Replication doubles DNA content while chromosome count stays fixed."
+        ]
+      },
+      {
+        "title": "Interphase and mitosis",
+        "notes": [
+          "G₁ supports growth and synthesis. In S phase nuclear DNA replicates. G₂ prepares for division. Cells that enter G₀ can remain metabolically active. Interphase includes considerable biochemical activity.",
+          "In prophase chromosomes condense. By metaphase spindle fibres attach at kinetochores and chromosomes align. In mitotic anaphase sisters separate and each becomes a daughter chromosome. During telophase nuclei reform and chromosomes decondense.",
+          "Animal cytokinesis usually proceeds by a cleavage furrow. A plant cell plate grows from the centre outwards. Division of nuclei without immediate cytokinesis can produce a multinucleate stage, as in early coconut endosperm."
+        ]
+      },
+      {
+        "title": "Prophase I • five events worth separating",
+        "notes": [
+          "Leptotene brings visible chromosome condensation. Zygotene pairs homologues by synapsis. In pachytene crossing over occurs between non-sister chromatids. In diplotene the synaptonemal complex disassembles and chiasmata become evident. Diakinesis features further condensation and terminalisation of chiasmata.",
+          "One bivalent has two replicated homologous chromosomes and four chromatids. In anaphase I homologues move apart while sister centromeres stay together. There is no second S phase between meiosis I and II. Sisters separate in anaphase II."
+        ]
+      },
+      {
+        "title": "Worked count • a cell with 2n = 8",
+        "notes": [
+          "In G₁ count 8 chromosomes, 8 nuclear DNA molecules and 2C. At metaphase I, count 8 chromosomes, 16 DNA molecules, 4 bivalents and 4C. After meiosis I each cell has 4 chromosomes, 8 DNA molecules and 2C. Each final product has 4 chromosomes, 4 DNA molecules and 1C.",
+          "In mitotic anaphase of the same starting species, count 16 daughter chromosomes in the still-undivided cell, 8 travelling to each pole. Read whether the question asks per cell, per pole or per nucleus."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "When do crossover and visible chiasmata first appear in the textbook sequence?",
+        "answer": "Crossing over occurs in pachytene. Chiasmata become clearly visible in diplotene as homologues begin to separate."
+      },
+      {
+        "question": "A cell is haploid but contains 2C DNA. Where might it be?",
+        "answer": "After meiosis I and before separation of sister chromatids in meiosis II. It has one homologue of each pair, each still duplicated."
+      }
+    ]
+  },
+  {
+    "subject": "Biology",
+    "grade": 12,
+    "title": "Principles of inheritance • Mendelian crosses",
+    "keywords": "genetics genotype phenotype segregation independent assortment linkage test cross monohybrid dihybrid pedigree",
+    "sources": [
+      "OpenStax • Biology 2e, §§12.1–12.3",
+      "NCERT • XII Biology laboratory manual, experiment on Mendelian segregation"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Assign symbols, state how each genotype appears, write possible gametes and their probabilities, then combine. A dominant phenotype alone does not identify the genotype. Ratios are expected probabilities, so small samples can differ."
+        ]
+      },
+      {
+        "title": "Segregation and the test cross",
+        "notes": [
+          "For Aa × Aa, each parent supplies A or a with probability ½ under ordinary segregation. The genotype ratio is 1 AA : 2 Aa : 1 aa. Complete dominance combines the first two phenotypes, giving 3:1.",
+          "Cross an A– individual with aa. An Aa parent predicts equal proportions Aa and aa. An AA parent predicts all Aa. Observing a recessive offspring identifies the heterozygote under this model. A short run of dominant offspring alone cannot prove homozygosity."
+        ]
+      },
+      {
+        "title": "Independent assortment and linkage",
+        "notes": [
+          "An AaBb individual with independent loci forms AB, Ab, aB and ab at ¼ each. In AaBb × AaBb, complete dominance at each locus, independent assortment, no interaction and equal survival give 9:3:3:1 phenotypes. A test cross with aabb gives 1:1:1:1 under the same assumptions.",
+          "Linked loci can give more parental than recombinant gametes. Recombination frequency = 100 × recombinant offspring / total in an informative test cross. A value near 50% can mean different chromosomes or widely separated sites on one chromosome."
+        ]
+      },
+      {
+        "title": "Beyond complete dominance",
+        "notes": [
+          "Incomplete dominance gives an intermediate heterozygote. In codominance both alleles are expressed distinctly. The ABO system exhibits codominance of Iᴬ and Iᴮ, each dominant over i. A diploid individual can carry at most two alleles at this locus even though the population has more."
+        ]
+      },
+      {
+        "title": "Worked probability",
+        "notes": [
+          "For AaBb × AaBb with independent loci, P(aaB–) = ¼ × ¾ = 3/16. For exactly one recessive phenotype add mutually exclusive aaB– and A–bb to obtain 6/16. For at least one include aabb too, giving 7/16."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "Among offspring showing the dominant trait from Aa × Aa, what fraction are carriers of a?",
+        "answer": "Two thirds. Restrict the sample to AA, Aa and aA, then count the two heterozygous outcomes."
+      },
+      {
+        "question": "What is the chance an Aa parent crossed with aa produces four consecutive dominant offspring?",
+        "answer": "Under independent births, (½)⁴ = 1/16. One recessive child in a later birth is still possible."
+      }
+    ]
+  },
+  {
+    "subject": "Organic Chemistry",
+    "grade": 11,
+    "title": "Purification and characterisation",
+    "keywords": "TLC Rf chromatography distillation separation partition crystallisation crystallization combustion empirical formula",
+    "sources": [
+      "NCERT Exemplar • XI Chemistry, Organic Chemistry – Some Basic Principles and Techniques, Q1–53",
+      "NCERT • XI Chemistry Laboratory Manual, unit 3, Purification and Criteria of Purity",
+      "JEE Main 2027 • Chemistry, unit 13"
+    ],
+    "sections": [
+      {
+        "title": "Quick revision",
+        "notes": [
+          "Choose the property that distinguishes the components. Differences in solubility point to crystallisation or extraction, volatility to distillation, and affinity for stationary and mobile phases to chromatography. Ask whether heat would alter the sample."
+        ]
+      },
+      {
+        "title": "Solids and purity",
+        "notes": [
+          "A suitable recrystallisation solvent dissolves much more of the desired substance when hot than when cold. Insoluble material can be separated from the hot solution. Soluble impurities should remain in the mother liquor as the desired crystals form.",
+          "Slow cooling usually gives larger crystals. A seed crystal provides a starting surface for crystal growth. Extra solvent can reduce recovery because more product remains dissolved when cold.",
+          "A sharp melting range supports purity but cannot establish identity by itself. Many soluble impurities depress and broaden the melting range. A heat-sensitive solid that passes directly to vapour can sometimes be separated from nonvolatile material by sublimation."
+        ]
+      },
+      {
+        "title": "Distillation • choose by constraint",
+        "notes": [
+          "Simple distillation can separate a volatile liquid from a nonvolatile solute. A fractionating column provides successive vapour–liquid equilibria, improving separation for liquids with closer boiling points. An azeotrope limits what ordinary fractional distillation can achieve at fixed pressure.",
+          "Lowering external pressure lowers the boiling temperature. For a water-immiscible, steam-volatile liquid the component vapour pressures add while both liquid phases remain, allowing boiling below the normal boiling points of both components."
+        ]
+      },
+      {
+        "title": "Chromatography and partition",
+        "notes": [
+          "For conventional silica thin-layer chromatography (TLC), stronger adsorption generally gives less travel in a fixed eluent. Classical paper chromatography is described by partition between a liquid retained by the paper and a moving liquid phase.",
+          "Rf = distance from origin to spot centre / distance from origin to solvent front. A 3.2 cm spot and 8.0 cm front give 0.40. Use the same baseline and direction for both. Equal values in one solvent system are insufficient to prove identity.",
+          "A solute distributed between two immiscible liquids can be characterised by K = concentration in organic layer / concentration in aqueous layer at equilibrium for the same molecular form. If it ionises, the apparent distribution can change with pH."
+        ]
+      },
+      {
+        "title": "Worked composition problem",
+        "notes": [
+          "A 0.300 g compound containing only C, H and O gives 0.440 g CO₂ and 0.180 g H₂O on complete combustion. Carbon mass = 0.440 × 12/44 = 0.120 g. Hydrogen mass = 0.180 × 2/18 = 0.020 g. Oxygen by difference = 0.160 g.",
+          "Moles of atoms are 0.010, 0.020 and 0.010. The empirical formula is CH₂O. Oxygen by difference requires that all other constituent elements have been accounted for."
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "A substance decomposes before reaching its normal boiling point. Which condition could lower its boiling point?",
+        "answer": "Reduced pressure. Steam distillation also merits consideration when the substance is steam volatile, immiscible with water and stable under those conditions."
+      },
+      {
+        "question": "Two spots travel 2 and 4 cm with a solvent front at 5 cm. Which is more strongly retained?",
+        "answer": "The first spot, with a ratio of 0.40 versus 0.80. This comparison assumes the same stationary phase and eluent on the same run."
+      }
+    ]
+  }
+]

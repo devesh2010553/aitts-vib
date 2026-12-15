@@ -386,9 +386,11 @@ textarea{resize:vertical}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
 </style>
+<link rel="stylesheet" href="/study/style.css">
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script src="/study/dashboard.js"></script>
 <script type="module">/* FIREBASE_CONFIG_PLACEHOLDER */</script>
 
 <!-- PWA install prompt — hidden by default; JS shows it only for a visitor
@@ -585,6 +587,7 @@ textarea{resize:vertical}
     <div class="nav-brand"><div class="nav-logo">AITTS</div><div class="nav-sub">by MS Chauhan</div></div>
     <div class="nav-center desktop-only">
       <button class="nav-link active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i> Tests</button>
+      <button class="nav-link" onclick="switchTab('study')"><i class="fas fa-book-open"></i> Study Hub</button>
       <button class="nav-link" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i> My Results</button>
       <button class="nav-link" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i> Leaderboard</button>
       <button class="nav-link" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Gallery</button>
@@ -609,15 +612,17 @@ textarea{resize:vertical}
   </aside>
   <div class="mob-nav">
     <button class="mob-btn active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i><span>Tests</span></button>
-    <button class="mob-btn" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i><span>Results</span></button>
+    <button class="mob-btn" onclick="switchTab('study')"><i class="fas fa-book-open"></i><span>Study Hub</span></button>
+      <button class="mob-btn" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i><span>Results</span></button>
     <button class="mob-btn" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i><span>Board</span></button>
     <button class="mob-btn tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i><span>Tools</span></button>
   </div>
   <div class="dash-container">
     <div class="welcome-bar">
       <div><h2>Hello, <span style="color:var(--gold)" id="dash-student-name">Student</span>!</h2><p id="dash-coaching-name" style="color:var(--text-muted);font-size:13px"></p></div>
-      <div class="welcome-icon"><i class="fas fa-graduation-cap"></i></div>
+      <button id="exam-countdown" class="btn btn-outline btn-sm" onclick="switchTab('settings');document.getElementById('study-exam').focus()">Set exam countdown</button>
     </div>
+    <div id="dash-tab-study" class="dtab"></div>
     <!-- TESTS TAB -->
     <div id="dash-tab-tests" class="dtab active">
       <div class="dtab-header"><h3><i class="fas fa-list-alt" style="color:var(--gold)"></i> Available Tests</h3></div>
@@ -675,6 +680,22 @@ textarea{resize:vertical}
       <div class="dtab-header"><h3><i class="fas fa-cog" style="color:var(--gold)"></i> My Account</h3></div>
       <div style="max-width:520px">
 
+        <form id="study-settings" class="settings-card">
+          <h4>Exam countdown</h4>
+          <label>Target exam
+            <select id="study-exam">
+              <option value="">Off</option>
+              <option value="main1">JEE Main · Session 1</option>
+              <option value="main2">JEE Main · Session 2</option>
+              <option value="advanced">JEE Advanced</option>
+              <option value="neet">NEET UG</option>
+              <option value="personal">Custom exam</option>
+            </select>
+          </label>
+          <input id="study-date" type="date" aria-label="Custom exam date" hidden>
+          <small>Counts days in India. Choose Custom exam for your assigned date.</small>
+          <button type="submit" class="btn btn-outline btn-sm">Save countdown</button>
+        </form>
         <!-- Profile Info + Edit -->
         <div class="settings-card">
           <div class="settings-card-hdr">
@@ -774,6 +795,7 @@ textarea{resize:vertical}
     <div class="test-body">
       <div class="q-panel" id="q-panel">
         <span class="q-num-badge" id="q-badge">Q1</span>
+        <span id="study-mark"></span>
         <span class="q-mc-badge hidden" id="q-mc-badge">Multi-Choice</span>
         <div class="q-text" id="q-text"></div>
         <div class="q-img-wrap hidden" id="q-img-wrap"><img id="q-img" src="" alt=""></div>
@@ -1258,6 +1280,7 @@ function updateNavUser(){
 }
 
 function logout(){
+  Study.reset(false);
   var fbAuth=window._firebaseAuth;
   if(fbAuth){fbAuth.signOut().catch(function(){});}
   api('/api/auth/logout',{method:'POST'}).catch(function(){});
@@ -1272,13 +1295,14 @@ function deleteAccount(){
   api('/api/auth/account',{method:'DELETE'}).then(function(){
     var fbAuth=window._firebaseAuth;
     if(fbAuth){fbAuth.signOut().catch(function(){});}
+    Study.reset(true);
     toast('Account deleted permanently.','info',5000);
     S.user=null;history.pushState({},'','/');
     showPage('page-home');
   }).catch(function(err){toast(err.message||'Failed to delete account','error');});
 }
 
-function loadDashboard(){updateNavUser();loadTests();loadFeatures();}
+function loadDashboard(){Study.init();updateNavUser();loadTests();loadFeatures();}
 
 // ---- Admin feature switches (Tools tab / Ask AI) ----------------------------
 // Cached in localStorage for 10 min so the server is asked at most once per
@@ -1286,6 +1310,7 @@ function loadDashboard(){updateNavUser();loadTests();loadFeatures();}
 // first-ever visit shows nothing until the tiny /api/public/features reply.
 var FEAT={tools:false,aiAnalytics:false};
 function applyFeatures(f){
+  Study.configure(f);
   FEAT.tools=!!f.tools;FEAT.aiAnalytics=!!f.aiAnalytics;
   document.querySelectorAll('#page-dashboard .tools-nav').forEach(function(b){b.classList.toggle('hidden',!FEAT.tools);});
   var mn=document.querySelector('#page-dashboard .mob-nav');if(mn)mn.classList.toggle('has-tools',FEAT.tools);
@@ -1338,6 +1363,7 @@ function switchTab(tab){
   document.querySelectorAll('#page-dashboard .nav-link').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
   document.querySelectorAll('#page-dashboard .mob-btn, #page-dashboard .drawer-item:not(.logout)').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
   if(tab==='tests')loadTests();
+  else if(tab==='study')Study.open();
   else if(tab==='my-results')loadMyResults();
   else if(tab==='leaderboard'){loadNewLeaderboard('');}
   else if(tab==='chat'){if(window.socket)initChat();showChatUnreadDot(false);}
@@ -1504,6 +1530,7 @@ function buildPalette(n){var g=document.getElementById('palette-grid');if(!g)ret
 function renderQ(idx){
   var test=S.currentTest;if(!test||idx<0||idx>=test.questions.length)return;
   var q=test.questions[idx];S.qIdx=idx;qtTick(idx);
+  Study.exam(test,idx);
   var badge=document.getElementById('q-badge');if(badge)badge.textContent='Q'+(idx+1);
   var mcBadge=document.getElementById('q-mc-badge');if(mcBadge){if(q.isMultiChoice)mcBadge.classList.remove('hidden');else mcBadge.classList.add('hidden');}
   document.getElementById('q-text').innerHTML=q.questionText||'';
@@ -1643,7 +1670,7 @@ function viewAnalysis(){
     document.getElementById('analysis-items').innerHTML=(test.questions||[]).map(function(q,i){
       var ans=(result.answers||[]).find(function(a){return String(a.questionId)===String(q._id);});
       var selSingle=ans?ans.selectedOption:-1;var selMulti=ans?ans.selectedOptions||[]:[]; 
-      return '<div class="analysis-item"><div class="ai-q"><strong>Q'+(i+1)+'.</strong> '+(q.isMultiChoice?'<span class="q-mc-badge" style="display:inline">Multi</span> ':'')+esc(q.questionText||'')+'</div>'+
+      return '<div class="analysis-item"><span class="study-slot"></span><div class="ai-q"><strong>Q'+(i+1)+'.</strong> '+(q.isMultiChoice?'<span class="q-mc-badge" style="display:inline">Multi</span> ':'')+esc(q.questionText||'')+'</div>'+
         '<div class="ai-opts">'+q.options.map(function(o,j){
           var isCorrect=o.isCorrect;var isSelected=q.isMultiChoice?(selMulti.indexOf(j)!==-1):(selSingle===j);
           var cls=isCorrect?'correct':(isSelected&&!isCorrect?'wrong':'');
@@ -1652,6 +1679,7 @@ function viewAnalysis(){
         (q.explanation?'<div style="margin-top:6px;padding:8px 10px;background:var(--gold-pale);border-radius:6px;font-size:12px"><i class="fas fa-lightbulb" style="color:var(--gold)"></i> '+esc(q.explanation)+'</div>':'')+
         '</div>';
     }).join('');
+    Study.analysis(document.getElementById('analysis-items'),test,result);
     var slot=document.getElementById('ask-ai-slot');if(slot)slot.innerHTML=askAiBtn(testId,result);
     panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth'});
   }).catch(function(err){toast(err.message,'error');});
@@ -1686,6 +1714,7 @@ function loadMyResults(){
   api('/api/results/my-results').then(function(rs){
     if(!rs.length){c.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-muted)">No tests attempted yet.</div>';return;}
     var bMap={'11':'Class 11','12':'Class 12','dropper':'Dropper'};
+    rs.forEach(r => Study.sync(r.testId && r.testId._id,r.answers || []));
     c.innerHTML=rs.map(function(r){
       var testTitle=(r.testId&&r.testId.title)||'Test';
       var subject=(r.testId&&r.testId.subject)||'';
@@ -1793,10 +1822,12 @@ function showAnalysisModal(testId){
         '<div style="font-size:13px;flex:1"><strong>Q'+(i+1)+'.</strong> '+esc(qText.slice(0,140))+(qText.length>140?'...':'')+'</div>'+
         '<span style="font-size:11px;font-weight:700;color:'+color+';white-space:nowrap">'+status+' ('+((a.marksAwarded||0)>=0?'+':'')+(a.marksAwarded||0)+')</span>'+
         '</div>'+
+        '<span class="study-slot"></span>'+
         (q.explanation?'<div style="font-size:11px;color:var(--text-muted);margin-top:6px"><i class="fas fa-lightbulb"></i> '+esc(q.explanation)+'</div>':'')+
         '</div>';
     });
     c.innerHTML=html;
+    Study.analysis(c,test,result);
   }).catch(function(err){var c=document.getElementById('an-modal-content');if(c)c.innerHTML='<p style="color:var(--red);padding:12px">'+esc(err.message)+'</p>';});
 }
 

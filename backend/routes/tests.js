@@ -66,7 +66,11 @@ router.get('/:id', authenticateStudent, async (req, res) => {
     // built as {questionId: undefined, ...} and could never match a real
     // question when grading in routes/results.js.
     const questions = test.questions.map(q => ({
-      ...q,
+      questionId: q.questionId,
+      questionText: q.questionText,
+      questionImage: q.questionImage,
+      marks: q.marks,
+      negativeMarks: q.negativeMarks,
       _id: q.questionId,
       options: q.options.map(o => ({ optionId: o.optionId, text: o.text, imageData: o.imageData || '' })),
       isMultiChoice: q.isMultiChoice || false,

@@ -138,7 +138,7 @@
   }
   function mountGemini(root) {
     root.innerHTML = '<p class="tl-note" style="padding:12px">Loading chat&hellip;</p>';
-    loadChat().then(function () { window.AIITSChat.mount(root); })
+    loadChat().then(function () { if (root.isConnected) window.AIITSChat.mount(root); })
       .catch(function (e) { root.innerHTML = '<p style="color:var(--red);padding:12px;font-size:13px">' + esc(e.message) + '</p>'; });
   }
 
@@ -306,24 +306,51 @@
   // =====================================================================
   // Tools home
   // =====================================================================
-  var which = 'gemini';
-  function mount(root) {
+  var which = 'saved';
+  function mount(root, initial) {
     ensureStyle();
-    root.innerHTML = '<div class="tl-seg"><button id="tl-t-gemini" class="active"><i class="fas fa-robot"></i> Gemini AI</button><button id="tl-t-mol"><i class="fas fa-atom"></i> 3D Molecules</button><button id="tl-t-sim"><i class="fas fa-flask"></i> Simulations</button></div><div id="tl-pane"></div>';
+    const choices = [
+      ['saved', 'bookmark', 'Saved Questions'], ['ncert', 'book-open', 'NCERT'],
+      ['gemini', 'robot', 'Gemini AI'], ['mol', 'atom', '3D Molecules'], ['sim', 'flask', 'Simulations']
+    ];
+    const group = document.createElement('div');
+    group.className = 'tl-seg student-tools';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Study tools');
+    const content = document.createElement('div');
+    root.replaceChildren(group, content);
     function pick(w) {
       which = w;
-      $('tl-t-gemini').classList.toggle('active', w === 'gemini');
-      $('tl-t-mol').classList.toggle('active', w === 'mol');
-      $('tl-t-sim').classList.toggle('active', w === 'sim');
-      if (simCleanup) { simCleanup(); simCleanup = null; }
-      if (viewer) { try { viewer.spin(false); } catch (e) {} viewer = null; }
-      var p = $('tl-pane');
-      if (w === 'gemini') mountGemini(p); else if (w === 'mol') mountMol(p); else mountSim(p);
+      for (const button of group.children) {
+        const selected = button.id === 'tl-t-' + w;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',selected);
+      }
+      pause();
+      viewer = null;
+      // A pending chat or NCERT import must not overwrite a newly selected tab.
+      const pane = document.createElement('div');
+      pane.id = 'tl-pane';
+      content.replaceChildren(pane);
+      if (w === 'saved') Study.saved(pane);
+      else if (w === 'ncert') {
+        pane.textContent = 'Opening NCERT…';
+        import('/study/ncert.js?v=1').then(m => {
+          if (pane.isConnected) m.mount(pane);
+        }).catch(() => { pane.textContent = 'Could not load chapters. Select NCERT to retry.'; });
+      } else if (w === 'gemini') mountGemini(pane);
+      else if (w === 'mol') mountMol(pane);
+      else mountSim(pane);
     }
-    $('tl-t-gemini').onclick = function () { pick('gemini'); };
-    $('tl-t-mol').onclick = function () { pick('mol'); };
-    $('tl-t-sim').onclick = function () { pick('sim'); };
-    pick(which);
+    for (const [name, icon, label] of choices) {
+      const button = document.createElement('button');
+      button.id = 'tl-t-' + name;
+      button.type = 'button';
+      button.innerHTML = '<i aria-hidden="true" class="fas fa-' + icon + '"></i> ' + label;
+      button.onclick = () => pick(name);
+      group.append(button);
+    }
+    pick(initial || which);
   }
   function pause() { if (viewer) { try { viewer.spin(false); } catch (e) {} } if (simCleanup) { simCleanup(); simCleanup = null; } }
   window.addEventListener('resize', function () { if (viewer && $('tl-viewer')) { try { viewer.resize(); } catch (e) {} } });

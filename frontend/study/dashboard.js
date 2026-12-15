@@ -21,48 +21,111 @@ const Study = (() => {
       return false;
     }
   }
+  // Preserve old custom countdowns and remember each student's overrides
+  // independently, even when no countdown is shown on the dashboard.
+  function target() {
+    const t = read('target',{});
+    return {exam:t.exam || '', title:t.title, own:t.own || (t.exam === 'personal' && t.date ? {personal:t.date} : {})};
+  }
+  const displayDate = value => new Date(value + 'T00:00:00+05:30').toLocaleDateString('en-IN',{
+    timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric'
+  });
   function countdown() {
     clearTimeout(timer);
-    if (!S.user) return;
-    const target = read('target',{});
     const label = byId('exam-countdown');
-    label.textContent = 'Set exam countdown';
-    if (!target.exam) return;
-    const date = target.exam === 'personal' ? target.date : dates[target.exam];
-    label.textContent = exams[target.exam] + ' · ';
+    label.hidden = true;
+    label.textContent = '';
+    if (!S.user) return;
+    const t = target();
+    if (!t.exam) return;
+    const date = t.own[t.exam] || dates[t.exam];
+    label.hidden = false;
+    label.textContent = (exams[t.exam] || t.title || 'Test') + ' · ';
     if (!date) {
-      label.textContent += 'Date pending';
+      label.textContent += 'Set date';
       return;
     }
-    // The configured day starts at midnight IST, independent of device timezone.
-    const midnight = Date.parse(date + 'T00:00:00+05:30');
-    const delta = midnight - Date.now();
+    const delta = Date.parse(date + 'T00:00:00+05:30') - Date.now();
     const days = Math.ceil(delta / 86400000);
-    const display = new Date(midnight).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric'});
-    label.textContent += display + ' · ' + (days < 0 ? 'Passed' : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days + ' days left');
+    label.textContent += displayDate(date) + ' · ' + (days < 0 ? 'Passed' : days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days + ' days left');
     if (days >= 0) timer = setTimeout(countdown, delta - (days - 1) * 86400000 + 50);
+  }
+  function dateInfo() {
+    const exam = byId('study-exam').value;
+    const field = byId('study-date');
+    byId('study-date-field').hidden = !exam;
+    field.disabled = !exam;
+    field.required = !!exam && !dates[exam];
+    byId('study-date-info').textContent = !exam ? 'Off hides the countdown and keeps your saved dates.'
+      : dates[exam] ? 'Leave blank to use the default date of ' + displayDate(dates[exam]) + '.'
+      : 'Choose your date for this exam or test.';
+  }
+  function editDate(id) {
+    const t = target();
+    const select = byId('study-exam');
+    const exam = id ?? t.exam;
+    if (exam.startsWith('test:') && ![...select.options].some(o => o.value === exam)) {
+      select.add(new Option(t.title || 'Saved test',exam));
+    }
+    select.value = exam;
+    byId('study-date').value = t.own[exam] || '';
+    dateInfo();
+  }
+  function testOptions(tests) {
+    const select = byId('study-exam');
+    const previous = select.selectedOptions[0];
+    const id = select.value;
+    for (const opt of [...select.options]) if (opt.value.startsWith('test:')) opt.remove();
+    for (const test of tests) select.add(new Option(test.title,'test:' + test._id));
+    if (id.startsWith('test:') && ![...select.options].some(o => o.value === id)) select.add(previous);
+    select.value = id;
+  }
+  function refreshButtons() {
+    const {own} = target();
+    for (const b of byId('tests-list').querySelectorAll('.my-test-date')) {
+      const value = own[b.dataset.exam];
+      b.textContent = value ? 'My date · ' + displayDate(value) : 'Set my date';
+    }
+  }
+  function testButtons(list,tests) {
+    list.querySelectorAll('.test-card').forEach((card,i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.exam = 'test:' + tests[i]._id;
+      b.className = 'my-test-date';
+      b.setAttribute('aria-label','Set my date for ' + tests[i].title);
+      b.onclick = () => {
+        switchTab('settings');
+        editDate(b.dataset.exam);
+        byId('study-settings').scrollIntoView({block:'center'});
+        byId('study-date').focus({preventScroll:true});
+      };
+      card.querySelector('.tc-footer').before(b);
+    });
+    refreshButtons();
   }
   function init() {
     if (session !== userId()) {
       session = userId();
-      byId('dash-tab-study').replaceChildren();
-      if (byId('dash-tab-study').classList.contains('active')) open();
+      byId('tools-root').replaceChildren();
+      byId('study-exam').value = '';
+      testOptions([]);
+      if (byId('dash-tab-tools').classList.contains('active')) switchTab('tools');
     }
-    const target = read('target',{});
     const select = byId('study-exam');
     const date = byId('study-date');
-    select.value = target.exam || '';
-    date.value = target.date || '';
-    select.onchange = () => {
-      date.hidden = select.value !== 'personal';
-      date.required = !date.hidden;
-    };
-    select.onchange();
+    select.onchange = () => editDate(select.value);
+    editDate();
     byId('study-settings').onsubmit = e => {
       e.preventDefault();
-      if (write('target',{exam:select.value,date:date.value})) {
+      const exam = select.value;
+      const {own} = target();
+      if (exam && date.value) own[exam] = date.value;
+      else if (exam) delete own[exam];
+      if (write('target',{exam,title:select.selectedOptions[0].textContent,own})) {
         countdown();
-        toast('Countdown saved on this device','success');
+        refreshButtons();
+        toast(exam ? 'Countdown saved on this device' : 'Countdown hidden','success');
       }
     };
     countdown();
@@ -73,37 +136,16 @@ const Study = (() => {
       try { for (const name of ['target','saved']) localStorage.removeItem(key(name)); } catch {}
     }
     session = null;
-    byId('dash-tab-study').replaceChildren();
+    window.AIITSTools?.pause();
+    byId('tools-root').replaceChildren();
+    byId('tests-list').replaceChildren();
     byId('an-modal')?.remove();
     byId('analysis-items').replaceChildren();
     byId('study-settings').reset();
+    byId('study-exam').value = '';
+    testOptions([]);
+    byId('exam-countdown').hidden = true;
     byId('exam-countdown').textContent = '';
-  }
-  const header = () => document.querySelector('#page-dashboard .sticky-nav');
-  let observer;
-  function mountPoint() {
-    if (!observer && window.ResizeObserver) {
-      observer = new ResizeObserver(() => {
-        byId('dash-tab-study').style.setProperty('--study-offset', header().offsetHeight + 'px');
-      });
-      observer.observe(header());
-    }
-    const el = document.createElement('div');
-    el.className = 'hub';
-    byId('dash-tab-study').replaceChildren(el);
-    return el;
-  }
-  async function open() {
-    const el = mountPoint();
-    el.textContent = 'Opening Study Hub…';
-    try {
-      const reader = await import('/study/reader.js');
-      if (el.isConnected) await reader.mount(el,saved);
-    } catch {
-      el.innerHTML = '<p>Unable to open the reader.</p><button>Retry</button><button>Saved questions</button>';
-      el.firstElementChild.nextElementSibling.onclick = open;
-      el.lastElementChild.onclick = saved;
-    }
   }
   function resultLabel(a) {
     if (!a) return 'Pending';
@@ -167,12 +209,10 @@ const Study = (() => {
     else all.splice(index,1);
     return write('saved',all);
   }
-  function saved() {
-    const el = mountPoint();
-    el.innerHTML = `<div class="hub-top"><h2>Saved questions</h2><button>Study notes</button></div>
-      <p>Saved in this browser. Connect after submission to practise with the original questions.</p>
+  function saved(el) {
+    el.className = 'hub';
+    el.innerHTML = `<p class="tl-note">Questions and notes are saved in this browser. Practise online after submitting the test.</p>
       <div class="hub-filters"></div><div class="hub-list"></div>`;
-    el.querySelector('button').onclick = open;
     const filters = el.querySelector('.hub-filters');
     const list = el.querySelector('.hub-list');
     const fields = {subject:'Subjects',topic:'Chapters',testId:'Tests',status:'Results'};
@@ -233,7 +273,7 @@ const Study = (() => {
         };
         list.append(card);
       }
-      if (!list.children.length) list.textContent = initial.length ? 'No questions match these filters.' : 'Select ☆ Save question in a test or its analysis.';
+      if (!list.children.length) list.textContent = read('saved',[]).length ? 'No questions match these filters.' : 'Select ☆ Save question in a test or its analysis.';
     }
     render();
   }
@@ -275,5 +315,6 @@ const Study = (() => {
     };
     box.append(check,feedback);
   }
-  return {init,reset,open,exam,analysis,sync,configure(f){ dates = f.examDates || {}; countdown(); }};
+  return {init,reset,saved,exam,analysis,sync,testOptions,testButtons,editDate,
+    configure(f){ dates = f.examDates || {}; dateInfo(); countdown(); }};
 })();

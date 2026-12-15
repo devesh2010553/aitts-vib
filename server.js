@@ -97,7 +97,8 @@ app.use((req,res,next) => {
 });
 // -----------------------------------------------------------------------
 app.use(cors({ origin:process.env.CLIENT_URL||true, credentials:true }));
-require('./backend/routes/study')(app, path.join(__dirname, 'frontend'));
+// Old reader bookmarks now open the NCERT tab after sign-in.
+app.get(['/aittsstudyhub', '/study/index.html'], (_,res) => res.redirect(302, '/#ncert'));
 app.use(compression()); // gzip/br for JSON+HTML responses; images/already-compressed types are excluded by its default filter
 // Admin test create/edit payloads legitimately carry base64 question/option
 // images and can run several MB — give ONLY that router the larger limit.

@@ -203,6 +203,21 @@ app.use('/api/chat',        require('./backend/routes/chat'));
 app.use('/api/push',     require('./backend/routes/push'));
 app.use('/api/ai-analytics', require('./backend/routes/aiAnalytics')); // student "Ask AI" result analysis — see backend/utils/aiAnalytics.js
 
+// Only public Cloudinary delivery links belong in the student response.
+function revisionPdf(value) {
+  if (!value) return;
+  try {
+    const u = new URL(value.trim());
+    if (u.origin === 'https://res.cloudinary.com' && !u.username && !u.password &&
+        /^\/[^/]+\/(?:image|raw)\/upload\/.+\.pdf$/i.test(u.pathname)) return u.href;
+  } catch { /* An invalid setting should not stop the dashboard loading. */ }
+}
+const revisionPdfs = {
+  physics: revisionPdf(process.env.CBSE_PHYSICS_PDF),
+  chemistry: revisionPdf(process.env.CBSE_CHEMISTRY_PDF),
+  maths: revisionPdf(process.env.CBSE_MATHS_PDF)
+};
+
 // Tiny public read of the admin's student-feature switches (Tools tab / Ask AI).
 // 60s browser+CDN cache on top of the 30s in-memory cache in featureFlags.js,
 // and the student app additionally keeps the answer in localStorage for 10 min —
@@ -210,7 +225,8 @@ app.use('/api/ai-analytics', require('./backend/routes/aiAnalytics')); // studen
 app.get('/api/public/features', async (req,res) => {
   try {
     res.set('Cache-Control','public, max-age=60');
-    res.json(await require('./backend/utils/featureFlags').getFlags());
+    const flags = await require('./backend/utils/featureFlags').getFlags();
+    res.json({ ...flags, revisionPdfs });
   } catch(err) { res.status(500).json({ error:err.message }); }
 });
 

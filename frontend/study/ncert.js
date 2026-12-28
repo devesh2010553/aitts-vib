@@ -157,9 +157,44 @@ const chapters = books.flatMap(([subject, grade, prefix, first, titles]) =>
   })
 );
 
-export function mount(root) {
+// Links only. Opening the tab never preloads a PDF.
+const revision = [
+  {subject:'Physics', pages:4, key:'physics'},
+  {subject:'Chemistry', pages:3, key:'chemistry'},
+  {subject:'Mathematics', pages:3, key:'maths'}
+];
+
+function revisionCard({subject, pages, url}) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label','View Class 12 ' + subject + ' quick revision PDF, ' + pages + ' pages (new tab)');
+  link.innerHTML = `
+    <svg class="cbse-file" width="28" height="34" viewBox="0 0 28 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 2h12l8 8v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M17 2v8h8M8 16h12M8 21h12M8 26h8"/>
+    </svg>
+    <span><strong></strong><small></small></span>
+    <span class="cbse-view">View <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 3h7v7M21 3l-11 11M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/>
+    </svg></span>`;
+  link.querySelector('strong').textContent = subject;
+  link.querySelector('small').textContent = 'PDF · ' + pages + ' pages';
+  return link;
+}
+
+export function mount(root, urls = {}) {
   root.className = 'ncert';
   root.innerHTML = `
+    <section class="cbse-pinned" aria-labelledby="cbse-revision-title">
+      <div class="cbse-kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 7 7-2 1-2 1-4 5-1 4-9-9 4-1 5-4 1-2ZM7 17l-5 5"/></svg>
+        Pinned · Class 12
+      </div>
+      <h4 id="cbse-revision-title">Quick Formula &amp; Concept Revision</h4>
+      <div class="cbse-papers"></div>
+    </section>
+    <h4>NCERT Chapters</h4>
     <div class="nc-filters">
       <label class="nc-search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -172,6 +207,11 @@ export function mount(root) {
     </div>
     <div class="nc-info"><span role="status"></span><button type="button" hidden>Clear filters</button></div>
     <ul class="nc-list"></ul>`;
+  const available = revision.filter(r => typeof urls[r.key] === 'string' &&
+    urls[r.key].startsWith('https://res.cloudinary.com/'));
+  root.querySelector('.cbse-pinned').hidden = !available.length;
+  root.querySelector('.cbse-papers').replaceChildren(...available.map(r =>
+    revisionCard({...r, url:urls[r.key]})));
   const search = root.querySelector('input');
   const [grade, subject] = root.querySelectorAll('select');
   const clear = root.querySelector('button');

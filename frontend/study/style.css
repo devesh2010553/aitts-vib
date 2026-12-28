@@ -61,6 +61,25 @@
 #tools-root .student-tools .active { color:var(--text); box-shadow:inset 0 -2px var(--gold); }
 #tools-root .tl-note { color:var(--text-sec); font-size:14px; }
 #tools-root :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.ncert h4 { margin:0 0 12px; font-size:17px; line-height:1.35; }
+.cbse-pinned { padding:16px; border:1px solid var(--gold-border); background:var(--gold-pale); border-radius:var(--radius); margin:18px 0 22px; }
+.cbse-kicker { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:1px; color:var(--text-sec); text-transform:uppercase; margin-bottom:6px; }
+.cbse-papers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.cbse-papers a { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 12px; color:var(--text); display:flex; align-items:center; gap:10px; }
+.cbse-papers a:hover, .cbse-papers a:focus-visible { border-color:var(--gold); }
+.cbse-file { color:var(--gold); flex:none; }
+.cbse-papers strong { font-size:15px; }
+.cbse-papers small { display:block; color:var(--text-sec); font-size:12px; margin-top:3px; }
+.cbse-view { margin-left:auto; font-size:13px; font-weight:700; display:flex; align-items:center; gap:5px; padding:9px 11px; border-radius:var(--radius-sm); background:var(--gold-pale); border:1px solid var(--gold-border); }
+.cbse-papers a:hover .cbse-view { border-color:var(--gold); }
+@media (max-width:870px) {
+  .cbse-pinned { padding:12px; margin:14px 0 18px; }
+  .cbse-papers { grid-template-columns:1fr; gap:6px; }
+  .cbse-papers a { padding:9px 10px; gap:8px; }
+  .cbse-file { width:22px; height:27px; }
+  .cbse-papers strong { font-size:14px; }
+  .cbse-view { padding:9px; }
+}
 .nc-filters { display:grid; grid-template-columns:minmax(0,1fr) 148px 178px; gap:10px; }
 .nc-filters :is(select,input) { min-width:0; height:46px; font-size:15px; }
 .nc-search { position:relative; display:flex; align-items:center; }

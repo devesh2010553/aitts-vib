@@ -386,7 +386,7 @@ textarea{resize:vertical}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
 </style>
-<link rel="stylesheet" href="/study/style.css?v=14">
+<link rel="stylesheet" href="/study/style.css?v=15">
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
@@ -1311,6 +1311,7 @@ function loadDashboard(){Study.init();updateNavUser();loadTests();loadFeatures()
 var FEAT={tools:false,aiAnalytics:false};
 function applyFeatures(f){
   Study.configure(f);
+  FEAT.revisionPdfs=f.revisionPdfs||{};
   FEAT.tools=!!f.tools;FEAT.aiAnalytics=!!f.aiAnalytics;
   document.querySelectorAll('#page-dashboard .tools-nav').forEach(function(b){b.classList.toggle('hidden',!FEAT.tools);});
   var mn=document.querySelector('#page-dashboard .mob-nav');if(mn)mn.classList.toggle('has-tools',FEAT.tools);
@@ -1334,7 +1335,7 @@ function loadAiTools(){
   if(window.AIITSTools)return Promise.resolve(window.AIITSTools);
   if(_aiToolsP)return _aiToolsP;
   _aiToolsP=new Promise(function(ok,bad){
-    var s=document.createElement('script');s.src='/ai-tools.js?v=5';
+    var s=document.createElement('script');s.src='/ai-tools.js?v=6';
     s.onload=function(){ok(window.AIITSTools);};
     s.onerror=function(){_aiToolsP=null;bad(new Error('Could not load tools. Check your connection.'));};
     document.head.appendChild(s);

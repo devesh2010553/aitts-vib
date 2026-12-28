@@ -157,13 +157,33 @@ textarea{resize:vertical}
 .sec-container{max-width:1100px;margin:0 auto}
 .sec-label{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
 .sec-title{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);font-weight:700;margin-bottom:36px}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.feat-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.feat-grid>.feat-card{grid-column:span 3}
+.feat-grid>.feat-card:nth-child(n+5){grid-column:span 4}
+@media(max-width:999px){
+  .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat-grid>.feat-card,.feat-grid>.feat-card:nth-child(n+5){grid-column:span 1}
+  .feat-grid>.feat-card:nth-child(5){grid-column:1/-1}
+}
+@media(max-width:619px){
+  .feat-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .features-sec,.about-sec{padding:40px 18px}
+}
 .feat-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;transition:var(--transition)}
 .feat-card:hover{border-color:var(--gold-border);box-shadow:var(--shadow-gold);transform:translateY(-3px)}
 .feat-icon{width:44px;height:44px;background:var(--gold-glow);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gold);margin-bottom:12px}
-.feat-banner{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,var(--gold-glow),var(--bg-card));grid-column:1/-1}
-.feat-banner .feat-icon{margin-bottom:0;flex:none;width:52px;height:52px;font-size:22px}
-@media(min-width:1180px){.feat-banner{grid-column:span 3}}
+.feat-banner{position:relative;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(135deg,var(--gold-glow),var(--bg-card))}
+.feat-banner p{padding-bottom:16px}
+.feat-launch{margin-top:auto;padding:0;border:0;background:none;color:var(--text);font:700 13px var(--font);cursor:pointer}
+.feat-launch::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.feat-launch span{color:var(--gold);margin-left:4px}
+.feat-banner:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.contact-links a{display:flex;flex-direction:column;gap:4px;color:var(--text);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold);padding-block:4px}
+.contact-links a:hover{background:var(--gold-glow)}
+.contact-links small{color:var(--text-sec);font-size:12px;font-weight:500}
+.contact-links>div{min-width:0}
+.about-text h3{margin:20px 0 10px;font-size:16px}
 .feat-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
 .feat-card p{font-size:13px;color:var(--text-sec);line-height:1.6}
 .about-inner{display:flex;align-items:center;gap:64px;flex-wrap:wrap}
@@ -464,7 +484,18 @@ textarea{resize:vertical}
         <div class="feat-card"><div class="feat-icon"><i class="fas fa-chart-bar"></i></div><h3>Detailed Analytics</h3><p>Full question-by-question analysis after every test.</p></div>
         <div class="feat-card"><div class="feat-icon"><i class="fas fa-shield-alt"></i></div><h3>Anti-Cheat System</h3><p>Fullscreen enforcement with auto-submit on 3 violations.</p></div>
         <div class="feat-card"><div class="feat-icon"><i class="fas fa-redo"></i></div><h3>Auto-Resume</h3><p>Accidentally closed? Answers are saved. Resume from where you left.</p></div>
-        <div class="feat-card feat-banner"><div class="feat-icon"><i class="fas fa-atom"></i></div><div><h3>Visualize organic molecules in 3D</h3><p>Rotate and zoom benzene, ethanol, aspirin, caffeine or even proteins right in your browser &mdash; a built-in 3D molecule viewer waits in Tools after you log in.</p></div></div>
+        <div class="feat-card feat-banner">
+          <div class="feat-icon"><i class="fas fa-atom" aria-hidden="true"></i></div>
+          <h3>Visualize organic molecules in 3D</h3>
+          <p>Rotate and zoom in on benzene, aspirin and other molecules to see how their atoms fit together.</p>
+          <button class="feat-launch" type="button" onclick="openHomeTool('mol')">Sign in to explore molecules <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="feat-card feat-banner">
+          <div class="feat-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></div>
+          <h3>Physics Simulation</h3>
+          <p>Change a launch angle, build a circuit or bend a beam of light in interactive PhET simulations.</p>
+          <button class="feat-launch" type="button" onclick="openHomeTool('sim')">Sign in to try simulations <span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </div>
   </section>
@@ -475,7 +506,11 @@ textarea{resize:vertical}
         <h2 class="sec-title">MS Chauhan <span style="color:var(--gold)">Vibrant Academy</span></h2>
         <p>AITTS is designed by MS Chauhan, Head of Department at Vibrant Academy. Every test builds deep conceptual understanding and exam-readiness.</p>
         <p style="margin-top:10px">Separate leaderboards for Class 11, Class 12, and Dropper batches ensure fair comparison.</p>
-        <p style="margin-top:10px">Email us on <a href="mailto:msc@aitts.in" style="color:var(--gold);text-decoration:none">msc@aitts.in</a></p>
+        <h3>Contact Us</h3>
+        <div class="contact-links">
+          <div><small>General enquiries</small><a href="mailto:info@aitts.in">info@aitts.in</a></div>
+          <div><small>MS Chauhan</small><a href="mailto:msc@aitts.in">msc@aitts.in</a></div>
+        </div>
       </div>
       <div class="about-card">
         <div class="about-card-logo">AITTS</div>
@@ -783,6 +818,14 @@ textarea{resize:vertical}
           </div>
         </div>
 
+        <section class="settings-card">
+          <div class="settings-card-hdr"><h4><i class="fas fa-envelope" style="color:var(--gold)" aria-hidden="true"></i> Contact Us</h4></div>
+          <div class="contact-links">
+            <div><small>General enquiries</small><a href="mailto:info@aitts.in">info@aitts.in</a></div>
+            <div><small>MS Chauhan</small><a href="mailto:msc@aitts.in">msc@aitts.in</a></div>
+          </div>
+        </section>
+
         <!-- Push Notifications -->
         <div class="settings-card">
           <div class="settings-card-hdr">
@@ -978,7 +1021,7 @@ function updateNotifButton(){
 }
 
 function hideFeedbackDuringTest(isTest){var fab=document.getElementById('feedback-fab-btn');if(fab){if(isTest)fab.classList.add('hidden-fab');else fab.classList.remove('hidden-fab');}}
-function showPage(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});var el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}hideFeedbackDuringTest(id==='page-test');}
+function showPage(id){if(id==='page-home')pendingHomeTool=null;document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});var el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}hideFeedbackDuringTest(id==='page-test');}
 function scrollToSection(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 function esc(s){if(s==null)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gv(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';}
@@ -1307,6 +1350,7 @@ function updateNavUser(){
 }
 
 function logout(){
+  if(document.querySelector('#dash-tab-tools.active'))selectDashboardTab('tests');
   Study.reset(false);
   var fbAuth=window._firebaseAuth;
   if(fbAuth){fbAuth.signOut().catch(function(){});}
@@ -1325,6 +1369,7 @@ function deleteAccount(){
   api('/api/auth/account',{method:'DELETE'}).then(function(){
     var fbAuth=window._firebaseAuth;
     if(fbAuth){fbAuth.signOut().catch(function(){});}
+    if(document.querySelector('#dash-tab-tools.active'))selectDashboardTab('tests');
     Study.reset(true);
     toast('Account deleted permanently.','info',5000);
     document.getElementById('cbse-documents').replaceChildren();
@@ -1335,8 +1380,25 @@ function deleteAccount(){
   }).catch(function(err){toast(err.message||'Failed to delete account','error');});
 }
 
+// Carry the selected feature through login or registration on this page only.
+var pendingHomeTool=null;
+function openHomeTool(tool){
+  pendingHomeTool=tool;
+  showPage('page-login');
+}
 function loadDashboard(){
-  Study.init();updateNavUser();loadTests();loadFeatures();
+  Study.init();updateNavUser();loadTests();
+  var featuresReady=loadFeatures();
+  if(pendingHomeTool){
+    featuresReady.then(function(){
+      var tool=pendingHomeTool;
+      pendingHomeTool=null;
+      if(!tool||!S.user||!document.getElementById('page-dashboard').classList.contains('active'))return;
+      if(FEAT.tools)switchTab('tools',tool);
+      else toast('Study tools are currently unavailable.','info');
+    });
+    return;
+  }
   if(['#ncert','#cbse','#resources','#announcement'].includes(location.hash)){
     var requested=location.hash==='#ncert'?'cbse':location.hash.slice(1);
     history.replaceState({},'',location.pathname+location.search);
@@ -1364,8 +1426,8 @@ function applyFeatures(f){
 function loadFeatures(){
   var c=null;try{c=JSON.parse(localStorage.getItem('aiits_feat')||'null');}catch(e){}
   if(c&&c.f)applyFeatures(c.f);
-  if(c&&c.t&&Date.now()-c.t<600000)return;
-  fetch('/api/public/features').then(function(r){return r.ok?r.json():null;}).then(function(f){
+  if(c&&c.t&&Date.now()-c.t<600000)return Promise.resolve();
+  return fetch('/api/public/features').then(function(r){return r.ok?r.json():null;}).then(function(f){
     if(!f)return;
     try{localStorage.setItem('aiits_feat',JSON.stringify({t:Date.now(),f:f}));}catch(e){}
     applyFeatures(f);
@@ -1377,7 +1439,7 @@ function loadAiTools(){
   if(window.AIITSTools)return Promise.resolve(window.AIITSTools);
   if(_aiToolsP)return _aiToolsP;
   _aiToolsP=new Promise(function(ok,bad){
-    var s=document.createElement('script');s.src='/ai-tools.js?v=7';
+    var s=document.createElement('script');s.src='/ai-tools.js?v=8';
     s.onload=function(){ok(window.AIITSTools);};
     s.onerror=function(){_aiToolsP=null;bad(new Error('Could not load tools. Check your connection.'));};
     document.head.appendChild(s);
@@ -1431,11 +1493,15 @@ window.addEventListener('hashchange',function(){
     switchTab('announcement');
   }
 });
-function switchTab(tab){
+function selectDashboardTab(tab){
   document.querySelectorAll('#page-dashboard .dtab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('dash-tab-'+tab);if(el)el.classList.add('active');
   document.querySelectorAll('#page-dashboard .nav-link').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
   document.querySelectorAll('#page-dashboard .mob-btn, #page-dashboard .drawer-item:not(.logout)').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
+}
+function switchTab(tab,initialTool){
+  pendingHomeTool=null;
+  selectDashboardTab(tab);
   if(tab==='announcement')openAnnouncements();
   else if(tab==='cbse'||tab==='resources')openMaterials(tab);
   else if(tab==='tests')loadTests();
@@ -1448,7 +1514,7 @@ function switchTab(tab){
     var tr=document.getElementById('tools-root');
     if(FEAT.tools&&tr)loadAiTools().then(function(T){
       if(!S.user||!FEAT.tools||!tr.closest('.dtab.active'))return;
-      T.mount(tr);
+      T.mount(tr,initialTool);
     }).catch(function(e){tr.innerHTML='<p style="color:var(--red);padding:16px">'+esc(e.message)+'</p>';});
   } else if(window.AIITSTools){window.AIITSTools.pause();}
 }

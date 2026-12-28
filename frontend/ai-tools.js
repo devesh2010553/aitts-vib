@@ -311,7 +311,7 @@
     ensureStyle();
     const choices = [
       ['saved', 'bookmark', 'Saved Questions'],
-      ['gemini', 'robot', 'Gemini AI'], ['mol', 'atom', '3D Molecules'], ['sim', 'flask', 'Simulations']
+      ['gemini', 'robot', 'Gemini AI'], ['mol', 'atom', '3D Molecules'], ['sim', 'wave-square', 'Physics Simulation']
     ];
     const group = document.createElement('div');
     group.className = 'tl-seg student-tools';

@@ -638,7 +638,7 @@ function adminTab(tab){
   }
   else if(tab==='ai-import')loadAiImportTab();
   else if(tab==='documents'){
-    import('/document-admin.js?v=1').then(function(m){
+    import('/document-admin.js?v=2').then(function(m){
       if(el.classList.contains('active'))m.mount(el);
     }).catch(function(){el.textContent='Could not open Add Document. Select the tab to retry.';});
   }

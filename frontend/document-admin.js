@@ -2,6 +2,30 @@ const destinations = { cbse:'CBSE Prep', resources:'Resources', both:'CBSE Prep 
 const endpoint = '/api/documents/admin';
 const states = new WeakMap();
 
+// Check the same public URL as the student View link. Never send the PDF
+// through the app server or use privileged Cloudinary credentials here.
+async function checkDelivery(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),8000);
+  try {
+    const result = await fetch(url, {
+      method:'HEAD', credentials:'omit', cache:'no-store', redirect:'error',
+      referrerPolicy:'no-referrer', signal:controller.signal
+    });
+    if (result.status === 401 || result.status === 403) {
+      return 'Cloudinary blocked access (' + result.status + '). In the PDF’s Cloudinary environment, check Settings → Security → Allow delivery of PDF and ZIP files. This setting applies to the whole environment. If already enabled, check the asset’s access controls and retry after cached errors expire.';
+    }
+    if (result.status === 404) return 'PDF not found (404). Check the original URL in Cloudinary.';
+    if (!result.ok) return 'Could not verify the link (HTTP ' + result.status + '). Open the title to check it.';
+    if (!/^application\/pdf(?:;|$)/i.test(result.headers.get('content-type') || '')) {
+      return 'Link responded, but the PDF type could not be confirmed. Open the title to check it.';
+    }
+    return 'Cloudinary reports that the PDF is accessible.';
+  } catch {
+    return 'Could not verify the link. Open the title to test it directly.';
+  } finally { clearTimeout(timer); }
+}
+
 export function mount(root) {
   if (states.has(root) && root.querySelector('form')) return states.get(root)();
   root.innerHTML = `
@@ -21,6 +45,8 @@ export function mount(root) {
       .doc-item div { flex:1 1 165px; min-width:0; overflow-wrap:anywhere; }
       .doc-item a { font-size:15px; font-weight:600; color:var(--text); }
       .doc-item small { display:block; margin-top:5px; }
+      .doc-item .doc-result { flex:1 0 100%; margin:0; }
+      .doc-item .doc-result:empty { display:none; }
       .doc-item:last-child { border:0; }
       .doc-list>p { margin-top:16px; }
       @media(max-width:850px) {
@@ -83,6 +109,7 @@ export function mount(root) {
   let editing = null;
   let docs = [];
   let sequence = 0;
+  let saveVersion = 0;
 
   function source() {
     form.querySelector('.doc-source').hidden = !!editing;
@@ -94,6 +121,7 @@ export function mount(root) {
     }
   }
   function change(doc) {
+    ++saveVersion;
     editing = doc;
     form.reset();
     status.textContent = '';
@@ -115,7 +143,7 @@ export function mount(root) {
       if (!doc.title.toLowerCase().includes(term)) continue;
       const row = document.createElement('div');
       row.className = 'doc-item';
-      row.innerHTML = '<div><a target="_blank" rel="noopener noreferrer"></a><small></small></div><button class="btn btn-ghost btn-sm">Edit</button>';
+      row.innerHTML = '<div><a target="_blank" rel="noopener noreferrer"></a><small></small></div><button class="btn btn-ghost btn-sm">Edit</button><button class="btn btn-outline btn-sm">Check link</button><small class="doc-result" role="status"></small>';
       const link = row.querySelector('a');
       link.textContent = doc.title;
       link.href = doc.url;
@@ -126,6 +154,15 @@ export function mount(root) {
         change(doc);
         form.scrollIntoView({block:'start'});
         f.title.focus({preventScroll:true});
+      };
+      const check = row.querySelector('.btn-outline');
+      check.setAttribute('aria-label','Check link for ' + doc.title);
+      check.onclick = async () => {
+        const result = row.querySelector('.doc-result');
+        check.disabled = true;
+        result.textContent = 'Checking public access…';
+        result.textContent = await checkDelivery(doc.url);
+        check.disabled = false;
       };
       list.append(row);
     }
@@ -168,11 +205,13 @@ export function mount(root) {
       if (upload) body.set('pdf',file);
       else body.set('url',f.url.value.trim());
     }
+    ++saveVersion;
     status.textContent = upload ? 'Uploading PDF to Cloudinary…' : 'Saving…';
     for (const field of f) field.disabled = true;
     try {
+      let saved;
       if (editing) {
-        await api(endpoint + '/' + editing._id,{method:'PATCH',body:JSON.stringify(values)});
+        saved = await api(endpoint + '/' + editing._id,{method:'PATCH',body:JSON.stringify(values)});
       } else {
         const response = await fetch(endpoint,{method:'POST', credentials:'same-origin', body});
         const data = await response.json().catch(() => ({}));
@@ -180,10 +219,19 @@ export function mount(root) {
           if (data.url) { f.source.value = 'link'; f.url.value = data.url; refresh(); }
           throw new Error(data.error || 'Upload failed. Check the file size and connection.');
         }
+        saved = data;
       }
       change(null);
       search.value = '';
-      status.textContent = values.published ? 'Saved to ' + destinations[values.placement] + '.' : 'Saved. Hidden from students.';
+      const message = values.published ? 'Saved to ' + destinations[values.placement] + '.' : 'Saved. Hidden from students.';
+      status.textContent = message;
+      if (values.published && saved?.url) {
+        const version = saveVersion;
+        status.textContent += ' Checking public access…';
+        checkDelivery(saved.url).then(result => {
+          if (saveVersion === version) status.textContent = message + ' ' + result;
+        });
+      }
       await refresh();
     } catch (e) { status.textContent = e.message || 'Could not save the document.'; }
     finally {

@@ -45,8 +45,6 @@ export function mount(root) {
       .doc-item div { flex:1 1 165px; min-width:0; overflow-wrap:anywhere; }
       .doc-item a { font-size:15px; font-weight:600; color:var(--text); }
       .doc-item small { display:block; margin-top:5px; }
-      .doc-item .doc-result { flex:1 0 100%; margin:0; }
-      .doc-item .doc-result:empty { display:none; }
       .doc-item:last-child { border:0; }
       .doc-list>p { margin-top:16px; }
       @media(max-width:850px) {
@@ -143,7 +141,7 @@ export function mount(root) {
       if (!doc.title.toLowerCase().includes(term)) continue;
       const row = document.createElement('div');
       row.className = 'doc-item';
-      row.innerHTML = '<div><a target="_blank" rel="noopener noreferrer"></a><small></small></div><button class="btn btn-ghost btn-sm">Edit</button><button class="btn btn-outline btn-sm">Check link</button><small class="doc-result" role="status"></small>';
+      row.innerHTML = '<div><a target="_blank" rel="noopener noreferrer"></a><small></small></div><button class="btn btn-ghost btn-sm">Edit</button>';
       const link = row.querySelector('a');
       link.textContent = doc.title;
       link.href = doc.url;
@@ -154,15 +152,6 @@ export function mount(root) {
         change(doc);
         form.scrollIntoView({block:'start'});
         f.title.focus({preventScroll:true});
-      };
-      const check = row.querySelector('.btn-outline');
-      check.setAttribute('aria-label','Check link for ' + doc.title);
-      check.onclick = async () => {
-        const result = row.querySelector('.doc-result');
-        check.disabled = true;
-        result.textContent = 'Checking public access…';
-        result.textContent = await checkDelivery(doc.url);
-        check.disabled = false;
       };
       list.append(row);
     }

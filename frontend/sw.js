@@ -7,7 +7,7 @@
 // token '<'" JSON-parse error client-side (Express's default HTML error
 // page being fed to res.json()). Bump this on every deploy touching
 // frontend/*.js or *.html, not just when something "feels" cache-related.
-var CACHE = 'aiits-v20';
+var CACHE = 'aiits-v21';
 var STATIC = ['/', '/manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

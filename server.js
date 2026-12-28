@@ -193,6 +193,7 @@ app.get(ABOUT_PAGE_PATH, (_,res) => {
 app.get('/reset-password', (req,res) => renderWithFirebaseConfig(req,res,'reset-password.html'));
 
 app.use('/api/auth',     require('./backend/routes/auth'));
+app.use('/api/documents', require('./backend/routes/documents'));
 app.use('/api/admin',    require('./backend/routes/admin'));
 app.use('/api/admin/ai', require('./backend/routes/aiImport')); // AI PDF-to-Test import — admin-only, see backend/routes/aiImport.js
 app.use('/api/tests',    require('./backend/routes/tests'));

@@ -183,6 +183,14 @@ function revisionCard({subject, pages, url}) {
   return link;
 }
 
+export function showRevision(root, urls = {}) {
+  const available = revision.filter(r => typeof urls[r.key] === 'string' &&
+    urls[r.key].startsWith('https://res.cloudinary.com/'));
+  root.querySelector('.cbse-pinned').hidden = !available.length;
+  root.querySelector('.cbse-papers').replaceChildren(...available.map(r =>
+    revisionCard({...r, url:urls[r.key]})));
+}
+
 export function mount(root, urls = {}) {
   root.className = 'ncert';
   root.innerHTML = `
@@ -207,11 +215,7 @@ export function mount(root, urls = {}) {
     </div>
     <div class="nc-info"><span role="status"></span><button type="button" hidden>Clear filters</button></div>
     <ul class="nc-list"></ul>`;
-  const available = revision.filter(r => typeof urls[r.key] === 'string' &&
-    urls[r.key].startsWith('https://res.cloudinary.com/'));
-  root.querySelector('.cbse-pinned').hidden = !available.length;
-  root.querySelector('.cbse-papers').replaceChildren(...available.map(r =>
-    revisionCard({...r, url:urls[r.key]})));
+  showRevision(root, urls);
   const search = root.querySelector('input');
   const [grade, subject] = root.querySelectorAll('select');
   const clear = root.querySelector('button');

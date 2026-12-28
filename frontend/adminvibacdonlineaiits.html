@@ -181,7 +181,14 @@ textarea{resize:vertical}
   .navbar{padding:10px 14px}
   .login-card{padding:28px 20px}
 }
+.nav-links{flex-wrap:wrap;justify-content:center}
+.nav-link{white-space:nowrap}
 @media(min-width:769px){.mob-nav{display:none!important}}
+@media(max-width:768px){
+  .mob-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px 2px}
+  .mob-btn{padding-inline:1px;min-height:40px;justify-content:center}
+  .admin-container{padding-bottom:118px}
+}
 </style>
 </head>
 <body>
@@ -215,6 +222,7 @@ textarea{resize:vertical}
       <button class="nav-link active" onclick="adminTab('tests')"><i class="fas fa-list-alt"></i> Tests</button>
       <button class="nav-link" onclick="adminTab('create-test')"><i class="fas fa-plus-circle"></i> Create</button>
       <button class="nav-link" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i> AI Import</button>
+      <button class="nav-link" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i> Add Document</button>
       <button class="nav-link" onclick="adminTab('images')"><i class="fas fa-images"></i> Images</button>
       <button class="nav-link" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i> Push</button>
       <button class="nav-link" onclick="adminTab('students')"><i class="fas fa-users"></i> Students</button>
@@ -227,6 +235,7 @@ textarea{resize:vertical}
     <button class="mob-btn active" onclick="adminTab('tests')"><i class="fas fa-list-alt"></i><span>Tests</span></button>
     <button class="mob-btn" onclick="adminTab('create-test')"><i class="fas fa-plus"></i><span>Create</span></button>
     <button class="mob-btn" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i><span>AI Import</span></button>
+    <button class="mob-btn" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i><span>Add Document</span></button>
     <button class="mob-btn" onclick="adminTab('images')"><i class="fas fa-images"></i><span>Images</span></button>
     <button class="mob-btn" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i><span>Push</span></button>
     <button class="mob-btn" onclick="adminTab('students')"><i class="fas fa-users"></i><span>Students</span></button>
@@ -385,6 +394,7 @@ textarea{resize:vertical}
       </div>
     </div>
 
+    <div id="atab-documents" class="atab"></div>
     <!-- AI IMPORT TAB — content lazy-loaded by ai-import.js, never fetched on normal page load -->
     <div id="atab-ai-import" class="atab">
       <p style="color:var(--text-muted);padding:20px;text-align:center"><i class="fas fa-spinner fa-spin"></i> Loading...</p>
@@ -597,6 +607,10 @@ function adminLogin(){
   });
 }
 function adminLogout(){
+  document.getElementById('atab-documents').replaceChildren();
+  if(document.getElementById('atab-documents').classList.contains('active')){
+    selectAdminTab('tests');
+  }
   api('/api/auth/logout',{method:'POST'}).catch(function(){});
   showPage('page-login');toast('Logged out','info');
 }
@@ -604,10 +618,14 @@ function initAdmin(){
   loadAdminTests();loadAdminStats();loadAdminImages();loadDelTestSelect();loadFeatureFlags();
   if(socket){try{socket.emit('join-admin');socket.on('cheat-alert',function(d){toast('Cheat: '+d.name+' ('+d.violations+' violations'+(d.autoSubmitted?' AUTO SUBMITTED':'')+')','error',7000);});}catch(e){}}
 }
-function adminTab(tab){
+function selectAdminTab(tab){
   document.querySelectorAll('.atab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('atab-'+tab);if(el)el.classList.add('active');
   document.querySelectorAll('.nav-link,.mob-btn').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
+  return el;
+}
+function adminTab(tab){
+  var el=selectAdminTab(tab);
   if(tab==='tests')loadAdminTests();
   else if(tab==='students')loadAdminStudents();
   else if(tab==='analytics'){loadAdminStats();loadAdminLeaderboard('');}
@@ -616,6 +634,11 @@ function adminTab(tab){
   else if(tab==='create-test')loadImagePicker();
   else if(tab==='announce')initAdminChat();
   else if(tab==='ai-import')loadAiImportTab();
+  else if(tab==='documents'){
+    import('/document-admin.js?v=1').then(function(m){
+      if(el.classList.contains('active'))m.mount(el);
+    }).catch(function(){el.textContent='Could not open Add Document. Select the tab to retry.';});
+  }
 }
 var _aiImportLoaded=false;
 function loadAiImportTab(){

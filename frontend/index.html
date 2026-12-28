@@ -386,7 +386,7 @@ textarea{resize:vertical}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
 </style>
-<link rel="stylesheet" href="/study/style.css?v=15">
+<link rel="stylesheet" href="/study/style.css?v=16">
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
@@ -589,6 +589,8 @@ textarea{resize:vertical}
       <button class="nav-link active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i> Tests</button>
       <button class="nav-link" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i> My Results</button>
       <button class="nav-link" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i> Leaderboard</button>
+      <button class="nav-link" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
+      <button class="nav-link" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
       <button class="nav-link" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Gallery</button>
       <button class="nav-link" style="position:relative" onclick="switchTab('chat')"><i class="fas fa-comments"></i> Chat<span class="chat-unread-dot" style="display:none"></span></button>
       <button class="nav-link tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i> Tools</button>
@@ -604,6 +606,8 @@ textarea{resize:vertical}
   <div id="mob-drawer-bg" class="drawer-bg" onclick="closeDrawer()"></div>
   <aside id="mob-drawer" class="drawer" aria-hidden="true">
     <div class="drawer-head"><span>Menu</span><button onclick="closeDrawer()" aria-label="Close menu">&times;</button></div>
+      <button class="drawer-item" onclick="switchTab('cbse');closeDrawer()"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
+      <button class="drawer-item" onclick="switchTab('resources');closeDrawer()"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
     <button class="drawer-item" onclick="switchTab('chat');closeDrawer()"><i class="fas fa-comments"></i> Chat<span class="chat-unread-dot" style="display:none"></span></button>
     <button class="drawer-item" onclick="switchTab('gallery');closeDrawer()"><i class="fas fa-images"></i> Gallery</button>
     <button class="drawer-item" onclick="switchTab('settings');closeDrawer()"><i class="fas fa-cog"></i> Account</button>
@@ -613,6 +617,8 @@ textarea{resize:vertical}
     <button class="mob-btn active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i><span>Tests</span></button>
       <button class="mob-btn" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i><span>Results</span></button>
     <button class="mob-btn" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i><span>Board</span></button>
+      <button class="mob-btn" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
+      <button class="mob-btn" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
     <button class="mob-btn tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i><span>Tools</span></button>
   </div>
   <div class="dash-container">
@@ -666,6 +672,16 @@ textarea{resize:vertical}
     <div id="dash-tab-gallery" class="dtab">
       <div class="dtab-header"><h3><i class="fas fa-images" style="color:var(--gold)"></i> Gallery -- Vibrant Academy</h3></div>
       <div id="student-gallery" class="gallery-grid"></div>
+    </div>
+    <div id="dash-tab-cbse" class="dtab">
+      <div class="dtab-header"><h3><i class="fas fa-book-open" style="color:var(--gold)"></i> CBSE Prep</h3></div>
+      <div id="cbse-documents"></div>
+      <div id="cbse-books"></div>
+    </div>
+    <div id="dash-tab-resources" class="dtab">
+      <div class="dtab-header"><h3><i class="fas fa-folder-open" style="color:var(--gold)"></i> Resources</h3></div>
+      <div id="resources-documents"></div>
+      
     </div>
     <!-- TOOLS TAB (content is injected on demand by ai-tools.js; empty until a student opens it) -->
     <div id="dash-tab-tools" class="dtab">
@@ -1284,6 +1300,8 @@ function logout(){
   var fbAuth=window._firebaseAuth;
   if(fbAuth){fbAuth.signOut().catch(function(){});}
   api('/api/auth/logout',{method:'POST'}).catch(function(){});
+  document.getElementById('cbse-documents').replaceChildren();
+  document.getElementById('resources-documents').replaceChildren();
   S.user=null;history.pushState({},'','/');
   showPage('page-home');loadHomeStats();loadHomeGallery();
   toast('Logged out','info');
@@ -1297,12 +1315,23 @@ function deleteAccount(){
     if(fbAuth){fbAuth.signOut().catch(function(){});}
     Study.reset(true);
     toast('Account deleted permanently.','info',5000);
+    document.getElementById('cbse-documents').replaceChildren();
+    document.getElementById('resources-documents').replaceChildren();
     S.user=null;history.pushState({},'','/');
     showPage('page-home');
   }).catch(function(err){toast(err.message||'Failed to delete account','error');});
 }
 
-function loadDashboard(){Study.init();updateNavUser();loadTests();loadFeatures();}
+function loadDashboard(){
+  Study.init();updateNavUser();loadTests();loadFeatures();
+  if(['#ncert','#cbse','#resources'].includes(location.hash)){
+    var requested=location.hash==='#resources'?'resources':'cbse';
+    history.replaceState({},'',location.pathname+location.search);
+    switchTab(requested);
+  } else if(document.querySelector('#dash-tab-cbse.active,#dash-tab-resources.active')){
+    switchTab('tests');
+  }
+}
 
 // ---- Admin feature switches (Tools tab / Ask AI) ----------------------------
 // Cached in localStorage for 10 min so the server is asked at most once per
@@ -1316,7 +1345,7 @@ function applyFeatures(f){
   document.querySelectorAll('#page-dashboard .tools-nav').forEach(function(b){b.classList.toggle('hidden',!FEAT.tools);});
   var mn=document.querySelector('#page-dashboard .mob-nav');if(mn)mn.classList.toggle('has-tools',FEAT.tools);
   var tt=document.getElementById('dash-tab-tools');
-  if(FEAT.tools&&S.user&&location.hash==='#ncert')switchTab('tools');
+  if(window.refreshRevision)window.refreshRevision(FEAT.revisionPdfs);
   if(!FEAT.tools&&tt&&tt.classList.contains('active'))switchTab('tests');
 }
 function loadFeatures(){
@@ -1335,7 +1364,7 @@ function loadAiTools(){
   if(window.AIITSTools)return Promise.resolve(window.AIITSTools);
   if(_aiToolsP)return _aiToolsP;
   _aiToolsP=new Promise(function(ok,bad){
-    var s=document.createElement('script');s.src='/ai-tools.js?v=6';
+    var s=document.createElement('script');s.src='/ai-tools.js?v=7';
     s.onload=function(){ok(window.AIITSTools);};
     s.onerror=function(){_aiToolsP=null;bad(new Error('Could not load tools. Check your connection.'));};
     document.head.appendChild(s);
@@ -1359,12 +1388,31 @@ function openDrawer(){var d=document.getElementById('mob-drawer'),b=document.get
 function closeDrawer(){var d=document.getElementById('mob-drawer'),b=document.getElementById('mob-drawer-bg');if(!d)return;d.classList.remove('open');b.classList.remove('open');d.setAttribute('aria-hidden','true');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
 
+function openMaterials(tab){
+  var container=document.getElementById(tab+'-documents'), owner=S.user;
+  var pane=document.createElement('div');
+  container.replaceChildren(pane);
+  pane.textContent='Loading documents…';
+  import('/study/documents.js?v=1').then(function(m){
+    if(owner===S.user&&pane.isConnected)m.mount(pane,tab,owner);
+  }).catch(function(){pane.textContent='Could not load documents. Reopen this tab to retry.';});
+  if(tab!=='cbse')return;
+  var books=document.getElementById('cbse-books');
+  if(books.dataset.loaded)return;
+  import('/study/ncert.js?v=3').then(function(m){
+    if(owner!==S.user||books.dataset.loaded)return;
+    m.mount(books,FEAT.revisionPdfs);
+    books.dataset.loaded='yes';
+    window.refreshRevision=function(urls){m.showRevision(books,urls);};
+  }).catch(function(){books.textContent='Could not load NCERT. Reopen CBSE Prep to retry.';});
+}
 function switchTab(tab){
   document.querySelectorAll('#page-dashboard .dtab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('dash-tab-'+tab);if(el)el.classList.add('active');
   document.querySelectorAll('#page-dashboard .nav-link').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
   document.querySelectorAll('#page-dashboard .mob-btn, #page-dashboard .drawer-item:not(.logout)').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
-  if(tab==='tests')loadTests();
+  if(tab==='cbse'||tab==='resources')openMaterials(tab);
+  else if(tab==='tests')loadTests();
   else if(tab==='my-results')loadMyResults();
   else if(tab==='leaderboard'){loadNewLeaderboard('');}
   else if(tab==='chat'){if(window.socket)initChat();showChatUnreadDot(false);}
@@ -1374,9 +1422,7 @@ function switchTab(tab){
     var tr=document.getElementById('tools-root');
     if(FEAT.tools&&tr)loadAiTools().then(function(T){
       if(!S.user||!FEAT.tools||!tr.closest('.dtab.active'))return;
-      var ncert=location.hash==='#ncert';
-      if(ncert)history.replaceState({},'',location.pathname+location.search);
-      T.mount(tr,ncert?'ncert':null);
+      T.mount(tr);
     }).catch(function(e){tr.innerHTML='<p style="color:var(--red);padding:16px">'+esc(e.message)+'</p>';});
   } else if(window.AIITSTools){window.AIITSTools.pause();}
 }

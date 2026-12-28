@@ -310,7 +310,7 @@
   function mount(root, initial) {
     ensureStyle();
     const choices = [
-      ['saved', 'bookmark', 'Saved Questions'], ['ncert', 'book-open', 'CBSE Prep'],
+      ['saved', 'bookmark', 'Saved Questions'],
       ['gemini', 'robot', 'Gemini AI'], ['mol', 'atom', '3D Molecules'], ['sim', 'flask', 'Simulations']
     ];
     const group = document.createElement('div');
@@ -328,17 +328,12 @@
       }
       pause();
       viewer = null;
-      // A pending chat or NCERT import must not overwrite a newly selected tab.
+      // A pending chat import must not overwrite a newly selected tab.
       const pane = document.createElement('div');
       pane.id = 'tl-pane';
       content.replaceChildren(pane);
       if (w === 'saved') Study.saved(pane);
-      else if (w === 'ncert') {
-        pane.textContent = 'Opening CBSE Prep…';
-        import('/study/ncert.js?v=2').then(m => {
-          if (pane.isConnected) m.mount(pane, FEAT.revisionPdfs);
-        }).catch(() => { pane.textContent = 'Could not load chapters. Select CBSE Prep to retry.'; });
-      } else if (w === 'gemini') mountGemini(pane);
+      else if (w === 'gemini') mountGemini(pane);
       else if (w === 'mol') mountMol(pane);
       else mountSim(pane);
     }

@@ -406,11 +406,11 @@ textarea{resize:vertical}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
 </style>
-<link rel="stylesheet" href="/study/style.css?v=17">
+<link rel="stylesheet" href="/study/style.css?v=18">
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
-<script src="/study/dashboard.js?v=14"></script>
+<script src="/study/dashboard.js?v=15"></script>
 <script type="module">/* FIREBASE_CONFIG_PLACEHOLDER */</script>
 
 <!-- PWA install prompt — hidden by default; JS shows it only for a visitor
@@ -1449,7 +1449,7 @@ function loadAiTools(){
   if(window.AIITSTools)return Promise.resolve(window.AIITSTools);
   if(_aiToolsP)return _aiToolsP;
   _aiToolsP=new Promise(function(ok,bad){
-    var s=document.createElement('script');s.src='/ai-tools.js?v=9';
+    var s=document.createElement('script');s.src='/ai-tools.js?v=10';
     s.onload=function(){ok(window.AIITSTools);};
     s.onerror=function(){_aiToolsP=null;bad(new Error('Could not load tools. Check your connection.'));};
     document.head.appendChild(s);
@@ -1570,7 +1570,6 @@ function loadTests(){
       card+='</div></div>';
       return card;
     }).join('');
-    Study.testButtons(c,tests);
   }).catch(function(err){c.innerHTML='<p style="color:var(--red);padding:20px">'+esc(err.message)+'</p>';});
 }
 

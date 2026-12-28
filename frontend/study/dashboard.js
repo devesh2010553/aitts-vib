@@ -80,30 +80,6 @@ const Study = (() => {
     if (id.startsWith('test:') && ![...select.options].some(o => o.value === id)) select.add(previous);
     select.value = id;
   }
-  function refreshButtons() {
-    const {own} = target();
-    for (const b of byId('tests-list').querySelectorAll('.my-test-date')) {
-      const value = own[b.dataset.exam];
-      b.textContent = value ? 'My date · ' + displayDate(value) : 'Set my date';
-    }
-  }
-  function testButtons(list,tests) {
-    list.querySelectorAll('.test-card').forEach((card,i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.exam = 'test:' + tests[i]._id;
-      b.className = 'my-test-date';
-      b.setAttribute('aria-label','Set my date for ' + tests[i].title);
-      b.onclick = () => {
-        switchTab('settings');
-        editDate(b.dataset.exam);
-        byId('study-settings').scrollIntoView({block:'center'});
-        byId('study-date').focus({preventScroll:true});
-      };
-      card.querySelector('.tc-footer').before(b);
-    });
-    refreshButtons();
-  }
   function init() {
     if (session !== userId()) {
       session = userId();
@@ -124,7 +100,6 @@ const Study = (() => {
       else if (exam) delete own[exam];
       if (write('target',{exam,title:select.selectedOptions[0].textContent,own})) {
         countdown();
-        refreshButtons();
         toast(exam ? 'Countdown saved on this device' : 'Countdown hidden','success');
       }
     };
@@ -315,6 +290,6 @@ const Study = (() => {
     };
     box.append(check,feedback);
   }
-  return {init,reset,saved,exam,analysis,sync,testOptions,testButtons,editDate,
+  return {init,reset,saved,exam,analysis,sync,testOptions,editDate,
     configure(f){ dates = f.examDates || {}; dateInfo(); countdown(); }};
 })();

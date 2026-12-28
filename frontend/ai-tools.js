@@ -7,15 +7,15 @@
  *                       student's browser with the student's own free key;
  *                       memory, history and files stay in the browser.
  *  4. Simulations     — PhET iframe (loads from phet.colorado.edu, nothing from us).
- *  3. 3D molecules    — 3Dmol.js (lazy-loaded from a CDN) + structure files
- *                       fetched straight from PubChem / RCSB by the browser.
+ *  3. 3D molecules    — lazy-loaded 3Dmol.js and preset files from AITTS.
+ *                       Other names go directly to PubChem / RCSB.
  *
- * Only the Ask AI report touches our server (one small POST, cached).
+ * Only the Ask AI report needs a backend API call (one small POST, cached).
  */
 (function () {
   'use strict';
 
-  var DMOL_URL = 'https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js';
+  var DMOL_URL = '/molecules/3dmol-2.5.5/3Dmol-min.js';
   var DMOL_SRI = 'sha384-OsczYbldvrHgslr9fFp/i4GiLSeuw9l+QIlv99ITw8soOwXcoGeflFMLg+CU/X1d';
 
   function $(id) { return document.getElementById(id); }
@@ -146,7 +146,7 @@
   // 3. 3D MOLECULES (3Dmol.js, lazy)
   // =====================================================================
   var libPromise = null, viewer = null, spinOn = false;
-  var molCache = {};
+  var molCache = new Map();
   var PRESETS = ['Water', 'Methane', 'Ethanol', 'Benzene', 'Acetic acid', 'Cyclohexane', 'Aspirin', 'Caffeine', 'PDB:1CRN', 'PDB:2HHB'];
 
   function loadLib() {
@@ -155,7 +155,11 @@
     libPromise = new Promise(function (ok, bad) {
       var s = document.createElement('script');
       s.src = DMOL_URL; s.integrity = DMOL_SRI; s.crossOrigin = 'anonymous';
-      s.onload = function () { window.$3Dmol ? ok() : bad(new Error('3Dmol did not initialise')); };
+      s.onload = function () {
+        if (window.$3Dmol) return ok();
+        libPromise = null;
+        bad(new Error('3Dmol did not initialise'));
+      };
       s.onerror = function () { libPromise = null; bad(new Error('Could not load the 3D library. Check your internet and try again.')); };
       document.head.appendChild(s);
     });
@@ -163,19 +167,35 @@
   }
 
   function fetchStructure(q) {
-    q = q.trim();
+    q = q.trim().replace(/\s+/g, ' ');
     var pdb = /^pdb:\s*([0-9][A-Za-z0-9]{3})$/i.exec(q) || (/^[0-9][A-Za-z0-9]{3}$/.test(q) ? [0, q] : null);
-    var ck = pdb ? 'pdb:' + pdb[1].toUpperCase() : 'cid:' + q.toLowerCase();
-    if (molCache[ck]) return Promise.resolve(molCache[ck]);
-    var url = pdb ? 'https://files.rcsb.org/download/' + pdb[1].toUpperCase() + '.pdb'
+    var id = pdb && pdb[1].toUpperCase();
+    var key = id ? 'pdb:' + id.toLowerCase() : q.toLowerCase();
+    if (molCache.has(key)) return molCache.get(key);
+    var preset = PRESETS.find(function (name) { return name.toLowerCase() === key; });
+    var source = id ? 'RCSB' : 'PubChem';
+    // Only fixed presets resolve to local files. Keep remote searches client-side.
+    var url = preset ? '/molecules/' + (id ? id + '.pdb' : key.replace(/ /g, '-') + '.sdf') + '?v=1'
+      : id ? 'https://files.rcsb.org/download/' + id + '.pdb'
       : 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encodeURIComponent(q) + '/SDF?record_type=3d';
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error(pdb ? 'PDB entry "' + pdb[1] + '" not found.' : 'No 3D structure found for "' + q + '". Try the common name (e.g. ethanol).');
+    var request = fetch(url).catch(function () {
+      throw new Error(preset ? 'Could not load this model. Check your connection and try again.'
+        : 'Could not reach ' + source + '. Try one of the built-in examples above.');
+    }).then(function (r) {
+      if (!r.ok) {
+        if (!preset && r.status === 404) throw new Error('No 3D structure found for "' + q + '". Check the name or PDB ID.');
+        throw new Error('Could not load this model. Please try again.');
+      }
       return r.text();
     }).then(function (t) {
-      var o = { data: t, fmt: pdb ? 'pdb' : 'sdf', label: pdb ? 'PDB ' + pdb[1].toUpperCase() + ' (RCSB)' : q + ' (PubChem)' };
-      molCache[ck] = o; return o;
+      if (id ? !/^(ATOM  |HETATM)/m.test(t) : !/^M  END/m.test(t)) throw new Error('Invalid structure data. Try another molecule.');
+      return { data: t, fmt: id ? 'pdb' : 'sdf', label: (id ? 'PDB ' + id : preset || q) + ' (' + source + ')' };
+    }).catch(function (err) {
+      molCache.delete(key);
+      throw err;
     });
+    molCache.set(key, request);
+    return request;
   }
 
   function applyStyle(style, fmtName) {
@@ -195,12 +215,15 @@
       '<div id="tl-viewer"></div>' +
       '<div class="tl-row" style="margin-top:10px"><select id="tl-style"><option value="ballstick">Ball &amp; stick</option><option value="stick">Stick</option><option value="sphere">Space-filling</option><option value="cartoon">Cartoon (proteins)</option></select>' +
       '<label class="tl-note" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="tl-spin" style="flex:none;min-width:0"> Auto-rotate</label></div>' +
-      '<p class="tl-note" id="tl-info" style="margin-top:8px">Drag to rotate, scroll/pinch to zoom. Structures are fetched by your browser from PubChem / RCSB.</p>';
-    var cur = null;
+      '<p class="tl-note" id="tl-info" role="status" style="margin-top:8px"></p>';
+    var cur = null, latest = 0;
     function show(q) {
+      q = q.trim();
       if (!q) return;
+      var requestId = ++latest;
       var info = $('tl-info'); info.textContent = 'Loading ' + q + '\u2026';
       Promise.all([loadLib(), fetchStructure(q)]).then(function (res) {
+        if (!root.isConnected || requestId !== latest) return;
         var m = res[1], el = $('tl-viewer'); if (!el) return;
         if (!viewer) viewer = window.$3Dmol.createViewer(el, { backgroundColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#1c1c18' : '#ffffff' });
         viewer.clear(); viewer.addModel(m.data, m.fmt);
@@ -211,7 +234,9 @@
         applyStyle(sel.value, m.fmt);
         viewer.zoomTo(); viewer.resize(); viewer.render(); viewer.spin(!!$('tl-spin').checked);
         info.textContent = m.label + ' \u2014 drag to rotate, scroll/pinch to zoom.';
-      }).catch(function (e) { info.textContent = '\u26A0 ' + e.message; });
+      }).catch(function (e) {
+        if (root.isConnected && requestId === latest) info.textContent = '\u26A0 ' + e.message;
+      });
     }
     $('tl-go').onclick = function () { show($('tl-q').value); };
     $('tl-q').onkeydown = function (e) { if (e.key === 'Enter') show(this.value); };

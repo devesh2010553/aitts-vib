@@ -405,12 +405,8 @@ textarea{resize:vertical}
   .feedback-fab{bottom:90px;right:12px}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
-@media(max-width:440px){
-  #page-dashboard .mob-nav .mob-btn span{font-size:9px;line-height:1.15}
-  #page-dashboard .mob-nav.has-tools .mob-btn:nth-child(5){flex:1.8}
-}
 </style>
-<link rel="stylesheet" href="/study/style.css?v=16">
+<link rel="stylesheet" href="/study/style.css?v=17">
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
@@ -622,24 +618,39 @@ textarea{resize:vertical}
 
 <!-- STUDENT DASHBOARD -->
 <div id="page-dashboard" class="page">
+  <aside id="student-sidebar" class="desktop-only" aria-label="Student sidebar">
+    <div class="side-head">
+      <div class="nav-brand side-label"><div class="nav-logo">AITTS</div><div class="nav-sub">by MS Chauhan</div></div>
+      <button id="side-toggle" aria-controls="student-links" aria-expanded="true" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM9 4v16"/></svg></button>
+    </div>
+    <nav class="nav-center" id="student-links" aria-label="Student navigation">
+      <button class="nav-link active" data-tab="tests" onclick="switchTab('tests')" title="Tests" aria-label="Tests" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 3h8v4H8zM8 14l3 3 5-6"/></svg><span class="side-label">Tests</span></button>
+      <button class="nav-link" data-tab="my-results" onclick="switchTab('my-results')" title="My Results" aria-label="My Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></svg><span class="side-label">My Results</span></button>
+      <button class="nav-link" data-tab="leaderboard" onclick="switchTab('leaderboard')" title="Leaderboard" aria-label="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v5a5 6 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 14v6m-4 1h8"/></svg><span class="side-label">Leaderboard</span></button>
+      <button class="nav-link tools-nav hidden" data-tab="tools" onclick="switchTab('tools')" title="Tools" aria-label="Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V4h8v3M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM2 12h20M8 11v3m8-3v3"/></svg><span class="side-label">Tools</span></button>
+      <div class="side-section"><span class="side-label">Study materials</span></div>
+      <button class="nav-link" data-tab="cbse" onclick="switchTab('cbse')" title="CBSE Prep" aria-label="CBSE Prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span class="side-label">CBSE Prep</span></button>
+      <button class="nav-link" data-tab="resources" onclick="switchTab('resources')" title="Resources" aria-label="Resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 10h18"/></svg><span class="side-label">Resources</span></button>
+      <div class="side-section"><span class="side-label">Community</span></div>
+      <button class="nav-link" data-tab="announcement" onclick="switchTab('announcement')" title="Announcement" aria-label="Announcement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H5a3.5 3.5 0 0 0 0 7h4l10 4V4L9 8v7M5 15l2 6h3l-2-6M22 10v3"/></svg><span class="side-label">Announcement</span></button>
+      <button class="nav-link" data-tab="chat" onclick="switchTab('chat')" title="Chat" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a9.5 9 0 1 1 4 3l-6 1zM8 10h8m-8 4h5"/></svg><span class="side-label">Chat</span><span class="chat-unread-dot" style="display:none"></span></button>
+      <button class="nav-link" data-tab="gallery" onclick="switchTab('gallery')" title="Gallery" aria-label="Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 18l5-5 4 4 5-6 4 4M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span class="side-label">Gallery</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="nav-link" data-tab="settings" onclick="switchTab('settings')" aria-label="Account" title="Account">
+        <span id="side-avatar" aria-hidden="true"></span><span class="side-label">Account<small id="side-user"></small></span>
+      </button>
+      <div class="side-actions">
+        <button onclick="toggleTheme()" id="side-theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><span class="side-label"></span></button>
+        <button onclick="logout()" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/></svg><span class="side-label">Log out</span></button>
+      </div>
+    </div>
+  </aside>
   <nav class="navbar sticky-nav">
     <div class="nav-brand"><div class="nav-logo">AITTS</div><div class="nav-sub">by MS Chauhan</div></div>
-    <div class="nav-center desktop-only">
-      <button class="nav-link active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i> Tests</button>
-      <button class="nav-link" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i> My Results</button>
-      <button class="nav-link" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i> Leaderboard</button>
-      <button class="nav-link" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
-      <button class="nav-link" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
-      <button class="nav-link" onclick="switchTab('announcement')"><i class="fas fa-bullhorn"></i> Announcement</button>
-      <button class="nav-link" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Gallery</button>
-      <button class="nav-link" style="position:relative" onclick="switchTab('chat')"><i class="fas fa-comments"></i> Chat<span class="chat-unread-dot" style="display:none"></span></button>
-      <button class="nav-link tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i> Tools</button>
-      <button class="nav-link" onclick="switchTab('settings')"><i class="fas fa-cog"></i> Account</button>
-    </div>
     <div class="nav-right">
       <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode"><i class="fas fa-moon" id="theme-icon-dash"></i></button>
       <div class="user-pill"><i class="fas fa-user-circle"></i> <span id="nav-user-name">Student</span><span id="nav-batch-pill" class="batch-pill"></span></div>
-      <button class="btn btn-outline btn-sm desktop-only" onclick="logout()" title="Log out"><i class="fas fa-sign-out-alt"></i></button>
       <button class="menu-btn mob-only" onclick="openDrawer()" aria-label="Open menu"><i class="fas fa-bars"></i><span class="chat-unread-dot" style="display:none"></span></button>
     </div>
   </nav>
@@ -656,11 +667,8 @@ textarea{resize:vertical}
   </aside>
   <div class="mob-nav">
     <button class="mob-btn active" onclick="switchTab('tests')"><i class="fas fa-list-alt"></i><span>Tests</span></button>
-      <button class="mob-btn" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i><span>Results</span></button>
+    <button class="mob-btn" onclick="switchTab('my-results')"><i class="fas fa-chart-bar"></i><span>Results</span></button>
     <button class="mob-btn" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i><span>Board</span></button>
-      <button class="mob-btn" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
-      <button class="mob-btn" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
-    <button class="mob-btn" aria-label="Announcement" onclick="switchTab('announcement')"><i class="fas fa-bullhorn"></i><span>Alerts</span></button>
     <button class="mob-btn tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i><span>Tools</span></button>
   </div>
   <div class="dash-container">
@@ -939,6 +947,18 @@ textarea{resize:vertical}
 </div>
 
 <!-- MODALS -->
+<dialog id="notify-dialog" aria-labelledby="notify-title" aria-describedby="notify-message">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8ZM10 20q2 3 4 0M12 3V1"/>
+  </svg>
+  <h2 id="notify-title"></h2>
+  <p id="notify-message"></p>
+  <div class="notify-actions">
+    <button class="btn btn-ghost" id="notify-later" onclick="this.closest('dialog').close()">Not now</button>
+    <button class="btn btn-gold" id="notify-enable" onclick="requestNotificationPermission()">Enable notifications</button>
+  </div>
+</dialog>
+
 <div id="confirm-modal" class="modal-bg hidden">
   <div class="modal-box">
     <div style="font-size:34px;color:var(--gold);margin-bottom:12px"><i class="fas fa-paper-plane"></i></div>
@@ -992,6 +1012,11 @@ var socket=null;
 // THEME (dark/normal — default normal, per-browser via localStorage)
 function applyThemeIcons(){
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  var theme=document.getElementById('side-theme');
+  theme.title=dark?'Light mode':'Dark mode';
+  theme.setAttribute('aria-label',theme.title);
+  theme.querySelector('span').textContent=theme.title;
+  theme.querySelector('path').setAttribute('d',dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1':'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z');
   ['theme-icon-guest','theme-icon-dash'].forEach(function(id){
     var el=document.getElementById(id);if(!el)return;
     el.className=dark?'fas fa-sun':'fas fa-moon';
@@ -1005,23 +1030,16 @@ function toggleTheme(){
 }
 applyThemeIcons();
 
-function updateNotifButton(){
-  var btn=document.getElementById('notif-btn');
-  var status=document.getElementById('notif-status');
-  if(!btn)return;
-  if(!('Notification' in window)){btn.style.display='none';return;}
-  if(Notification.permission==='granted'){
-    btn.innerHTML='<i class="fas fa-check"></i> Notifications Enabled';
-    btn.disabled=true;
-    if(status)status.textContent='You will receive push notifications.';
-  } else if(Notification.permission==='denied'){
-    if(status)status.textContent='Notifications blocked. Enable in browser/OS settings.';
-    btn.innerHTML='<i class="fas fa-bell-slash"></i> Blocked — Allow in Settings';
-  }
-}
-
 function hideFeedbackDuringTest(isTest){var fab=document.getElementById('feedback-fab-btn');if(fab){if(isTest)fab.classList.add('hidden-fab');else fab.classList.remove('hidden-fab');}}
-function showPage(id){if(id==='page-home')pendingHomeTool=null;document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});var el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}hideFeedbackDuringTest(id==='page-test');}
+function showPage(id){
+  if(id!=='page-dashboard' && notifyDialog && notifyDialog.open)notifyDialog.close();
+  if(id==='page-home'){
+    pendingHomeTool=null;
+    reminderShown=false;
+    pushOwner=null;
+    pushError=false;
+  }
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});var el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}hideFeedbackDuringTest(id==='page-test');}
 function scrollToSection(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 function esc(s){if(s==null)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gv(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';}
@@ -1179,17 +1197,6 @@ function loadHomeGallery(){
   }).catch(function(){});
 }
 
-function setupPush(reg){
-  api('/api/push/vapid-public-key').then(function(data){
-    if(!data.publicKey)return;
-    reg.pushManager.getSubscription().then(function(sub){
-      if(!sub)return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(data.publicKey)});
-      return sub;
-    }).then(function(sub){
-      if(S.user)api('/api/push/subscribe',{method:'POST',body:JSON.stringify({subscription:sub})}).catch(function(){});
-    });
-  }).catch(function(){});
-}
 function urlB64(b64){var p='='.repeat((4-b64.length%4)%4);var base64=(b64+p).replace(/-/g,'+').replace(/_/g,'/');var raw=window.atob(base64);var arr=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return arr;}
 
 function selectBatch(b){
@@ -1248,7 +1255,6 @@ function handleLogin(){
     btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Login';
     S.user=r.user;updateNavUser();toast('Welcome back, '+r.user.name+'!','success');
     showPage('page-dashboard');loadDashboard();
-    if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(reg){setupPush(reg);}).catch(function(){});
     if(window._pendingResume){var rid=window._pendingResume;window._pendingResume=null;setTimeout(function(){initiateTest(rid);},900);}
   }).catch(function(err){
     btn.disabled=false;btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Login';
@@ -1343,6 +1349,10 @@ function updateNavUser(){
   var c=document.getElementById('dash-coaching-name');if(c)c.textContent=S.user.coachingName||'';
   var bp=document.getElementById('nav-batch-pill');
   if(bp){var bMap={'11':'Class 11','12':'Class 12','dropper':'Dropper'};var bCls={'11':'batch-11','12':'batch-12','dropper':'batch-drop'};bp.textContent=bMap[S.user.batch]||S.user.batch;bp.className='batch-pill '+(bCls[S.user.batch]||'');}
+  document.getElementById('side-avatar').textContent=S.user.name.trim().split(/\s+/).slice(0,2).map(function(part){return part.charAt(0);}).join('').toUpperCase();
+  var sideUser=document.getElementById('side-user');
+  sideUser.textContent=[S.user.name,bp.textContent].filter(Boolean).join(' · ');
+  sideUser.title=sideUser.textContent;
   var pi=document.getElementById('profile-info');
   if(pi)pi.innerHTML='<strong>Name:</strong> '+esc(S.user.name)+'<br><strong>Email:</strong> '+esc(S.user.email)+'<br><strong>Phone:</strong> '+esc(S.user.phone||'--')+'<br><strong>WhatsApp:</strong> '+esc(S.user.whatsappNumber||'--')+'<br><strong>Batch:</strong> '+(bMap&&bMap[S.user.batch]||S.user.batch)+'<br><strong>Coaching:</strong> '+esc(S.user.coachingName||'--')+'<br><strong>Father:</strong> '+esc(S.user.fatherName||'--')+'<br><strong>City/State:</strong> '+esc(S.user.cityState||'--');
   var em=document.getElementById('current-email-display');if(em)em.textContent=S.user.email||'';
@@ -1388,6 +1398,7 @@ function openHomeTool(tool){
 }
 function loadDashboard(){
   Study.init();updateNavUser();loadTests();
+  showNotificationReminder();
   var featuresReady=loadFeatures();
   if(pendingHomeTool){
     featuresReady.then(function(){
@@ -1418,7 +1429,6 @@ function applyFeatures(f){
   FEAT.revisionPdfs=f.revisionPdfs||{};
   FEAT.tools=!!f.tools;FEAT.aiAnalytics=!!f.aiAnalytics;
   document.querySelectorAll('#page-dashboard .tools-nav').forEach(function(b){b.classList.toggle('hidden',!FEAT.tools);});
-  var mn=document.querySelector('#page-dashboard .mob-nav');if(mn)mn.classList.toggle('has-tools',FEAT.tools);
   var tt=document.getElementById('dash-tab-tools');
   if(window.refreshRevision)window.refreshRevision(FEAT.revisionPdfs);
   if(!FEAT.tools&&tt&&tt.classList.contains('active'))switchTab('tests');
@@ -1439,7 +1449,7 @@ function loadAiTools(){
   if(window.AIITSTools)return Promise.resolve(window.AIITSTools);
   if(_aiToolsP)return _aiToolsP;
   _aiToolsP=new Promise(function(ok,bad){
-    var s=document.createElement('script');s.src='/ai-tools.js?v=8';
+    var s=document.createElement('script');s.src='/ai-tools.js?v=9';
     s.onload=function(){ok(window.AIITSTools);};
     s.onerror=function(){_aiToolsP=null;bad(new Error('Could not load tools. Check your connection.'));};
     document.head.appendChild(s);
@@ -1493,10 +1503,30 @@ window.addEventListener('hashchange',function(){
     switchTab('announcement');
   }
 });
+function setSidebar(compact){
+  var dash=document.getElementById('page-dashboard'),button=document.getElementById('side-toggle');
+  dash.classList.toggle('icons-only',compact);
+  button.setAttribute('aria-expanded',String(!compact));
+  button.title=compact?'Expand sidebar':'Collapse sidebar';
+  button.setAttribute('aria-label',button.title);
+}
+function toggleSidebar(){
+  var compact=!document.getElementById('page-dashboard').classList.contains('icons-only');
+  setSidebar(compact);
+  try{localStorage.setItem('aitts-sidebar',compact?'icons':'full');}catch(e){}
+}
+var sidebarMode;
+try{sidebarMode=localStorage.getItem('aitts-sidebar');}catch(e){}
+setSidebar(sidebarMode ? sidebarMode==='icons' : window.innerWidth<1024);
+
 function selectDashboardTab(tab){
   document.querySelectorAll('#page-dashboard .dtab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('dash-tab-'+tab);if(el)el.classList.add('active');
-  document.querySelectorAll('#page-dashboard .nav-link').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
+  document.querySelectorAll('#student-sidebar [data-tab]').forEach(function(link){
+    var active=link.dataset.tab===tab;
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  });
   document.querySelectorAll('#page-dashboard .mob-btn, #page-dashboard .drawer-item:not(.logout)').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
 }
 function switchTab(tab,initialTool){
@@ -2344,30 +2374,116 @@ function sendChatMsg(){
 }
 
 // ── Notifications ─────────────────────────────────────────────────────────────
-function requestNotificationPermission(){
+// A dashboard can initialise twice during Firebase sign-in. Only one reminder
+// belongs to a launch, and switching tabs inside AITTS isn't a new launch.
+var notifyDialog=document.getElementById('notify-dialog');
+var reminderShown=false, permissionPending=false, pushOwner=null, pushError=false;
+
+function supportsPush(){
+  return 'Notification' in window && typeof Notification.requestPermission==='function' &&
+    'serviceWorker' in navigator && 'PushManager' in window;
+}
+
+function updateNotifButton(){
   var btn=document.getElementById('notif-btn');
   var status=document.getElementById('notif-status');
-  if(!('Notification' in window)){if(status)status.textContent='Notifications not supported on this browser.';return;}
-  if(Notification.permission==='granted'){
-    if('serviceWorker' in navigator){
-      navigator.serviceWorker.ready.then(function(reg){setupPush(reg);});
-    }
-    if(status)status.textContent='✓ Notifications are already enabled!';
-    if(btn)btn.innerHTML='<i class="fas fa-check"></i> Enabled';
-    return;
+  var supported=supportsPush(), state=supported && Notification.permission;
+  btn.style.display=supported?'':'none';
+  btn.disabled=permissionPending || (state==='granted' && !pushError);
+  if(!supported){
+    status.textContent='Push notifications are unavailable in this browser.';
+  } else if(state==='granted'){
+    btn.textContent=pushError?'Retry connection':'Notifications enabled';
+    status.textContent=pushError?'Permission granted. Could not connect to push notifications.':'Notifications are allowed on this device.';
+  } else if(state==='denied'){
+    btn.textContent='How to enable notifications';
+    status.textContent='Notifications are blocked in site settings.';
+  } else {
+    btn.textContent='Enable notifications';
+    status.textContent='';
   }
-  Notification.requestPermission().then(function(permission){
-    if(permission==='granted'){
-      if('serviceWorker' in navigator){
-        navigator.serviceWorker.ready.then(function(reg){setupPush(reg);});
-      }
-      if(status)status.textContent='✓ Notifications enabled!';
-      if(btn)btn.innerHTML='<i class="fas fa-check"></i> Enabled';
-    } else {
-      if(status)status.textContent='Notifications blocked. Please allow in browser settings.';
+}
+
+function syncPush(){
+  var owner=S.user && (S.user.uid || S.user._id || S.user.email || S.user.id || S.user);
+  if(!owner || pushOwner===owner || !supportsPush() || Notification.permission!=='granted')return;
+  pushOwner=owner;
+  pushError=false;
+  updateNotifButton();
+  navigator.serviceWorker.ready.then(async function(reg){
+    if(pushOwner!==owner || Notification.permission!=='granted')return;
+    var sub=await reg.pushManager.getSubscription();
+    if(!sub){
+      var data=await api('/api/push/vapid-public-key');
+      if(!data.publicKey)throw new Error('Push not configured');
+      if(pushOwner!==owner || Notification.permission!=='granted')return;
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(data.publicKey)});
     }
+    if(pushOwner===owner && S.user)await api('/api/push/subscribe',{method:'POST',body:JSON.stringify({subscription:sub})});
+  }).catch(function(){
+    if(pushOwner!==owner)return;
+    pushOwner=null;
+    pushError=true;
+    updateNotifButton();
   });
 }
+
+function showNotificationReminder(){
+  if(!supportsPush() || !S.user || !document.querySelector('#page-dashboard.active'))return;
+  updateNotifButton();
+  if(Notification.permission==='granted'){
+    if(notifyDialog.open)notifyDialog.close();
+    syncPush();
+    return;
+  }
+  pushOwner=null;
+  if(reminderShown || permissionPending || document.hidden || window._pendingResume ||
+     new URLSearchParams(location.search).has('resume') || document.querySelector('.modal-bg:not(.hidden)'))return;
+  reminderShown=true;
+  var blocked=Notification.permission==='denied';
+  document.getElementById('notify-title').textContent=blocked?'Notifications are blocked':'Enable notifications?';
+  document.getElementById('notify-message').textContent=blocked
+    ? 'Open site settings for AITTS in your browser and set Notifications to Allow. If needed, also enable notifications for the app in your device settings.'
+    : 'Get alerts for new tests and announcements, even when AITTS is closed.';
+  document.getElementById('notify-enable').hidden=blocked;
+  document.getElementById('notify-later').textContent=blocked?'Got it':'Not now';
+  if(!notifyDialog.open)notifyDialog.showModal();
+}
+
+async function requestNotificationPermission(){
+  if(permissionPending || !supportsPush())return;
+  if(notifyDialog.open)notifyDialog.close();
+  if(Notification.permission==='denied'){
+    reminderShown=false;
+    showNotificationReminder();
+    return;
+  }
+  if(Notification.permission==='granted'){syncPush();return;}
+  permissionPending=true;
+  try {
+    // Keep this call inside the Enable button's click gesture.
+    var answer=await Notification.requestPermission();
+    if(answer==='granted')syncPush();
+  } catch {
+    toast('Could not request permission. Check your browser settings.','error');
+  } finally {
+    permissionPending=false;
+    updateNotifButton();
+  }
+}
+
+window.addEventListener('pageshow',function(event){
+  if(event.persisted){reminderShown=false;showNotificationReminder();}
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden || permissionPending || !document.querySelector('#page-dashboard.active'))return;
+  // Reopening an installed app can resume its existing document.
+  if(navigator.standalone || window.matchMedia('(display-mode: standalone)').matches)reminderShown=false;
+  showNotificationReminder();
+});
+window.addEventListener('focus',function(){
+  if(!permissionPending && supportsPush() && Notification.permission==='granted')showNotificationReminder();
+});
 </script>
 
 <script>(function(){var s=document.createElement('script');s.src='/socket.io/socket.io.js';s.async=true;document.body.appendChild(s);})();</script>

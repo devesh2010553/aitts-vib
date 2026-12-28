@@ -306,12 +306,12 @@
   // =====================================================================
   // Tools home
   // =====================================================================
-  var which = 'saved';
+  var which = 'mol';
   function mount(root, initial) {
     ensureStyle();
     const choices = [
-      ['saved', 'bookmark', 'Saved Questions'],
-      ['gemini', 'robot', 'Gemini AI'], ['mol', 'atom', '3D Molecules'], ['sim', 'wave-square', 'Physics Simulation']
+      ['mol', 'atom', '3D Molecules'], ['sim', 'wave-square', 'Physics Simulation'],
+      ['saved', 'bookmark', 'Saved Questions'], ['gemini', 'robot', 'Gemini AI']
     ];
     const group = document.createElement('div');
     group.className = 'tl-seg student-tools';
@@ -348,7 +348,12 @@
     pick(initial || which);
   }
   function pause() { if (viewer) { try { viewer.spin(false); } catch (e) {} } if (simCleanup) { simCleanup(); simCleanup = null; } }
-  window.addEventListener('resize', function () { if (viewer && $('tl-viewer')) { try { viewer.resize(); } catch (e) {} } });
+  // The sidebar can change canvas width without resizing the window.
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (viewer && $('tl-viewer') && $('tl-viewer').clientWidth) viewer.resize();
+    }).observe($('tools-root'));
+  } else window.addEventListener('resize', function () { if (viewer && $('tl-viewer')) { try { viewer.resize(); } catch (e) {} } });
 
   window.AIITSTools = { mount: mount, pause: pause, askAI: askAI };
 })();

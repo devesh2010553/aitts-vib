@@ -185,8 +185,8 @@ textarea{resize:vertical}
 .nav-link{white-space:nowrap}
 @media(min-width:769px){.mob-nav{display:none!important}}
 @media(max-width:768px){
-  .mob-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px 2px}
-  .mob-btn{padding-inline:1px;min-height:40px;justify-content:center}
+  .mob-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px 2px}
+  .mob-btn{padding-inline:1px;min-height:44px;justify-content:center;line-height:1.1}
   .admin-container{padding-bottom:118px}
 }
 </style>
@@ -224,7 +224,8 @@ textarea{resize:vertical}
       <button class="nav-link" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i> AI Import</button>
       <button class="nav-link" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i> Add Document</button>
       <button class="nav-link" onclick="adminTab('images')"><i class="fas fa-images"></i> Images</button>
-      <button class="nav-link" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i> Push</button>
+      <button class="nav-link" onclick="adminTab('control-chat')"><i class="fas fa-comments"></i> Control Chat</button>
+      <button class="nav-link" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i> Announce</button>
       <button class="nav-link" onclick="adminTab('students')"><i class="fas fa-users"></i> Students</button>
       <button class="nav-link" onclick="adminTab('cheating')"><i class="fas fa-exclamation-triangle"></i> Cheating</button>
       <button class="nav-link" onclick="adminTab('analytics')"><i class="fas fa-chart-pie"></i> Analytics</button>
@@ -237,8 +238,10 @@ textarea{resize:vertical}
     <button class="mob-btn" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i><span>AI Import</span></button>
     <button class="mob-btn" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i><span>Add Document</span></button>
     <button class="mob-btn" onclick="adminTab('images')"><i class="fas fa-images"></i><span>Images</span></button>
-    <button class="mob-btn" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i><span>Push</span></button>
+    <button class="mob-btn" onclick="adminTab('control-chat')"><i class="fas fa-comments"></i><span>Control Chat</span></button>
+    <button class="mob-btn" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i><span>Announce</span></button>
     <button class="mob-btn" onclick="adminTab('students')"><i class="fas fa-users"></i><span>Students</span></button>
+    <button class="mob-btn" onclick="adminTab('cheating')"><i class="fas fa-exclamation-triangle"></i><span>Cheating</span></button>
     <button class="mob-btn" onclick="adminTab('analytics')"><i class="fas fa-chart-pie"></i><span>Stats</span></button>
   </div>
 
@@ -428,9 +431,9 @@ textarea{resize:vertical}
       <div id="img-manager-grid" class="img-manager-grid"></div>
     </div>
 
-    <!-- ANNOUNCE TAB -->
-    <div id="atab-announce" class="atab">
-      <div class="dtab-header"><h3><i class="fas fa-bullhorn" style="color:var(--gold)"></i> Push Notification & Chat</h3></div>
+    <!-- CHAT AND STUDENT CONTROLS -->
+    <div id="atab-control-chat" class="atab">
+      <div class="dtab-header"><h3><i class="fas fa-comments" style="color:var(--gold)"></i> Control Chat</h3></div>
       <div class="form-card" style="max-width:580px;margin-bottom:16px">
         <div class="fc-title" style="color:var(--gold)"><i class="fas fa-toggle-on"></i> Student Features</div>
         <p style="font-size:13px;color:#888;margin-bottom:12px">Switch features on/off for every student instantly. Changes reach students within a few minutes (their browsers cache the setting to keep the server light).</p>
@@ -470,14 +473,8 @@ textarea{resize:vertical}
         </div>
       </div>
 
-      <div class="form-card" style="max-width:580px">
-        <div class="fc-title"><i class="fas fa-paper-plane"></i> Send Push Notification to All Students</div>
-        <div class="fg"><label>Title *</label><input type="text" id="ann-title" placeholder="e.g. New test live now!"></div>
-        <div class="fg mt-8"><label>Message *</label><textarea id="ann-body" rows="3" placeholder="Announcement text..."></textarea></div>
-        <div class="fg mt-8"><label>Link URL (optional)</label><input type="url" id="ann-url" placeholder="https://aitts.in" value="https://aitts.in"></div>
-        <button class="btn btn-gold mt-12" onclick="sendAnnouncement()"><i class="fas fa-paper-plane"></i> Send Push to All</button>
-      </div>
     </div>
+    <div id="atab-announce" class="atab"></div>
 
     <!-- STUDENTS TAB -->
     <div id="atab-students" class="atab">
@@ -608,7 +605,8 @@ function adminLogin(){
 }
 function adminLogout(){
   document.getElementById('atab-documents').replaceChildren();
-  if(document.getElementById('atab-documents').classList.contains('active')){
+  document.getElementById('atab-announce').replaceChildren();
+  if(document.querySelector('#atab-documents.active,#atab-announce.active')){
     selectAdminTab('tests');
   }
   api('/api/auth/logout',{method:'POST'}).catch(function(){});
@@ -632,7 +630,12 @@ function adminTab(tab){
   else if(tab==='cheating')loadCheatLogs();
   else if(tab==='images')loadAdminImages();
   else if(tab==='create-test')loadImagePicker();
-  else if(tab==='announce')initAdminChat();
+  else if(tab==='control-chat')initAdminChat();
+  else if(tab==='announce'){
+    import('/announcements.js?v=1').then(function(m){
+      if(el.classList.contains('active'))m.mount(el,true);
+    }).catch(function(){el.textContent='Could not load announcements. Select Announce to retry.';});
+  }
   else if(tab==='ai-import')loadAiImportTab();
   else if(tab==='documents'){
     import('/document-admin.js?v=1').then(function(m){
@@ -1437,15 +1440,6 @@ function loadAdminLeaderboard(batch){
     html+='</tbody></table></div>';
     c.innerHTML=html;
   }).catch(function(){});
-}
-
-// PUSH
-function sendAnnouncement(){
-  var title=gv('ann-title'),body=gv('ann-body'),url=gv('ann-url');
-  if(!title||!body){toast('Title and message required','error');return;}
-  api('/api/push/announce',{method:'POST',body:JSON.stringify({title:title,body:body,url:url})}).then(function(r){
-    toast('Sent to '+r.sent+' devices!','success');
-  }).catch(function(err){toast(err.message,'error');});
 }
 
 // EMAIL TEST

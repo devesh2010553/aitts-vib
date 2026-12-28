@@ -7,7 +7,7 @@
 // token '<'" JSON-parse error client-side (Express's default HTML error
 // page being fed to res.json()). Bump this on every deploy touching
 // frontend/*.js or *.html, not just when something "feels" cache-related.
-var CACHE = 'aiits-v16';
+var CACHE = 'aiits-v17';
 var STATIC = ['/', '/manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -45,10 +45,14 @@ self.addEventListener('fetch', function(e) {
 self.addEventListener('push', function(e) {
   var d={};
   try{ d=e.data?e.data.json():{};} catch(err){}
-  e.waitUntil(self.registration.showNotification(d.title||'AITTS',{ body:d.body||'New update', icon:'/images/icon-192.png', badge:'/images/icon-192.png', tag:'aiits', data:{ url:d.url||'/' }, vibrate:[200,100,200] }));
+  e.waitUntil(self.registration.showNotification(d.title||'AITTS',{ body:d.body||'New update', icon:'/images/icon-192.png', badge:'/images/icon-192.png', tag:d.announcementId?'announcement-'+d.announcementId:'aiits', renotify:!!d.announcementId, data:{ url:d.url||'/' }, vibrate:[200,100,200] }));
 });
 self.addEventListener('notificationclick', function(e) {
   e.notification.close();
   var url=(e.notification.data&&e.notification.data.url)||'/';
-  e.waitUntil(clients.matchAll({ type:'window', includeUncontrolled:true }).then(function(list){ for(var i=0;i<list.length;i++){if(list[i].url.includes(self.location.origin)&&'focus' in list[i]){list[i].navigate(url);return list[i].focus();}}return clients.openWindow(url); }));
+  // Don't navigate away from a test in progress or from an open admin form.
+  const target = new URL(url, self.location.origin);
+  if (target.origin === self.location.origin || target.protocol === 'https:') {
+    e.waitUntil(clients.openWindow(target.href));
+  }
 });

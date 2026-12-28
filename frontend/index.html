@@ -339,7 +339,7 @@ textarea{resize:vertical}
 .menu-btn{position:relative;width:38px;height:38px;border-radius:var(--radius-sm);border:1.5px solid var(--gold-border);background:var(--gold-pale);color:var(--gold);font-size:16px;cursor:pointer;align-items:center;justify-content:center}
 .drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1290;opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-bg.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(280px,82vw);background:var(--bg-card);border-left:1.5px solid var(--border);z-index:1300;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;gap:4px;padding:14px;box-shadow:-8px 0 24px rgba(0,0,0,.25);visibility:hidden}
+.drawer{overflow-y:auto;position:fixed;top:0;right:0;bottom:0;width:min(280px,82vw);background:var(--bg-card);border-left:1.5px solid var(--border);z-index:1300;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;gap:4px;padding:14px;box-shadow:-8px 0 24px rgba(0,0,0,.25);visibility:hidden}
 .drawer.open{transform:none;visibility:visible}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 12px;margin-bottom:6px;border-bottom:1.5px solid var(--border);font-weight:700;font-size:15px}
 .drawer-head button{background:none;border:none;color:var(--text-muted);font-size:24px;line-height:1;cursor:pointer}
@@ -385,6 +385,10 @@ textarea{resize:vertical}
   .feedback-fab{bottom:90px;right:12px}
 }
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
+@media(max-width:440px){
+  #page-dashboard .mob-nav .mob-btn span{font-size:9px;line-height:1.15}
+  #page-dashboard .mob-nav.has-tools .mob-btn:nth-child(5){flex:1.8}
+}
 </style>
 <link rel="stylesheet" href="/study/style.css?v=16">
 </head>
@@ -591,6 +595,7 @@ textarea{resize:vertical}
       <button class="nav-link" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i> Leaderboard</button>
       <button class="nav-link" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
       <button class="nav-link" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
+      <button class="nav-link" onclick="switchTab('announcement')"><i class="fas fa-bullhorn"></i> Announcement</button>
       <button class="nav-link" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Gallery</button>
       <button class="nav-link" style="position:relative" onclick="switchTab('chat')"><i class="fas fa-comments"></i> Chat<span class="chat-unread-dot" style="display:none"></span></button>
       <button class="nav-link tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i> Tools</button>
@@ -608,6 +613,7 @@ textarea{resize:vertical}
     <div class="drawer-head"><span>Menu</span><button onclick="closeDrawer()" aria-label="Close menu">&times;</button></div>
       <button class="drawer-item" onclick="switchTab('cbse');closeDrawer()"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
       <button class="drawer-item" onclick="switchTab('resources');closeDrawer()"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
+    <button class="drawer-item" onclick="switchTab('announcement');closeDrawer()"><i class="fas fa-bullhorn"></i> Announcement</button>
     <button class="drawer-item" onclick="switchTab('chat');closeDrawer()"><i class="fas fa-comments"></i> Chat<span class="chat-unread-dot" style="display:none"></span></button>
     <button class="drawer-item" onclick="switchTab('gallery');closeDrawer()"><i class="fas fa-images"></i> Gallery</button>
     <button class="drawer-item" onclick="switchTab('settings');closeDrawer()"><i class="fas fa-cog"></i> Account</button>
@@ -619,6 +625,7 @@ textarea{resize:vertical}
     <button class="mob-btn" onclick="switchTab('leaderboard')"><i class="fas fa-trophy"></i><span>Board</span></button>
       <button class="mob-btn" onclick="switchTab('cbse')"><i class="fas fa-book-open"></i> <span>CBSE Prep</span></button>
       <button class="mob-btn" onclick="switchTab('resources')"><i class="fas fa-folder-open"></i> <span>Resources</span></button>
+    <button class="mob-btn" aria-label="Announcement" onclick="switchTab('announcement')"><i class="fas fa-bullhorn"></i><span>Alerts</span></button>
     <button class="mob-btn tools-nav hidden" onclick="switchTab('tools')"><i class="fas fa-toolbox"></i><span>Tools</span></button>
   </div>
   <div class="dash-container">
@@ -673,6 +680,7 @@ textarea{resize:vertical}
       <div class="dtab-header"><h3><i class="fas fa-images" style="color:var(--gold)"></i> Gallery -- Vibrant Academy</h3></div>
       <div id="student-gallery" class="gallery-grid"></div>
     </div>
+    <div id="dash-tab-announcement" class="dtab"></div>
     <div id="dash-tab-cbse" class="dtab">
       <div class="dtab-header"><h3><i class="fas fa-book-open" style="color:var(--gold)"></i> CBSE Prep</h3></div>
       <div id="cbse-documents"></div>
@@ -1016,6 +1024,9 @@ window.addEventListener('load',function(){
     if(typeof io!=='undefined'){
       socket=io({withCredentials:true,transports:['polling']});
       window.socket=socket;
+      socket.on('announcements-changed',function(){
+        if(S.user && document.querySelector('#page-dashboard.active #dash-tab-announcement.active')) openAnnouncements();
+      });
       socket.on('connect',function(){
         // Fetch server-side mute truth on (re)connect
         fetch('/api/chat/status').then(function(r){return r.json();}).then(function(d){
@@ -1302,6 +1313,7 @@ function logout(){
   api('/api/auth/logout',{method:'POST'}).catch(function(){});
   document.getElementById('cbse-documents').replaceChildren();
   document.getElementById('resources-documents').replaceChildren();
+  document.getElementById('dash-tab-announcement').replaceChildren();
   S.user=null;history.pushState({},'','/');
   showPage('page-home');loadHomeStats();loadHomeGallery();
   toast('Logged out','info');
@@ -1317,6 +1329,7 @@ function deleteAccount(){
     toast('Account deleted permanently.','info',5000);
     document.getElementById('cbse-documents').replaceChildren();
     document.getElementById('resources-documents').replaceChildren();
+    document.getElementById('dash-tab-announcement').replaceChildren();
     S.user=null;history.pushState({},'','/');
     showPage('page-home');
   }).catch(function(err){toast(err.message||'Failed to delete account','error');});
@@ -1324,11 +1337,11 @@ function deleteAccount(){
 
 function loadDashboard(){
   Study.init();updateNavUser();loadTests();loadFeatures();
-  if(['#ncert','#cbse','#resources'].includes(location.hash)){
-    var requested=location.hash==='#resources'?'resources':'cbse';
+  if(['#ncert','#cbse','#resources','#announcement'].includes(location.hash)){
+    var requested=location.hash==='#ncert'?'cbse':location.hash.slice(1);
     history.replaceState({},'',location.pathname+location.search);
     switchTab(requested);
-  } else if(document.querySelector('#dash-tab-cbse.active,#dash-tab-resources.active')){
+  } else if(document.querySelector('#dash-tab-cbse.active,#dash-tab-resources.active,#dash-tab-announcement.active')){
     switchTab('tests');
   }
 }
@@ -1406,12 +1419,25 @@ function openMaterials(tab){
     window.refreshRevision=function(urls){m.showRevision(books,urls);};
   }).catch(function(){books.textContent='Could not load NCERT. Reopen CBSE Prep to retry.';});
 }
+function openAnnouncements(){
+  var el=document.getElementById('dash-tab-announcement'),owner=S.user;
+  import('/announcements.js?v=1').then(function(m){
+    if(owner===S.user && el.classList.contains('active'))m.mount(el,false);
+  }).catch(function(){el.textContent='Could not load announcements. Select Announcement to retry.';});
+}
+window.addEventListener('hashchange',function(){
+  if(location.hash==='#announcement' && S.user && document.querySelector('#page-dashboard.active')){
+    history.replaceState({},'',location.pathname+location.search);
+    switchTab('announcement');
+  }
+});
 function switchTab(tab){
   document.querySelectorAll('#page-dashboard .dtab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('dash-tab-'+tab);if(el)el.classList.add('active');
   document.querySelectorAll('#page-dashboard .nav-link').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
   document.querySelectorAll('#page-dashboard .mob-btn, #page-dashboard .drawer-item:not(.logout)').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
-  if(tab==='cbse'||tab==='resources')openMaterials(tab);
+  if(tab==='announcement')openAnnouncements();
+  else if(tab==='cbse'||tab==='resources')openMaterials(tab);
   else if(tab==='tests')loadTests();
   else if(tab==='my-results')loadMyResults();
   else if(tab==='leaderboard'){loadNewLeaderboard('');}

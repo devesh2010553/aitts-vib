@@ -313,6 +313,10 @@ app.get('*', async (req,res) => {
 
 const { isMuted, isBlocked, toggleMute, setBlocked } = require('./backend/utils/chatState');
 
+// Keep the display field for older clients. New clients format createdAt in IST.
+const chatClock = new Intl.DateTimeFormat('en-IN', {
+  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true
+});
 app.set('io', io);
 
 io.on('connection', socket => {
@@ -357,18 +361,20 @@ io.on('connection', socket => {
       if (!adminSender && (await isMuted())) return;
       if (!adminSender && (await isBlocked(uid))) return;
     } catch (e) { console.error('[CHAT] moderation check failed:', e.message); return; }
+    const createdAt = new Date();
     const msg = {
       name:    adminSender ? 'Admin' : (data.name || 'Student').slice(0, 40),
       uid:     adminSender ? '' : uid,
       batch:   adminSender ? '' : (data.batch || '').slice(0, 20),
       text:    (data.text || '').slice(0, 300),
       isAdmin: adminSender,
-      time:    new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' }),
+      createdAt,
+      time:    chatClock.format(createdAt),
     };
     try {
       const ChatMessage = require('./backend/models/ChatMessage');
       const saved = await ChatMessage.create(msg);
-      io.emit('chat-message', { ...msg, _id: saved._id, id: saved._id });
+      io.emit('chat-message', { ...msg, createdAt: saved.createdAt, _id: saved._id, id: saved._id });
     } catch(e) {
       console.error('[CHAT] save failed:', e.message);
       io.emit('chat-message', { ...msg, id: Date.now() + Math.random().toString(36).slice(2) });

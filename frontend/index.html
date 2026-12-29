@@ -407,6 +407,7 @@ textarea{resize:vertical}
 @media(min-width:769px){.mob-nav,.drawer,.drawer-bg{display:none!important}}
 </style>
 <link rel="stylesheet" href="/study/style.css?v=18">
+<script defer src="/js/chat-time.js?v=1"></script>
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('aiits-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
@@ -2348,7 +2349,7 @@ function appendChatMsg(msg,skipScroll){
   div.setAttribute('data-msgid',String(msg._id||msg.id||''));
   var isMe=S.user&&msg.name===S.user.name&&!msg.isAdmin;
   div.style.cssText='padding:7px 11px;border-radius:10px;max-width:82%;word-break:break-word;font-size:13px;line-height:1.4;'+(msg.isAdmin?'background:#fef3c7;border:1px solid #f0c040;align-self:flex-start;color:#5c4400':(isMe?'background:#e8f5e9;border:1px solid #a5d6a7;align-self:flex-end;color:#1b4332':'background:var(--bg-card);border:1px solid var(--border);align-self:flex-start;color:var(--text)'));
-  div.innerHTML='<span style="font-weight:700;color:'+(msg.isAdmin||isMe?'inherit':'var(--gold)')+';opacity:0.85;font-size:11px">'+(msg.isAdmin?'👑 Admin':(isMe?'You':esc(msg.name)+' <span style="opacity:0.6;font-weight:400">('+esc(msg.batch)+')</span>'))+'</span> <span style="opacity:0.55;font-size:10px">'+msg.time+'</span><br>'+esc(msg.text);
+  div.innerHTML='<span style="font-weight:700;color:'+(msg.isAdmin||isMe?'inherit':'var(--gold)')+';opacity:0.85;font-size:11px">'+(msg.isAdmin?'👑 Admin':(isMe?'You':esc(msg.name)+' <span style="opacity:0.6;font-weight:400">('+esc(msg.batch)+')</span>'))+'</span> <span title="India Standard Time" style="display:inline-block;opacity:0.78;font-size:10.5px;line-height:1.45;font-variant-numeric:tabular-nums">'+esc(formatChatTime(msg))+'</span><br>'+esc(msg.text);
   box.appendChild(div);
   if(!skipScroll)box.scrollTop=box.scrollHeight;
   else setTimeout(function(){box.scrollTop=box.scrollHeight;},50);

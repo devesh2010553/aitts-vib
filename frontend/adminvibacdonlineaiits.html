@@ -50,21 +50,73 @@ textarea{resize:vertical}
 .pw-wrap{position:relative}
 .pw-wrap input{padding-right:40px}
 .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:15px;padding:0}
-/* NAVBAR */
-.navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:#fff;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
-.nav-brand{display:flex;align-items:center;gap:10px}
-.nav-logo{font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--gold)}
-.admin-tag{font-size:10px;font-weight:700;letter-spacing:2px;background:var(--gold);color:#fff;padding:2px 7px;border-radius:4px}
-.nav-links{display:flex;gap:3px}
-.nav-link{padding:7px 12px;border-radius:var(--radius-sm);background:none;border:none;color:var(--text-sec);cursor:pointer;font-family:var(--font);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:var(--transition)}
-.nav-link:hover,.nav-link.active{background:var(--gold-glow);color:var(--gold)}
-/* MOB NAV */
-.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid var(--border);padding:5px 0;z-index:200;justify-content:space-around}
-.mob-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:10px;font-family:var(--font);padding:5px 8px;border-radius:var(--radius-sm);transition:var(--transition)}
-.mob-btn i{font-size:17px}
-.mob-btn.active,.mob-btn:hover{color:var(--gold)}
+/* Match the student dashboard's full and compact navigation. */
+#page-admin{--rail:238px}
+.admin-bar,.drawer-shade{display:none}
+#admin-sidebar{
+  position:fixed;inset:0 auto 0 0;z-index:200;width:var(--rail);display:flex;flex-direction:column;
+  padding:0 12px;background:white;border-right:1px solid var(--border);overflow:auto;scrollbar-width:thin;
+}
+#admin-sidebar .side-head{display:flex;align-items:center;justify-content:space-between;min-height:78px;padding:0 4px 0 12px}
+.nav-brand{display:flex;gap:9px;align-items:center}
+.nav-logo{font:900 22px var(--font-display);color:var(--gold)}
+.admin-tag{font-size:10px;letter-spacing:1.4px;font-weight:700;border-radius:5px;padding:3px 7px;background:var(--gold-pale);color:#89620a}
+#admin-links{display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;min-height:52px;padding-bottom:12px}
+#admin-sidebar button,.admin-bar button{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:42px;border:0;
+  background:transparent;color:var(--text-sec);border-radius:9px;cursor:pointer;
+  font:500 14px var(--font);text-align:left;white-space:nowrap;flex-shrink:0;
+}
+#admin-sidebar button:hover,.admin-bar button:hover{color:var(--text);background:var(--bg)}
+#admin-sidebar button:focus-visible,.admin-bar button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#admin-sidebar svg,.admin-bar svg{width:20px;height:20px;flex:none}
+#admin-sidebar .nav-link.active{background:var(--gold-glow);color:var(--text);font-weight:700}
+#admin-sidebar .active svg{color:var(--gold)}
+#admin-sidebar #admin-toggle{padding:9px;min-height:38px;justify-content:center}
+.side-section{font-size:12px;font-weight:600;color:var(--text-sec);margin:17px 12px 6px}
+.side-foot{border-top:1px solid var(--border);margin-top:auto;padding:12px 0}
+.side-foot button{width:100%}
+@media(min-width:769px){
+  #page-admin{padding-left:var(--rail)}
+  #page-admin.icons-only{--rail:68px}
+  .icons-only .side-label{display:none}
+  .icons-only #admin-sidebar .side-head{justify-content:center;padding:0}
+  .icons-only #admin-sidebar button{justify-content:center;padding-inline:0}
+  .icons-only .side-section{height:1px;flex:none;background:var(--border);margin:10px 7px}
+  @media(prefers-reduced-motion:no-preference){
+    #page-admin{transition:padding-left .18s ease}
+    #admin-sidebar{transition:width .18s ease}
+  }
+}
+@media(max-height:760px){
+  #admin-sidebar .side-head{min-height:58px}
+  #admin-sidebar button{min-height:36px;padding-block:7px}
+  .side-section{margin-block:9px 3px}
+  .side-foot{padding-block:6px}
+}
+@media(max-width:768px){
+  .admin-bar{position:sticky;top:0;z-index:100;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 4px}
+  #admin-sidebar{display:none;width:min(288px,88vw);padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain}
+  .drawer-open #admin-sidebar{display:flex}
+  .drawer-open .drawer-shade{display:block;position:fixed;inset:0;z-index:190;background:rgba(25,23,17,.37)}
+  body:has(#page-admin.active.drawer-open){overflow:hidden}
+}
+#atab-control-chat{max-width:800px;margin-inline:auto}
+#atab-control-chat .toggle-row{gap:12px}
+#atab-control-chat .tog{flex:none}
+#atab-control-chat .fc-title,.chat-control-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#admin-chat-box>[data-msgid]{flex:none;line-height:1.45}
+#admin-chat-box>[data-msgid]>span:first-child,#admin-chat-input,#study-dates{min-width:0}
+#study-dates label{min-width:0;font-size:13px}
+#study-dates input{margin-top:4px}
+@media(max-width:480px){
+  #atab-control-chat .form-card{padding:14px}
+  #atab-control-chat .fc-title{font-size:11px;letter-spacing:.6px}
+  #admin-chat-box>[data-msgid]{max-width:100%!important}
+  #admin-chat-input{padding-inline:9px;font-size:16px}
+}
 /* CONTAINER */
-.admin-container{max-width:1200px;margin:0 auto;padding:24px 24px 100px}
+.admin-container{max-width:1200px;margin:0 auto;padding:24px 24px 48px}
 .atab{display:none}.atab.active{display:block}
 .dtab-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
 .dtab-header h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -173,23 +225,13 @@ textarea{resize:vertical}
 .ad-img-picker-info{font-size:12px;color:var(--text-muted);margin-top:6px}
 /* RESPONSIVE */
 @media(max-width:768px){
-  .nav-links{display:none}
-  .mob-nav{display:flex}
   .form-row-2,.qi-marks-row{grid-template-columns:1fr 1fr}
   .admin-test-item{flex-direction:column;align-items:flex-start}
-  .admin-container{padding:14px 12px 100px}
-  .navbar{padding:10px 14px}
+  .admin-container{padding:14px 12px 28px}
   .login-card{padding:28px 20px}
 }
-.nav-links{flex-wrap:wrap;justify-content:center}
-.nav-link{white-space:nowrap}
-@media(min-width:769px){.mob-nav{display:none!important}}
-@media(max-width:768px){
-  .mob-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px 2px}
-  .mob-btn{padding-inline:1px;min-height:44px;justify-content:center;line-height:1.1}
-  .admin-container{padding-bottom:118px}
-}
 </style>
+<script defer src="/js/chat-time.js?v=1"></script>
 </head>
 <body>
 <div id="toast-container"></div>
@@ -216,35 +258,33 @@ textarea{resize:vertical}
 
 <!-- ADMIN DASHBOARD PAGE -->
 <div id="page-admin" class="page">
-  <nav class="navbar">
+  <header class="admin-bar">
+    <button id="admin-menu" type="button" aria-label="Open menu" aria-controls="admin-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="nav-brand"><div class="nav-logo">AITTS</div><span class="admin-tag">ADMIN</span></div>
-    <div class="nav-links">
-      <button class="nav-link active" onclick="adminTab('tests')"><i class="fas fa-list-alt"></i> Tests</button>
-      <button class="nav-link" onclick="adminTab('create-test')"><i class="fas fa-plus-circle"></i> Create</button>
-      <button class="nav-link" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i> AI Import</button>
-      <button class="nav-link" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i> Add Document</button>
-      <button class="nav-link" onclick="adminTab('images')"><i class="fas fa-images"></i> Images</button>
-      <button class="nav-link" onclick="adminTab('control-chat')"><i class="fas fa-comments"></i> Control Chat</button>
-      <button class="nav-link" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i> Announce</button>
-      <button class="nav-link" onclick="adminTab('students')"><i class="fas fa-users"></i> Students</button>
-      <button class="nav-link" onclick="adminTab('cheating')"><i class="fas fa-exclamation-triangle"></i> Cheating</button>
-      <button class="nav-link" onclick="adminTab('analytics')"><i class="fas fa-chart-pie"></i> Analytics</button>
+  </header>
+  <div class="drawer-shade" aria-hidden="true"></div>
+  <aside id="admin-sidebar" aria-label="Admin sidebar">
+    <div class="side-head">
+      <div class="side-label"><div class="nav-brand"><div class="nav-logo">AITTS</div><span class="admin-tag">ADMIN</span></div></div>
+      <button id="admin-toggle" type="button" aria-label="Collapse sidebar" aria-controls="admin-links" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM9 4v16"/></svg></button>
     </div>
-    <button class="btn btn-outline btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
-  </nav>
-  <div class="mob-nav">
-    <button class="mob-btn active" onclick="adminTab('tests')"><i class="fas fa-list-alt"></i><span>Tests</span></button>
-    <button class="mob-btn" onclick="adminTab('create-test')"><i class="fas fa-plus"></i><span>Create</span></button>
-    <button class="mob-btn" onclick="adminTab('ai-import')"><i class="fas fa-file-pdf"></i><span>AI Import</span></button>
-    <button class="mob-btn" onclick="adminTab('documents')"><i class="fas fa-file-circle-plus"></i><span>Add Document</span></button>
-    <button class="mob-btn" onclick="adminTab('images')"><i class="fas fa-images"></i><span>Images</span></button>
-    <button class="mob-btn" onclick="adminTab('control-chat')"><i class="fas fa-comments"></i><span>Control Chat</span></button>
-    <button class="mob-btn" onclick="adminTab('announce')"><i class="fas fa-bullhorn"></i><span>Announce</span></button>
-    <button class="mob-btn" onclick="adminTab('students')"><i class="fas fa-users"></i><span>Students</span></button>
-    <button class="mob-btn" onclick="adminTab('cheating')"><i class="fas fa-exclamation-triangle"></i><span>Cheating</span></button>
-    <button class="mob-btn" onclick="adminTab('analytics')"><i class="fas fa-chart-pie"></i><span>Stats</span></button>
-  </div>
-
+    <nav id="admin-links" aria-label="Admin navigation">
+      <button class="nav-link active" aria-current="page" data-tab="tests" onclick="adminTab('tests')" title="Tests" aria-label="Tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8 3h8v4H8zM8 14l3 3 5-6"/></svg><span class="side-label">Tests</span></button>
+      <button class="nav-link" data-tab="create-test" onclick="adminTab('create-test')" title="Create" aria-label="Create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M12 8v8M8 12h8"/></svg><span class="side-label">Create</span></button>
+      <button class="nav-link" data-tab="ai-import" onclick="adminTab('ai-import')" title="AI Import" aria-label="AI Import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6v6h6M12 11v7m-3-3 3 3 3-3"/></svg><span class="side-label">AI Import</span></button>
+      <div class="side-section"><span class="side-label">Study materials</span></div>
+      <button class="nav-link" data-tab="documents" onclick="adminTab('documents')" title="Add Document" aria-label="Add Document"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6v6h6M12 11v7m-3.5-3.5h7"/></svg><span class="side-label">Add Document</span></button>
+      <button class="nav-link" data-tab="images" onclick="adminTab('images')" title="Images" aria-label="Images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 18l5-5 4 4 5-6 4 4M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span class="side-label">Images</span></button>
+      <div class="side-section"><span class="side-label">Community</span></div>
+      <button class="nav-link" data-tab="control-chat" onclick="adminTab('control-chat')" title="Control Chat" aria-label="Control Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a9.5 9 0 1 1 4 3l-6 1zM8 10h8m-8 4h5"/></svg><span class="side-label">Control Chat</span></button>
+      <button class="nav-link" data-tab="announce" onclick="adminTab('announce')" title="Announce" aria-label="Announce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H5a3.5 3.5 0 0 0 0 7h4l10 4V4L9 8v7M5 15l2 6h3l-2-6M22 10v3"/></svg><span class="side-label">Announce</span></button>
+      <button class="nav-link" data-tab="students" onclick="adminTab('students')" title="Students" aria-label="Students"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 6.5M19 15q3 1 3 5"/></svg><span class="side-label">Students</span></button>
+      <div class="side-section"><span class="side-label">Reports</span></div>
+      <button class="nav-link" data-tab="cheating" onclick="adminTab('cheating')" title="Cheating" aria-label="Cheating"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3ZM12 9v5m0 3v.1"/></svg><span class="side-label">Cheating</span></button>
+      <button class="nav-link" data-tab="analytics" onclick="adminTab('analytics')" title="Analytics" aria-label="Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></svg><span class="side-label">Analytics</span></button>
+    </nav>
+    <div class="side-foot"><button type="button" onclick="adminLogout()" title="Log out" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/></svg><span class="side-label">Log out</span></button></div>
+  </aside>
   <div class="admin-container">
 
     <!-- TESTS TAB -->
@@ -434,32 +474,16 @@ textarea{resize:vertical}
     <!-- CHAT AND STUDENT CONTROLS -->
     <div id="atab-control-chat" class="atab">
       <div class="dtab-header"><h3><i class="fas fa-comments" style="color:var(--gold)"></i> Control Chat</h3></div>
-      <div class="form-card" style="max-width:580px;margin-bottom:16px">
-        <div class="fc-title" style="color:var(--gold)"><i class="fas fa-toggle-on"></i> Student Features</div>
-        <p style="font-size:13px;color:#888;margin-bottom:12px">Switch features on/off for every student instantly. Changes reach students within a few minutes (their browsers cache the setting to keep the server light).</p>
-        <div class="toggle-row"><label style="font-size:13px"><strong>Tools tab</strong> &mdash; Gemini chat &amp; 3D molecule viewer (runs in the student's browser, zero server load)</label><label class="tog"><input type="checkbox" id="feat-tools" onchange="saveFeature('tools',this)" disabled><span class="tog-sl"></span></label></div>
-        <div class="toggle-row"><label style="font-size:13px"><strong>Ask AI on results</strong> &mdash; AI analysis of score, time &amp; weak areas (uses server Gemini quota)</label><label class="tog"><input type="checkbox" id="feat-ai" onchange="saveFeature('aiAnalytics',this)" disabled><span class="tog-sl"></span></label></div>
-        <fieldset id="study-dates" disabled style="display:grid;gap:10px;padding:14px;margin:16px 0">
-          <legend>Exam countdown dates · India</legend>
-          <small>Enter the first exam day. Leave blank until confirmed.</small>
-          <label>JEE Main · Session 1 <input name="main1" type="date"></label>
-          <label>JEE Main · Session 2 <input name="main2" type="date"></label>
-          <label>JEE Advanced <input name="advanced" type="date"></label>
-          <label>NEET UG <input name="neet" type="date"></label>
-          <button type="button" class="btn btn-gold" onclick="saveStudyDates()">Save exam dates</button>
-        </fieldset>
-        <span id="feat-status" style="font-size:12px;color:#888">Loading...</span>
-      </div>
-      <div class="form-card" style="max-width:580px;margin-bottom:16px">
+      <div class="form-card">
         <div class="fc-title" style="color:var(--gold)"><i class="fas fa-comments"></i> Chat Control</div>
         <p style="font-size:13px;color:#888;margin-bottom:12px">Students see the Chat tab on their dashboard. Toggle mute to prevent students from sending messages.</p>
-        <div style="display:flex;align-items:center;gap:12px">
+        <div class="chat-control-actions">
           <button class="btn btn-gold" onclick="adminToggleMute()" id="mute-chat-btn"><i class="fas fa-microphone-slash"></i> Toggle Mute Chat</button>
           <span id="mute-status" style="font-size:13px;color:#888">Status: Loading...</span>
         </div>
       </div>
       <!-- Admin Chat Panel -->
-      <div class="form-card" style="max-width:580px;margin-bottom:16px">
+      <div class="form-card">
         <div class="fc-title" style="color:var(--gold);display:flex;justify-content:space-between;align-items:center">
           <span><i class="fas fa-comments"></i> Admin Chat (visible to all students)</span>
           <button class="btn btn-outline btn-sm" onclick="clearAllChat()" style="font-size:11px;padding:4px 10px"><i class="fas fa-trash"></i> Clear All</button>
@@ -471,6 +495,22 @@ textarea{resize:vertical}
           <input type="text" id="admin-chat-input" placeholder="Send a message as Admin..." maxlength="300" style="flex:1" onkeydown="if(event.key==='Enter')adminSendChat()">
           <button class="btn btn-gold" onclick="adminSendChat()"><i class="fas fa-paper-plane"></i> Send</button>
         </div>
+      </div>
+      <div class="form-card">
+        <div class="fc-title" style="color:var(--gold)"><i class="fas fa-toggle-on"></i> Student Features</div>
+        <p style="font-size:13px;color:#888;margin-bottom:12px">Changes apply to all students and may take a few minutes to appear.</p>
+        <div class="toggle-row"><label style="font-size:13px"><strong>Tools tab</strong> &mdash; 3D Molecules, Physics Simulation, Saved Questions and Gemini AI</label><label class="tog"><input type="checkbox" id="feat-tools" onchange="saveFeature('tools',this)" disabled><span class="tog-sl"></span></label></div>
+        <div class="toggle-row"><label style="font-size:13px"><strong>Ask AI on results</strong> &mdash; AI analysis of score, time &amp; weak areas (uses server Gemini quota)</label><label class="tog"><input type="checkbox" id="feat-ai" onchange="saveFeature('aiAnalytics',this)" disabled><span class="tog-sl"></span></label></div>
+        <fieldset id="study-dates" disabled style="display:grid;gap:10px;padding:14px;margin:16px 0">
+          <legend>Exam countdown dates · India</legend>
+          <small>Enter the first exam day. Leave blank until confirmed.</small>
+          <label>JEE Main · Session 1 <input name="main1" type="date"></label>
+          <label>JEE Main · Session 2 <input name="main2" type="date"></label>
+          <label>JEE Advanced <input name="advanced" type="date"></label>
+          <label>NEET UG <input name="neet" type="date"></label>
+          <button type="button" class="btn btn-gold" onclick="saveStudyDates()">Save exam dates</button>
+        </fieldset>
+        <span id="feat-status" style="font-size:12px;color:#888">Loading...</span>
       </div>
 
     </div>
@@ -580,6 +620,49 @@ function api(url,opts){
   });
 }
 
+// Remember the desktop setting separately from the student's sidebar.
+const adminPage = document.getElementById('page-admin');
+const adminRail = document.getElementById('admin-sidebar');
+const adminToggle = document.getElementById('admin-toggle');
+const adminMenu = document.getElementById('admin-menu');
+const adminMobile = matchMedia('(max-width:768px)');
+let compactAdmin = window.innerWidth < 1024;
+try {
+  const mode = localStorage.getItem('aitts-admin-sidebar');
+  if (mode) compactAdmin = mode === 'icons';
+} catch {}
+function setAdminNavigation(open = false) {
+  const mobile = adminMobile.matches;
+  const drawer = mobile && open;
+  adminPage.classList.toggle('icons-only', !mobile && compactAdmin);
+  adminPage.classList.toggle('drawer-open', drawer);
+  adminMenu.setAttribute('aria-expanded', String(drawer));
+  adminToggle.setAttribute('aria-expanded', String(mobile ? drawer : !compactAdmin));
+  adminToggle.title = mobile ? 'Close menu' : compactAdmin ? 'Expand sidebar' : 'Collapse sidebar';
+  adminToggle.setAttribute('aria-label', adminToggle.title);
+  adminPage.querySelector('.admin-container').inert = drawer;
+  adminMenu.parentElement.inert = drawer;
+  if (drawer) adminToggle.focus();
+  else if (mobile && adminRail.contains(document.activeElement)) adminMenu.focus();
+}
+adminMenu.onclick = () => setAdminNavigation(true);
+adminToggle.onclick = () => {
+  if (!adminMobile.matches) {
+    compactAdmin = !compactAdmin;
+    try { localStorage.setItem('aitts-admin-sidebar', compactAdmin ? 'icons' : 'full'); } catch {}
+  }
+  setAdminNavigation();
+};
+adminPage.querySelector('.drawer-shade').onclick = () => {
+  setAdminNavigation();
+  adminMenu.focus();
+};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && adminPage.classList.contains('drawer-open')) setAdminNavigation();
+});
+adminMobile.addEventListener('change', () => setAdminNavigation());
+setAdminNavigation();
+
 // INIT
 window.addEventListener('load',function(){
   showPage('page-login');
@@ -604,6 +687,7 @@ function adminLogin(){
   });
 }
 function adminLogout(){
+  setAdminNavigation();
   document.getElementById('atab-documents').replaceChildren();
   document.getElementById('atab-announce').replaceChildren();
   if(document.querySelector('#atab-documents.active,#atab-announce.active')){
@@ -619,7 +703,14 @@ function initAdmin(){
 function selectAdminTab(tab){
   document.querySelectorAll('.atab').forEach(function(t){t.classList.remove('active');});
   var el=document.getElementById('atab-'+tab);if(el)el.classList.add('active');
-  document.querySelectorAll('.nav-link,.mob-btn').forEach(function(l){l.classList.toggle('active',(l.getAttribute('onclick')||'').indexOf("'"+tab+"'")!==-1);});
+  document.querySelectorAll('#admin-links [data-tab]').forEach(function(link){
+    const active = link.dataset.tab === tab;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  setAdminNavigation();
+  window.scrollTo(0, 0);
   return el;
 }
 function adminTab(tab){
@@ -1277,7 +1368,7 @@ function appendAdminChatMsg(msg){
     var isMuted=!!mutedStudents[msg.uid];
     muteBtn='<button class="chat-mute-btn" data-uid="'+esc(msg.uid)+'" onclick="toggleMuteStudent(\''+esc(msg.name)+'\',\''+esc(msg.uid)+'\')" title="'+(isMuted?'Unmute in chat':'Mute in chat')+'" style="background:'+(isMuted?'#c53030':'none')+';color:'+(isMuted?'#fff':'#4a5568')+';border:none;cursor:pointer;font-size:12px;flex-shrink:0;border-radius:4px;padding:2px 5px"><i class="fas fa-microphone-slash"></i></button>';
   }
-  div.innerHTML='<span><span style="font-weight:700;font-size:11px;color:'+(msg.isAdmin?'#b7791f':'#4a5568')+'">'+(msg.isAdmin?'👑 Admin':esc(msg.name)+' <span style="opacity:0.6;font-weight:400">('+esc(msg.batch)+')</span>')+'</span> <span style="opacity:0.5;font-size:10px">'+msg.time+'</span><br>'+esc(msg.text)+'</span>'+
+  div.innerHTML='<span><span style="font-weight:700;font-size:11px;color:'+(msg.isAdmin?'#b7791f':'#4a5568')+'">'+(msg.isAdmin?'👑 Admin':esc(msg.name)+' <span style="opacity:0.6;font-weight:400">('+esc(msg.batch)+')</span>')+'</span> <span title="India Standard Time" style="display:inline-block;opacity:0.78;font-size:10.5px;line-height:1.45;font-variant-numeric:tabular-nums">'+esc(formatChatTime(msg))+'</span><br>'+esc(msg.text)+'</span>'+
     '<span style="display:flex;gap:4px;flex-shrink:0">'+muteBtn+
     (msgId?'<button onclick="deleteChatMsg(\''+msgId+'\')" title="Delete" style="background:none;border:none;color:#c53030;cursor:pointer;font-size:12px"><i class="fas fa-trash"></i></button>':'')+
     '</span>';
@@ -1319,6 +1410,7 @@ function initAdminChat(){
 
   window.adminSocket=io({withCredentials:true,transports:['polling']});
   window.adminSocket.on('chat-message',function(msg){appendAdminChatMsg(msg);});
+  window.adminSocket.on('chat-mute-changed', updateChatStatus);
   window.adminSocket.on('chat-message-deleted',function(d){
     var el=document.querySelector('[data-msgid="'+d.id+'"]');if(el)el.remove();
   });
@@ -1366,10 +1458,7 @@ function saveFeature(key,box){
 // ADMIN CHAT MUTE TOGGLE
 function adminToggleMute(){
   api('/api/chat/mute',{method:'POST'}).then(function(r){
-    var btn=document.getElementById('mute-chat-btn');
-    var stat=document.getElementById('mute-status');
-    if(stat)stat.textContent='Status: '+(r.muted?'🔇 Muted — students cannot send messages':'🔊 Open — students can chat');
-    if(btn)btn.innerHTML=r.muted?'<i class="fas fa-microphone"></i> Unmute Chat':'<i class="fas fa-microphone-slash"></i> Mute Chat';
+    updateChatStatus(r);
     toast(r.muted?'Chat muted':'Chat unmuted','success');
   }).catch(function(e){toast(e.message,'error');});
 }
@@ -1400,14 +1489,11 @@ function loadAdminLb(batch){
   }).catch(function(e){c.innerHTML='<p style="color:#c53030">'+esc(e.message)+'</p>';});
 }
 
-// Load chat mute status on page load
-function loadChatStatus(){
-  fetch('/api/chat/status').then(function(r){return r.json();}).then(function(d){
-    var stat=document.getElementById('mute-status');
-    var btn=document.getElementById('mute-chat-btn');
-    if(stat)stat.textContent='Status: '+(d.muted?'🔇 Muted':'🔊 Open');
-    if(btn)btn.innerHTML=d.muted?'<i class="fas fa-microphone"></i> Unmute Chat':'<i class="fas fa-microphone-slash"></i> Mute Chat';
-  }).catch(function(){});
+// The socket sends the current state on connection and every subsequent change.
+function updateChatStatus({muted}){
+  const btn=document.getElementById('mute-chat-btn');
+  document.getElementById('mute-status').textContent=muted?'Muted':'Open';
+  btn.innerHTML=muted?'<i class="fas fa-microphone"></i> Unmute Chat':'<i class="fas fa-microphone-slash"></i> Mute Chat';
 }
 
 // ANALYTICS

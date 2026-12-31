@@ -8,7 +8,7 @@
  *                       memory, history and files stay in the browser.
  *  4. Simulations     — PhET iframe (loads from phet.colorado.edu, nothing from us).
  *  3. 3D molecules    — lazy-loaded 3Dmol.js and preset files from AITTS.
- *                       Other names go directly to PubChem / RCSB.
+ *                       Other names go directly to PubChem or NCI CACTUS, PDB IDs to RCSB.
  *
  * Only the Ask AI report needs a backend API call (one small POST, cached).
  */
@@ -166,6 +166,45 @@
     return libPromise;
   }
 
+  // A failed DNS lookup for PubChem must not disable all custom searches.
+  // Both services return SDF directly to the browser, without an AITTS proxy.
+  async function fetchNamedMolecule(name) {
+    var encoded = encodeURIComponent(name);
+    var sources = [
+      { name: 'PubChem', url: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encoded + '/SDF?record_type=3d' },
+      { name: 'NCI CACTUS', url: 'https://cactus.nci.nih.gov/chemical/structure/' + encoded + '/file?format=sdf&get3d=true' }
+    ];
+    var noModel = false;
+    for (const source of sources) {
+      const controller = new AbortController();
+      const timeout = setTimeout(function () { controller.abort(); }, 8000);
+      try {
+        const response = await fetch(source.url, {
+          signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+        });
+        if (!response.ok) {
+          if (response.status === 404) noModel = true;
+          continue;
+        }
+        const data = await response.text();
+        // Reject error pages, empty records and flat drawings before clearing the viewer.
+        const header = data.split(/\r?\n/, 4);
+        if (!header[1]?.includes('3D') || !(parseInt(header[3], 10) > 0) || !/^M  END/m.test(data)) {
+          noModel = true;
+          continue;
+        }
+        return { data: data, fmt: 'sdf', label: name + ' (' + source.name + ')' };
+      } catch (err) {
+        // Network failures, including timeouts while reading the response, are retryable.
+        if (err.name !== 'AbortError' && err.name !== 'TypeError' && err.name !== 'NetworkError') throw err;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    if (noModel) throw new Error('No 3D model found for "' + name + '". Check the spelling or try another name.');
+    throw new Error('Could not reach the 3D services. Check your connection and try again, or select a built-in example.');
+  }
+
   function fetchStructure(q) {
     q = q.trim().replace(/\s+/g, ' ');
     var pdb = /^pdb:\s*([0-9][A-Za-z0-9]{3})$/i.exec(q) || (/^[0-9][A-Za-z0-9]{3}$/.test(q) ? [0, q] : null);
@@ -173,29 +212,31 @@
     var key = id ? 'pdb:' + id.toLowerCase() : q.toLowerCase();
     if (molCache.has(key)) return molCache.get(key);
     var preset = PRESETS.find(function (name) { return name.toLowerCase() === key; });
-    var source = id ? 'RCSB' : 'PubChem';
-    // Only fixed presets resolve to local files. Keep remote searches client-side.
-    var url = preset ? '/molecules/' + (id ? id + '.pdb' : key.replace(/ /g, '-') + '.sdf') + '?v=1'
-      : id ? 'https://files.rcsb.org/download/' + id + '.pdb'
-      : 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encodeURIComponent(q) + '/SDF?record_type=3d';
-    var request = fetch(url).catch(function () {
-      throw new Error(preset ? 'Could not load this model. Check your connection and try again.'
-        : 'Could not reach ' + source + '. Try one of the built-in examples above.');
-    }).then(function (r) {
-      if (!r.ok) {
-        if (!preset && r.status === 404) throw new Error('No 3D structure found for "' + q + '". Check the name or PDB ID.');
-        throw new Error('Could not load this model. Please try again.');
-      }
-      return r.text();
-    }).then(function (t) {
-      if (id ? !/^(ATOM  |HETATM)/m.test(t) : !/^M  END/m.test(t)) throw new Error('Invalid structure data. Try another molecule.');
-      return { data: t, fmt: id ? 'pdb' : 'sdf', label: (id ? 'PDB ' + id : preset || q) + ' (' + source + ')' };
-    }).catch(function (err) {
+    var lookup = preset || id ? fetchPresetOrProtein(preset, id, key) : fetchNamedMolecule(q);
+    var request = lookup.catch(function (err) {
       molCache.delete(key);
       throw err;
     });
     molCache.set(key, request);
     return request;
+  }
+
+  function fetchPresetOrProtein(preset, id, key) {
+    var url = preset ? '/molecules/' + (id ? id + '.pdb' : key.replace(/ /g, '-') + '.sdf') + '?v=1'
+      : 'https://files.rcsb.org/download/' + id + '.pdb';
+    return fetch(url).catch(function () {
+      throw new Error(preset ? 'Could not load this model. Check your connection and try again.'
+        : 'Could not reach RCSB. Try one of the built-in examples above.');
+    }).then(function (r) {
+      if (!r.ok) {
+        if (!preset && r.status === 404) throw new Error('No structure found for PDB ' + id + '. Check the PDB ID.');
+        throw new Error('Could not load this model. Please try again.');
+      }
+      return r.text();
+    }).then(function (t) {
+      if (id ? !/^(ATOM  |HETATM)/m.test(t) : !/^M  END/m.test(t)) throw new Error('Invalid structure data. Try another molecule.');
+      return { data: t, fmt: id ? 'pdb' : 'sdf', label: id ? 'PDB ' + id + ' (RCSB)' : preset + ' (PubChem)' };
+    });
   }
 
   function applyStyle(style, fmtName) {
